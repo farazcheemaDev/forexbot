@@ -1,0 +1,26 @@
+backtest/his_flow_persist.py, 2026-12-19 01:27 UTC; 53 clicks, controls 22-30 each; matched-move controls median 6
+
+RAW medians, his clicks vs control medians (his side +):
+  mv90     his +7.375   controls +1.125
+  share_a  his +0.559   controls +0.511
+  share_b  his +0.545   controls +0.502
+  ac1      his +0.274   controls +0.285
+  run      his +2.775   controls +2.812
+
+RANKS (0.5 = ordinary)
+  vs ALL controls
+    mv90     n 53  mean rank 0.705  above 0.5 39  Wilcoxon p 0.000
+    share_a  n 53  mean rank 0.578  above 0.5 33  Wilcoxon p 0.087
+    share_b  n 53  mean rank 0.596  above 0.5 33  Wilcoxon p 0.023
+    ac1      n 53  mean rank 0.513  above 0.5 26  Wilcoxon p 0.811
+    run      n 53  mean rank 0.516  above 0.5 27  Wilcoxon p 0.675
+  vs MATCHED-move controls
+    share_a  n 40  mean rank 0.523  above 0.5 18  Wilcoxon p 0.524
+    share_b  n 40  mean rank 0.482  above 0.5 18  Wilcoxon p 0.699
+    ac1      n 40  mean rank 0.557  above 0.5 23  Wilcoxon p 0.315
+    run      n 40  mean rank 0.575  above 0.5 24  Wilcoxon p 0.185
+
+PREDICTIONS
+  P1 mv90 rank > 0.6 (0.705) -> RIGHT
+  P2 share_a / share_b > 0.55 (0.578 / 0.596) -> RIGHT
+  P3 matched share_b / ac1 / run in 0.4-0.6 (0.482 / 0.557 / 0.575) -> RIGHT

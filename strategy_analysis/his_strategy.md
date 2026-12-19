@@ -3406,3 +3406,25 @@ both halves (47.1-51.1%): pullback depth, pullback speed, pullback vs impulse ac
 distance from the leg's extreme, last-minute move, 5-min alignment. All raw chart inputs + signs in one cross-fitted model:
 AUC 0.503 / 0.503, top decile 50.3% (51.6 / 49.5), bottom decile 49.1%. Predictions right. Nothing in the chart separates
 the trends that keep going from those that drift back - the exact thing his 96% calm record does.
+
+## s233 - an independent review (2026-12-19, reports/Independent review of the trader case.md)
+
+A fresh agent with a neutral brief rebuilt the edge with its own code (86.4% vs 53.2%, 67 of 70 clicks) and found no error
+that would hide a signal. Its main point is framing: s141 / s168 / s222 already showed a temporary ~90-s push made of ordinary
+flow, which points to information about orders still to come, not to anything visible at the click - so most chart / tape
+tests after them could not have seen it. Its checks: his excess at 90 s in POINTS does not shrink with volatility
+(+6.6 / +7.6 / +10.2, calm to wild, slope p ~0.2) - only the scaled move falls, so s228 is better read as a fixed-size push
+drowned by noise; from +90 to +240 s he gives back 5.1 points vs ~0 for market moves matched on size and volatility
+(se 2.4, replicates s141), median 6.6 on his bigger pushes (n 34, Wilcoxon p 0.037, subset chosen after looking); by +600 s
+no difference (-2.6, se 3.9). Its view: he anticipates short-lived one-sided flows from a source outside public data (~60%),
+a perceptual read ~15%. Its next step: freeze both predictions for his next trades, and test sign persistence by trade
+count on the 31 CME windows on disk.
+
+## s234 - does the flow keep coming after his click? (2026-12-19, backtest/his_flow_persist.py; the review's test)
+
+CME NQ trades with aggressor side for 53 clicks, first 300 trades / 90 s after each, against same-second controls in the
+window. His move: +7.4 pts at 90 s vs +1.1 (rank 0.705). His-side volume share 0.578 / 0.596 (trades 1-100 / 101-300) vs all
+moments - as any move his way. Against moves of the SAME size: share 0.523 / 0.482, aggressor-sign autocorrelation 0.557, run
+length 0.575 (p >= 0.18). No unusual persistence: the flow behind his pushes is built like any push of that size. Predictions
+P1-P3 right. The review's 'he anticipates a one-sided burst' cannot be told apart, on the tape, from an ordinary push; with
+s77 (no child-order clips, matched flow 0.498) the CME tape shows no special participant behind his moves.
