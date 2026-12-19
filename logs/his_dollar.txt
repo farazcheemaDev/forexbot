@@ -1,0 +1,13 @@
+backtest/his_dollar.py - 70 of his NASDAQ clicks with Dollar Index ticks around them
+   last  10 s: dollar moved his way (weaker before his buys / stronger before his sells) at 49% of clicks; mean rank vs same-sitting moments 0.52  p 0.588
+   last  30 s: dollar moved his way (weaker before his buys / stronger before his sells) at 43% of clicks; mean rank vs same-sitting moments 0.49  p 0.690
+   last  60 s: dollar moved his way (weaker before his buys / stronger before his sells) at 46% of clicks; mean rank vs same-sitting moments 0.48  p 0.589
+   last 120 s: dollar moved his way (weaker before his buys / stronger before his sells) at 40% of clicks; mean rank vs same-sitting moments 0.47  p 0.383
+   last 300 s: dollar moved his way (weaker before his buys / stronger before his sells) at 50% of clicks; mean rank vs same-sitting moments 0.49  p 0.838
+   Holm-adjusted: 10s 1.00, 30s 1.00, 60s 1.00, 120s 1.00, 300s 1.00
+
+  AS A RULE (NASDAQ's side from the dollar's last 60 s, at 2,337 moments of his sittings): +-7 race won 49.7%
+
+  PREDICTIONS
+   C1 no window survives Holm -> RIGHT (smallest 1.00)
+   C2 rule 45-55% -> RIGHT (49.7%)

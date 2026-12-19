@@ -1,61 +1,61 @@
 ==== NFP (8:30 New York): 199 events (2010-02-05 .. 2026-09-04), 4141 control days at 08:30 New York; split 2020-01-10
-   clock check summer: n 121, biggest 1-min move at offset 0 in 64% (offsets {0: 78, 1: 9, 2: 8})
+   clock check summer: n 121, biggest 1-min move at offset 0 in 67% (offsets {0: 81, 1: 8, 2: 7})
    clock check winter: n  70, biggest 1-min move at offset 0 in 57% (offsets {0: 40, 1: 12, 2: 5})
-   release-minute |move|: event median 24.6bp vs control 3.3bp
-   straddle +-5bp: triggered in 192 events, both sides touched inside ONE minute in 49 (26%); trigger bar runs past the level by median 34.4bp / mean 43.0bp (the slippage a level fill ignores)
-   straddle +-10bp: triggered in 192 events, both sides touched inside ONE minute in 27 (14%); trigger bar runs past the level by median 28.7bp / mean 36.4bp (the slippage a level fill ignores)
-   straddle +-20bp: triggered in 190 events, both sides touched inside ONE minute in 11 (6%); trigger bar runs past the level by median 18.9bp / mean 29.1bp (the slippage a level fill ignores)
+   release-minute |move|: event median 26.1bp vs control 3.4bp
+   straddle +-5bp: triggered in 192 events, both sides touched inside ONE minute in 50 (26%); trigger bar runs past the level by median 38.8bp / mean 44.3bp (the slippage a level fill ignores)
+   straddle +-10bp: triggered in 192 events, both sides touched inside ONE minute in 28 (15%); trigger bar runs past the level by median 29.4bp / mean 37.3bp (the slippage a level fill ignores)
+   straddle +-20bp: triggered in 190 events, both sides touched inside ONE minute in 11 (6%); trigger bar runs past the level by median 19.3bp / mean 29.5bp (the slippage a level fill ignores)
    rule                               taken   gross     net  ctl net  excess      t  tune t  hold t   2se  verdict
-   A follow, +1m, hold 15m              192   +4.49   +1.55    -3.18   +4.73  +1.79   +1.44   +1.04   5.3  fail
-   A follow, +1m, hold 60m              191   +4.59   +1.65    -2.72   +4.37  +1.10   +1.40   -0.13   7.9  fail
-   A follow, +2m, hold 15m              192   +4.81   +1.87    -3.21   +5.08  +2.16   +1.02   +2.21   4.7  fail
-   A follow, +2m, hold 60m              191   +7.34   +4.40    -2.52   +6.92  +1.85   +1.89   +0.51   7.4  fail
-   A follow, +5m, hold 15m              192   -2.05   -4.99    -3.14   -1.85  -0.79   -1.16   +0.31   4.6  fail
-   A follow, +5m, hold 60m              191   -0.02   -2.96    -2.63   -0.33  -0.09   +0.12   -0.35   7.3  fail
-   B break 5m range, level              177   +1.23   -3.71    -3.94   +0.24  +0.05   +0.48   -0.45   9.3  fail
-   B break 5m range, close              177   -0.89   -5.83    -4.69   -1.14  -0.24   +0.25   -0.64   9.3  fail
-   B break 5m range, extreme            177   -5.91  -10.85    -7.11   -3.75  -0.80   -0.34   -0.81   9.3  fail
-   B break 15m range, level             159   +0.95   -3.99    -4.49   +0.50  +0.10   +0.98   -0.83   9.6  fail
-   B break 15m range, close             159   +0.24   -4.70    -5.19   +0.49  +0.10   +0.98   -0.83   9.7  fail
-   B break 15m range, extreme           159   -5.02   -9.96    -7.57   -2.39  -0.49   +0.34   -1.03   9.7  fail
-   C straddle +-5bp, level              192  +25.35  +20.41    -3.13  +23.54  +5.23   +4.31   +2.95   9.0  PASS
-   C straddle +-5bp, close              192   +2.12   -2.82    -5.21   +2.39  +0.65   +1.27   -0.65   7.4  fail
-   C straddle +-5bp, extreme            192   -6.42  -11.36    -8.09   -3.27  -0.87   +0.03   -1.52   7.5  fail
-   C straddle +-10bp, level             191  +24.39  +19.45    -3.93  +23.38  +4.76   +4.32   +2.11   9.8  PASS
-   C straddle +-10bp, close             191   +3.65   -1.29    -5.26   +3.97  +0.93   +1.82   -1.03   8.4  fail
-   C straddle +-10bp, extreme           191   -6.81  -11.75    -8.57   -3.17  -0.75   +0.45   -2.00   8.5  fail
-   C straddle +-20bp, level             190  +22.41  +17.47    -4.33  +21.80  +4.16   +4.11   +1.43  10.4  fail
-   C straddle +-20bp, close             190   +6.88   +1.94    -5.39   +7.33  +1.54   +2.31   -0.58   9.4  fail
-   C straddle +-20bp, extreme           190   -4.93   -9.87    -9.26   -0.61  -0.13   +0.91   -1.54   9.5  fail
+   A follow, +1m, hold 15m              192   +3.86   +0.92    -3.35   +4.26  +1.60   +1.41   +0.78   5.3  fail
+   A follow, +1m, hold 60m              191   +2.98   +0.04    -2.87   +2.91  +0.72   +1.34   -0.69   8.0  fail
+   A follow, +2m, hold 15m              192   +4.32   +1.38    -3.45   +4.83  +2.03   +1.02   +1.98   4.7  fail
+   A follow, +2m, hold 60m              191   +5.71   +2.77    -2.70   +5.47  +1.44   +1.89   -0.19   7.6  fail
+   A follow, +5m, hold 15m              192   -2.42   -5.36    -3.19   -2.18  -0.93   -1.15   +0.04   4.7  fail
+   A follow, +5m, hold 60m              191   -1.23   -4.17    -2.74   -1.43  -0.39   +0.12   -0.87   7.3  fail
+   B break 5m range, level              177   +1.89   -3.05    -4.08   +1.03  +0.22   +0.42   -0.13   9.5  fail
+   B break 5m range, close              177   -0.36   -5.30    -4.83   -0.46  -0.10   +0.19   -0.34   9.4  fail
+   B break 5m range, extreme            177   -5.34  -10.28    -7.22   -3.07  -0.65   -0.40   -0.51   9.4  fail
+   B break 15m range, level             158   +1.65   -3.29    -4.76   +1.47  +0.30   +1.01   -0.56   9.8  fail
+   B break 15m range, close             158   +0.78   -4.16    -5.44   +1.28  +0.26   +1.00   -0.61   9.9  fail
+   B break 15m range, extreme           158   -4.42   -9.36    -7.81   -1.55  -0.31   +0.37   -0.79   9.9  fail
+   C straddle +-5bp, level              192  +25.43  +20.49    -3.30  +23.79  +5.29   +4.33   +3.03   9.0  PASS
+   C straddle +-5bp, close              192   +1.63   -3.31    -5.39   +2.08  +0.56   +1.23   -0.74   7.4  fail
+   C straddle +-5bp, extreme            192   -7.06  -12.00    -8.28   -3.71  -0.99   -0.02   -1.64   7.5  fail
+   C straddle +-10bp, level             191  +24.31  +19.37    -3.98  +23.36  +4.75   +4.33   +2.09   9.8  PASS
+   C straddle +-10bp, close             191   +3.17   -1.77    -5.28   +3.51  +0.82   +1.79   -1.17   8.5  fail
+   C straddle +-10bp, extreme           191   -7.51  -12.45    -8.60   -3.85  -0.90   +0.41   -2.21   8.5  fail
+   C straddle +-20bp, level             190  +22.02  +17.08    -4.64  +21.72  +4.14   +4.07   +1.43  10.4  fail
+   C straddle +-20bp, close             190   +6.38   +1.44    -5.68   +7.12  +1.49   +2.27   -0.62   9.4  fail
+   C straddle +-20bp, extreme           190   -5.65  -10.59    -9.56   -1.02  -0.21   +0.87   -1.64   9.5  fail
    cells passing both halves: 2 of 21   (bp per trade; 2se = smallest mean that would reach t 2 on this sample)
 
 ==== FOMC statement (14:00 New York, 2013 on): 108 events (2013-03-20 .. 2026-09-16), 4232 control days at 14:00 New York; split 2021-04-28
-   clock check summer: n  75, biggest 1-min move at offset 0 in 39% (offsets {0: 29, 1: 13, 2: 8})
+   clock check summer: n  75, biggest 1-min move at offset 0 in 48% (offsets {0: 36, 1: 13, 2: 10})
    clock check winter: n  29, biggest 1-min move at offset 0 in 41% (offsets {0: 12, 3: 5, 1: 3})
-   release-minute |move|: event median 16.4bp vs control 1.3bp
-   straddle +-5bp: triggered in 107 events, both sides touched inside ONE minute in 38 (36%); trigger bar runs past the level by median 21.0bp / mean 30.7bp (the slippage a level fill ignores)
-   straddle +-10bp: triggered in 106 events, both sides touched inside ONE minute in 18 (17%); trigger bar runs past the level by median 18.8bp / mean 27.6bp (the slippage a level fill ignores)
-   straddle +-20bp: triggered in 103 events, both sides touched inside ONE minute in 2 (2%); trigger bar runs past the level by median 13.5bp / mean 20.7bp (the slippage a level fill ignores)
+   release-minute |move|: event median 18.3bp vs control 1.3bp
+   straddle +-5bp: triggered in 108 events, both sides touched inside ONE minute in 41 (38%); trigger bar runs past the level by median 30.3bp / mean 34.2bp (the slippage a level fill ignores)
+   straddle +-10bp: triggered in 108 events, both sides touched inside ONE minute in 21 (19%); trigger bar runs past the level by median 25.0bp / mean 29.8bp (the slippage a level fill ignores)
+   straddle +-20bp: triggered in 106 events, both sides touched inside ONE minute in 2 (2%); trigger bar runs past the level by median 15.3bp / mean 21.5bp (the slippage a level fill ignores)
    rule                               taken   gross     net  ctl net  excess      t  tune t  hold t   2se  verdict
-   A follow, +1m, hold 15m              105   +5.77   +2.83    -2.77   +5.60  +1.62   +0.89   +1.53   6.9  fail
-   A follow, +1m, hold 60m              105   +5.62   +2.68    -3.09   +5.77  +0.96   +1.06   +0.26  12.0  fail
-   A follow, +2m, hold 15m              105   +2.54   -0.40    -2.84   +2.45  +0.70   +0.05   +1.19   7.0  fail
-   A follow, +2m, hold 60m              105   +8.01   +5.07    -2.61   +7.68  +1.28   +1.13   +0.64  12.0  fail
-   A follow, +5m, hold 15m              105   +3.66   +0.72    -3.28   +4.00  +1.50   +1.30   +0.78   5.3  fail
-   A follow, +5m, hold 60m              105  +10.11   +7.17    -3.34  +10.51  +1.88   +2.28   +0.40  11.2  fail
-   B break 5m range, level              101  +14.74   +9.80    -5.10  +14.90  +2.29   +1.87   +1.41  13.0  fail
-   B break 5m range, close              101  +13.97   +9.03    -5.45  +14.48  +2.29   +2.05   +1.27  12.6  fail
-   B break 5m range, extreme            101   +9.38   +4.44    -6.64  +11.08  +1.73   +1.43   +1.04  12.8  fail
-   B break 15m range, level              97  +10.91   +5.97    -5.67  +11.64  +2.01   +1.27   +1.54  11.6  fail
-   B break 15m range, close              97  +10.70   +5.76    -6.06  +11.81  +2.03   +1.33   +1.50  11.6  fail
-   B break 15m range, extreme            97   +6.03   +1.09    -7.26   +8.35  +1.46   +0.78   +1.21  11.4  fail
-   C straddle +-5bp, level              107  +17.21  +12.27    -5.13  +17.40  +2.68   +1.92   +1.86  13.0  fail
-   C straddle +-5bp, close              107   +4.89   -0.05    -5.65   +5.60  +1.07   +0.80   +0.70  10.5  fail
-   C straddle +-5bp, extreme            107   -2.22   -7.16    -6.88   -0.28  -0.05   +0.05   -0.13  10.3  fail
-   C straddle +-10bp, level             106  +12.96   +8.02    -5.03  +13.05  +1.90   +1.65   +0.98  13.7  fail
-   C straddle +-10bp, close             106   +0.07   -4.87    -5.62   +0.75  +0.13   +0.21   -0.07  11.6  fail
-   C straddle +-10bp, extreme           106   -9.72  -14.66    -7.26   -7.40  -1.27   -0.90   -0.93  11.6  fail
-   C straddle +-20bp, level             103  +17.71  +12.77    -4.57  +17.34  +2.25   +1.87   +1.27  15.3  fail
-   C straddle +-20bp, close             103   +9.22   +4.28    -5.49   +9.77  +1.41   +1.07   +0.90  13.8  fail
-   C straddle +-20bp, extreme           103   -2.45   -7.39    -8.15   +0.76  +0.11   -0.01   +0.14  14.2  fail
-   cells passing both halves: 0 of 21   (bp per trade; 2se = smallest mean that would reach t 2 on this sample)
+   A follow, +1m, hold 15m              104   +7.75   +4.81    -2.86   +7.66  +2.17   +1.22   +2.04   7.1  fail
+   A follow, +1m, hold 60m              104   +8.43   +5.49    -3.24   +8.73  +1.42   +1.56   +0.41  12.3  fail
+   A follow, +2m, hold 15m              103   +3.33   +0.39    -2.86   +3.25  +0.90   +0.26   +1.24   7.3  fail
+   A follow, +2m, hold 60m              103  +10.00   +7.06    -2.58   +9.64  +1.58   +1.37   +0.81  12.2  fail
+   A follow, +5m, hold 15m              104   +4.39   +1.45    -3.24   +4.69  +1.69   +1.78   +0.39   5.5  fail
+   A follow, +5m, hold 60m              104  +13.64  +10.70    -3.29  +13.99  +2.44   +2.82   +0.68  11.4  fail
+   B break 5m range, level              102  +15.25  +10.31    -4.94  +15.25  +2.27   +1.81   +1.45  13.5  fail
+   B break 5m range, close              102  +14.52   +9.58    -5.28  +14.85  +2.27   +1.97   +1.34  13.1  fail
+   B break 5m range, extreme            102   +9.81   +4.87    -6.48  +11.35  +1.71   +1.37   +1.09  13.3  fail
+   B break 15m range, level              98  +10.75   +5.81    -5.33  +11.14  +1.82   +1.19   +1.35  12.2  fail
+   B break 15m range, close              98  +10.73   +5.79    -5.73  +11.52  +1.86   +1.29   +1.32  12.4  fail
+   B break 15m range, extreme            98   +5.73   +0.79    -6.94   +7.72  +1.27   +0.71   +1.01  12.2  fail
+   C straddle +-5bp, level              108  +21.42  +16.48    -5.09  +21.58  +3.25   +2.26   +2.34  13.2  PASS
+   C straddle +-5bp, close              108   +7.79   +2.85    -5.61   +8.46  +1.57   +1.08   +1.13  10.7  fail
+   C straddle +-5bp, extreme            108   +0.52   -4.42    -6.85   +2.43  +0.46   +0.33   +0.31  10.5  fail
+   C straddle +-10bp, level             108  +17.00  +12.06    -5.06  +17.11  +2.48   +1.97   +1.49  13.8  fail
+   C straddle +-10bp, close             108   +3.07   -1.87    -5.64   +3.78  +0.64   +0.47   +0.41  11.8  fail
+   C straddle +-10bp, extreme           108   -6.74  -11.68    -7.28   -4.40  -0.75   -0.65   -0.43  11.8  fail
+   C straddle +-20bp, level             106  +20.27  +15.33    -4.27  +19.60  +2.56   +1.96   +1.64  15.2  fail
+   C straddle +-20bp, close             106  +11.56   +6.62    -5.19  +11.81  +1.71   +1.11   +1.29  13.7  fail
+   C straddle +-20bp, extreme           106   -0.63   -5.57    -7.85   +2.29  +0.32   +0.02   +0.43  14.2  fail
+   cells passing both halves: 1 of 21   (bp per trade; 2se = smallest mean that would reach t 2 on this sample)

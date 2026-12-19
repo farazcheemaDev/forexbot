@@ -1,0 +1,19 @@
+backtest/his_calm_compare.py, 2026-12-19 00:05 UTC
+
+A) NEXT-SWING DIRECTION, cross-fitted by alternating months (37 features; race +-X)
+  ALL moments                n 518,617 | AUC 0.504 / 0.503 | surest 1%  53.0% (5187) | surest 5%  50.7%
+  CALM moments (X <= 7.0)    n 299,408 | AUC 0.502 / 0.504 | surest 1%  50.9% (2995) | surest 5%  50.5%
+  very calm (X <= 5.0)       n 173,946 | AUC 0.498 / 0.507 | surest 1%  48.3% (1740) | surest 5%  50.2%
+
+B) HIS CALM CLICKS (26 of 69) vs calm same-sitting moments: rank of his side-aligned value (0.5 = ordinary), two-sided p, Holm
+  flow300        rank 0.592  p 0.1045  Holm 1.000  (n 26)
+  mv1200         rank 0.425  p 0.1836  Holm 1.000  (n 26)
+  pos300         rank 0.573  p 0.1986  Holm 1.000  (n 26)
+  mv180          rank 0.572  p 0.2048  Holm 1.000  (n 26)
+  tod            rank 0.433  p 0.2389  Holm 1.000  (n 26)
+  mv20           rank 0.566  p 0.2407  Holm 1.000  (n 26)
+  pace30         rank 0.447  p 0.3459  Holm 1.000  (n 26)
+  mv120          rank 0.551  p 0.3711  Holm 1.000  (n 26)
+  eff300         rank 0.549  p 0.3896  Holm 1.000  (n 26)
+  rng300         rank 0.545  p 0.4257  Holm 1.000  (n 26)
+  calm model (trained on the other months) agrees with his side 50% (26)

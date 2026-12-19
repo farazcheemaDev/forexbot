@@ -1,0 +1,25 @@
+backtest/his_draw_liquidity.py, 2026-11-26 22:31 UTC; CME minutes to 2026-10-29
+
+A. HIS SIDE vs THE RULE at his clicks (41 of 46 statement NASDAQ clicks have levels)
+   R1 nearest draw        calls  39  his side agrees  17 ( 43.6%)  p 0.522  Holm 1.000
+   R2 after a sweep       calls  14  his side agrees   6 ( 42.9%)  p 0.791  Holm 1.000
+   R3 premium/discount    calls  41  his side agrees  20 ( 48.8%)  p 1.000  Holm 1.000
+   R4 opening range       calls  24  his side agrees   9 ( 37.5%)  p 0.307  Holm 1.000
+
+B. EACH RULE AS A TRADE: the +-7 race (10 min, mid) at every minute close + 14 s, 10:00-15:45 New York
+   seen days used: 173
+     R1 nearest draw        n  58057  won  49.4%  (day-se  0.4)  days 173
+     R2 after a sweep       n  20693  won  48.8%  (day-se  0.9)  days 127
+     R3 premium/discount    n  59446  won  50.2%  (day-se  0.3)  days 173
+     R4 opening range       n  35646  won  49.3%  (day-se  0.6)  days 170
+   fresh days used: 30
+     R1 nearest draw        n  10324  won  49.7%  (day-se  0.6)  days 30
+     R2 after a sweep       n   1196  won  50.6%  (day-se  3.3)  days 14
+     R3 premium/discount    n  10324  won  50.0%  (day-se  0.7)  days 30
+     R4 opening range       n   5885  won  50.5%  (day-se  2.3)  days 29
+
+PREDICTIONS
+  L1 his side agrees 35-65% with every rule, none Holm < 0.05 -> RIGHT
+  L2 every rule wins 46-55% of races on both day sets -> RIGHT
+  L3 R2 not above 55% on both day sets -> RIGHT
+  LEAD (60%+ with him, p < 0.05, 56%+ races on both sets): none

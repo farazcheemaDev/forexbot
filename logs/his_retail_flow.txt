@@ -1,0 +1,33 @@
+backtest/his_retail_flow.py - retail (sub-penny) prints identified: 6,085,356 (buys 66%); notional 47.3 $bn
+  micro-futures trades: 2,469,143 outright; 1-2 lots 81% of trades, 5+ lots 7%
+  46 of his entries, 1763 sitting moments; baseline (his side at the sitting moments) 55.7%
+
+  reading (his way > 0)           A agree      p  B rank      p  C rule
+   retail_shares_5s                   44%   0.54    0.47   0.52     51%
+   retail_shares_15s                  55%   0.65    0.50   0.96     52%
+   retail_shares_60s                  55%   0.65    0.53   0.48     48%
+   retail_shares_120s                 64%   0.10    0.58   0.09     50%
+   retail_count_5s                    48%   0.88    0.43   0.11     50%
+   retail_count_15s                   52%   0.88    0.44   0.12     49%
+   retail_count_60s                   52%   0.88    0.47   0.35     50%
+   retail_count_120s                  52%   0.88    0.51   0.71     49%
+   mnq_small_5s                       45%   0.65    0.51   0.86     52%
+   mnq_small_15s                      39%   0.17    0.47   0.49     53%
+   mnq_small_60s                      46%   0.66    0.49   0.76     50%
+   mnq_small_120s                     52%   0.88    0.52   0.64     53%
+   mnq_large_5s                       44%   0.52    0.47   0.45     52%
+   mnq_large_15s                      48%   0.88    0.50   1.00     53%
+   mnq_large_60s                      48%   0.88    0.45   0.18     52%
+   mnq_large_120s                     57%   0.46    0.51   0.78     50%
+   mnq_small_minus_large_5s           50%   1.00    0.53   0.51     55%
+   mnq_small_minus_large_15s          39%   0.18    0.47   0.53     53%
+   mnq_small_minus_large_60s          54%   0.66    0.49   0.84     51%
+   mnq_small_minus_large_120s         50%   1.00    0.52   0.70     50%
+
+  smallest p: retail_shares_120s rank 0.094 (Holm over 40: 1.00)
+
+  PREDICTIONS
+   R1 A 35-65% -> RIGHT (39% .. 64%)
+   R2 B 0.40-0.60 -> RIGHT (0.43 .. 0.58)
+   R3 C within 5 points of 56% -> WRONG (48% .. 55%)
+s of 56% -> WRONG (48% .. 55%)

@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\forexbot\backtest\his_minute_rhythm.py", line 154, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "D:\forexbot\backtest\his_minute_rhythm.py", line 116, in main
+    cnt = np.bincount(sec, minlength=36060).astype(float)[:36060]
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: 'list' argument must have no negative elements
+backtest/his_minute_rhythm.py - CME windows: 1310 whole minutes; Exness: 227 tick days
+
+A. ACTIVITY BY SECOND AFTER THE 1-MINUTE CLOSE (trades per second / the minute's mean; 1.00 = average)
+     seconds     NQ    MNQ  Exness

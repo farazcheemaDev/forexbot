@@ -2810,3 +2810,599 @@ Every cross-asset test before (s44, s68, s78, s79, s89) read the seconds BEFORE 
 46 statement NASDAQ trades against the 7 newer ones (10-08 x2, 10-13 x2, 11-12 x3). The 5-24 s cluster: 24 of 46 -> 1 of 7 (Fisher one-sided p 0.069, two-sided 0.104; P(<= 1 of 7 at the old 52%) 0.049; KS 0.076; circular Kuiper 0.20) - suggestive, not significant at n = 7. Hours: pre-market (before 09:30 New York) 4 of 46 (08:54, 08:32, 06:54, 05:11 - 11-12 was not his first pre-market sitting; 07-10 05:11 NY is 14:11 Pakistan time) -> 3 of 7 (Fisher one-sided 0.041); inside his two Pakistan-time windows of s67 34 of 46 -> 2 of 7 (0.028). Unchanged: hold (median 78 s vs 84 s, p 0.82), banked points (+9.17 vs +9.18, p 0.95; 28% vs 29% within a point of +7), the race (36 of 41 vs 7 of 7), ticket gaps (10-13: 5 and 2 over 84 s and 72 s holds, in counter order; Jan-Sep 1-52, median 6), size (11-12: 0.38 / 0.30 / 0.15% of the account a point, 106 / 85 / 43x notional; June-September medians 0.28-0.59%, 85-176x). The breadth recorder at his 11-12 pre-market clicks: 10-20 of the ~100 stocks printed in a minute (median 14; regular session 98), no pre-market volume (VOLD 0, TRIN empty) - it cannot explain those wins and is not to be weighted for them. D1-D3, D5, D6 right; D4 wrong (the 0.10-lot third trade was smaller). Reading: the 5-24 s reaction to the candle close belonged to his usual evening cash-session sittings, not to the edge - the edge held without it; an alert at the close that carried his information should have kept the cluster, and on 7 trades it (weakly) did not.
 
 VERDICT ACROSS s105-s108. Nothing survives as a way to find his side or his moment from public data: his entry minutes do not look different from the rest of his sittings (s105, AUC 0.48 with a detector that sees a planted setup at 0.84), no outside market moves first after his click (s106), and the one candidate trigger - the reaction to the 1-minute close - weakened while his results did not (s108). With s1-s104 that is every public source on disk put next to his clicks, before, at and after: not found in any of them. What survives is arithmetic, not an edge we can produce: a copy of HIS clicks entered within 5-15 s with a hard stop of 15-25 points and a +10..+15 target is positive on his 46 trades (+4..+9 points a trade, about +1-2.7% a month at 1% risk, falls under 5%), while his own no-stop exit is unsafe for a copy that lags 15 s or more (s107). It needs his clicks in real time; nothing here provides them.
+
+## 109. The forming candle, the last 10-30 s of ticks and session VWAP - ordinary at his clicks (2026-11-22) - backtest/his_forming_vwap.py, logs/his_forming_vwap.txt
+The piece s105 left out on purpose: the 1-minute candle still FORMING at his click second, the tick pace and price speed over the last 10 s against the 20 s before (deceleration), and the session VWAP from CME minute bars with real volume. 46 clicks (42 statement + 4 October; the 11-12 pre-market three have no ticks on disk), each against 30-40 moments at the SAME second of the other minutes of his sitting, so the forming candle is exactly as old. All 11 features ordinary: mean ranks 0.436-0.516, smallest Holm p 0.925 (VWAP distance rank 0.437, raw p 0.084, a faint lean to buying below / selling above VWAP relative to the minutes around). His side with the forming candle 22 of 43 (51%), with the last 10 s 24 of 46, against VWAP's side 23 of 46 (50%); the tick pace ratio ranks 0.436, the price deceleration 0.516 - he does not click on a slowing tape. As rules on 225 tick days (73,920 moments at second 14): fade a decelerating forming candle 35.5% / 50.0% of +-7 races (172 / 64), follow it 33.3% / 32.8%, toward VWAP 35.5% / 39.2%, away 34.4% / 37.3% - the random baseline at the quote (~35-38%), none near the 50% break-even. F1-F5 right. With s105, the 1-minute chart - closed bars and the forming one - and VWAP carry neither his moment nor his side.
+
+## 110. His staircase pullback, practised on replay with a hard -15 stop and his daily cap - no side (2026-11-27) - backtest/his_staircase_practice.py, logs/his_staircase_practice.txt
+The user: pick one picture-book setup, practise it on 1-minute replay with a hard -15 stop, cap yourself, deduce a strategy. The staircase pullback in a 15-30-minute trend (W bars climbing in steps, no climax bar, the extreme within 8 bars, a 15-50% pull, then a resume close), +7 / -15 / 10 minutes, at most 3 trades a day, stop after a loss or at +14; four versions practised on NQ 2010-2017, the best frozen (W 30, K 10) and traded unseen. NQ 2018-26: 299 trades, -2.25 points a trade at the Exness cost (day-t -3.95), -0.95 at a futures cost (t -1.74); gross about -0.1 to -0.2 - no direction; the flipped side and random entries lose a little more (the bracket's shape), 4 of 9 years positive at the futures cost. Exness ticks: seen 16 trades +0.24, fresh 7 trades -10.62 (too few). It never fires at the minute before his clicks (0 of 46). S6 right, S1-S5 wrong as worded (my arithmetic: the 10-minute cap, the era's point scale, the cap rarely binding on a rare setup). The practised setup is a coin flip, the same wall as s65 / s81 / s104.
+
+## 111. His discipline wrapped around a REAL edge (the NASDAQ noise rule) - it destroys the edge, except his monthly stop (2026-11-27) - backtest/noise_his_discipline.py, logs/noise_his_discipline.txt
+The user: 'all the other edges we have tried we haven't really tested on his discipline'. The noise rule's own entries (CME NQ 2010-2026, +2.27 bp a day, reproduced exactly) with his exits: +2.8 bp target no stop (= his +7 points at ~25,000) -3.67 bp a day while winning 92% of trades; +2.8 / -6 bp -5.46; +4 / -6 -4.83; +10 / -20 -1.77; +20 / -40 +0.15; the rule's exit plus a -6 bp cut -0.23 - all below the rule's own exit on both halves (paired t -1.6 .. -9.7). The edge lives in the few days that run (37% of the rule's trades win); a small target caps them and 3-4 trades a day instead of 0.8 multiply the cost. His day cap (3 trades, stop after a loss): +2.03 vs +2.27 bp a day, fall at x5 65% -> 51% - like betting smaller. Post hoc: his monthly +10% stop at x5 lifts CAGR on both halves (+8.0 -> +10.2%, +49.3 -> +56.0%) with the worst month unchanged; at x3 tune only. His package needs his kind of side (right ~90% over minutes); on a small slow edge it turns a winner into a loser. D1-D5 right.
+
+## 112. The expert's side - ICT 'draw on liquidity', after-the-sweep, premium / discount, the opening-range break - not his, not a side (2026-11-27) - backtest/his_draw_liquidity.py, logs/his_draw_liquidity.txt
+The user: 'search the web, think like a trader with years of experience'. The web (NexusFi / ATAS / NinjaTrader order-flow guides, ICT Silver Bullet write-ups, SMT indicator pages) offered one SIDE rule never tested at his clicks: price is drawn to the untapped highs / lows (yesterday's, the overnight's, the opening range) and after one side is swept the draw is the other; his windows sit on ICT's Silver Bullet hours. Levels from CME NQ minutes at the last closed bar. His side agrees with the nearest draw 17 of 39 (44%), after-a-sweep 6 of 14, premium / discount 20 of 41, the opening-range break 9 of 24 (Holm 1.00 all). As trades on every window minute: 48.8-50.2% of +-7 races on 173 seen days, 49.7-50.6% on 30 fresh days. The web's sources show no tested win rate and say scalpers react rather than predict. L1-L3 right.
+
+## 113. Inside his second, at 100 ms - no wave; the move builds slowly after the click (2026-11-27) - backtest/his_subsecond.py, logs/his_subsecond.txt
+The user: 'can you check the 1-second clock yourself'. Real CME NQ prints (ns) around his 46 entries and Exness ticks (ms) around them and 3,360 same-sitting control moments, at 100-ms steps. Signed his way from T-5 s: CME +0.70 at T-3, +0.07 at T-0.5 (a small dip against him just before the click), +0.33 at T, +0.97 at T+1, +1.47 at T+5; Exness +1.23 at T+1, +2.63 at T+10, +5.67 at T+20, +6.08 at T+30. No 100-ms step before T moves his way for more than a third of entries; the largest 100-ms jump around the click equals the one seconds earlier. His fill cannot be located inside the second (basis error 1.5 points vs a 0.75-point move). So the 1-second clock hides no burst he reacts to: he clicks into a small pullback and the market drifts his way for half a minute. M1-M3 right.
+
+## 114. His trades second by second - drawn, looked at, tested: no shape carries his side (2026-11-27) - backtest/his_micro_shape.py, logs/his_micro_shape.txt, logs/his_micro_shape/page_01..06.png
+The user: 'study the charts of his trades, find a pattern'. All tick-day entries drawn on a 1-second Exness mid, 60 s either side, signed his way. By eye: every shape - continuation after a 20-40-point run his way (#20, #22, #23, #26, #40), fades of a similar run against him (#19, #24, #27, #29, #36, #37), flat tape (#4, #38, #39); identical-looking minutes get opposite sides. Measured: the T-15 -> T-3 push is his way in 41% and against in 41% (control 46% his way); the last 3 s pull back against him in 57% (control 44%, his known micro-pullback lean); the s113 average shape (push then pullback) at 22% of his clicks vs 21% of control moments; as a rule 49.3-49.5% of +-7 races on seen days, 51.2-51.7% on fresh. U1-U3 right.
+
+## 115. A second look: quiet tape at the day's extreme -> fade the day; it was his, not the market's (2026-11-27) - backtest/his_quiet_extreme.py, logs/his_quiet_extreme.txt
+The user: 'are you sure, look again'. Sorting his 42 tick-day entries by the last 60 s: in quiet tape (12) he mostly faded the day near its extreme (8 of 12; all 11 resolved won), in active tape running his way (14) he mostly went with the day at the extreme it pushed. As rules at every window minute: quiet fade at the day's extreme 48.7% of 191 races on 28 seen days (the days his own fades came from), 60.6% of 66 on 6 fresh days (se 17 points: noise); active follow 48.3% of 2,735 / 48.2% of 900. The same kind of moment he won 11 of 11 wins about half the time when every one is counted. No LEAD.
+
+## 116. The pro's fair-value screen - futures rich / cheap against QQQ, the big stocks ahead of the index - not his side (2026-11-27) - backtest/his_fair_value.py, logs/his_fair_value.txt
+The user: 'keep looking, try something else'. Index-futures desks watch the premium; arbitrage closes it within about a minute. On his 30 windows (NQ bbo-1s, QQQ and the 8 mega-caps' lit prints): futures cheap -> buy agrees with his side 6 of 11; mega-caps ahead of QQQ over 60 s -> follow them, 23 of 36 (64%, p 0.13, Holm 0.27). As rules at every 15th second: 50.8% of 924 and 51.9% of 2,996 races. A post-hoc sweep (30 / 60 / 120 s x 1-5 points) keeps the rule at 49-52% and his agreement at 36-64% with no rise as the gap grows: the 64% is the best of 12 cells. F1, F2 right.
+
+## 117. Round numbers as the side - magnet to the next 100 / 50, cascade through the one crossed - nothing (2026-11-27) - backtest/his_round_magnet.py, logs/his_round_magnet.txt
+The one minute-scale structure confirmed in this project is the FX big-figure stop cascade. On CME NQ: his side vs the magnet to the next 100 agrees 5 of 11, to the next 50 7 of 15, the cascade 2 of 3. Sixteen years of NQ minutes (enter at the next open, +-7 race on bars, two-touch minutes dropped): magnet 100 50.4% / 50.1% (tune / holdout), magnet 50 49.6% / 50.0%, cascade 49.2% / 49.7%, random side 49.9% / 50.1%. R2, R3 right; R1 missed only on the 3-call cascade cell.
+
+## 118. Bonds, the dollar, the yen, oil, gold, RTY, ES in the seconds-to-minutes BEFORE his click - nothing (2026-11-27) - backtest/his_macro_lead.py, logs/his_macro_lead.txt
+s106 showed the macro markets are flat after his click; this looks before it (CME bbo-1s, his 31 windows; each market signed so + is good for NASDAQ; 5-300 s look-backs, scaled by the market's own second-to-second sd). 48 cells, every Holm 1.00. The best: the 10-year and 30-year bond futures had moved his way over the previous 5 minutes before 71% / 69% of his clicks (22 of 31, 18 of 26; raw p 0.029 / 0.076) - but trading NQ the way bonds leaned over 5 minutes wins 49.6% / 48.6% of races in the same windows, so it carries no direction. Other markets 34-67% his way, rules 48-54%. K2 right, K1 / K3 wrong as worded (one rank of 0.40; the bond lean).
+
+## 119. The big picture: 30 minutes either side of every click, the day, the candles - HIS SIDE IS STILL RIGHT AN HOUR LATER (2026-12-05) - backtest/his_big_picture.py, logs/his_big_picture.txt, logs/his_big_picture/page_01..08.png
+The user: "look at all the angles ... be in his shoes ... 30 mins before and after". Every click on CME NQ 1-minute candles (front contract by session volume) with volume, session VWAP and the opens, plus the day's context, against same-clock-time controls. The new fact: the move his way does not stop at his +7. His-way from the last complete minute: +1 min +8.8, +5 +10.5, +10 +12.2, +30 +22.6 (67%, t 2.8), +60 +35.6 (71%); 30-minute adverse excursion -26 vs -48 for controls. First click of each of the 31 sittings only: +60 +39.5, median +35, 23 of 30 his way (p 0.005). Same-day moments within 30 minutes on HIS side carry about half of the hour (+21.8 at +60) but none of the first five minutes (+0.2..+1.2) - the minutes are his moment, the hour is a direction he is on. The right null is a 7-point winner picked in hindsight (7,007 random 2026 moments): it drifts +10 and stops; his first clicks beat it at t 0.75 / 1.30 / 1.72 (+10 / +30 / +60 min), 20 of 30 above it at +60 - suggestive, not proven. Out of sample (his 7 newer clicks, 3 sittings, Exness MT5 minutes): +30 min his way 3 of 3, +60 min 2 of 3. The context at his click is ordinary on every axis (with / against the day's move, the last 30 / 10 / 5 / 1 min, VWAP, range position: 40-55%, Holm 1.00; volatility 1.12x usual, volume 0.91x usual, ranks 0.45-0.50), and by eye the 45 charts hold every picture (spike fades, slide bottoms, V turns, trend sells, flat tape). B1 wrong; B2, B3 right. So the hypothesis it leaves: he is a direction caller on an HOUR scale whose view is not on the NQ chart, and the 7-point exit is the first slice of that view.
+
+## 120. How much of his 88% is 'knowing the next hour'? About 5% (2026-12-05) - backtest/his_hour_oracle.py, logs/his_hour_oracle.txt
+
+A noisy-oracle decomposition on the Exness tick mid (179 seen + 43 fresh days, every 1-minute close + 14 s, 10:00-15:00 New York). An oracle that KNOWS the next hour's direction and takes it wins the +-7 race only 54.4% (seen) / 53.7% (fresh): the hour's direction barely tells which 7 points come first. His +60 drift on the same mid (+33.0, first clicks +37.2) implies an hour accuracy of 0.76 (se 0.11); an oracle at 0.76 wins 52.0% of races - an hour view explains about 5% of his excess over 50%. His pullback habit adds at most 1.7 points. O1, O3 wrong (I expected the hour to explain much more); O2, O4 right. So s119's hypothesis (the +7 is the first slice of an hour view) is refuted as the source of his race wins: the 88% is a MINUTE edge, and the hour tilt is a separate, weaker thing riding on top.
+
+## 121. Does he enter at the start of a leg? Between a perfect minute caller and a perfect leg caller, nearer the minute (2026-12-05) - backtest/his_leg_start.py, logs/his_leg_start.txt
+
+His entry mid ranked inside the 90 minutes around it (0 = the best price of the stretch for his side): his 38 clicks 0.398 (8% in the best tenth, +60 drift +22.1); random side 0.505 (7%, -1.1); the race winner picked in hindsight 0.442 (11%, +8.8); the race-and-hour winner in hindsight 0.304 (19%, +65.4). Against the hindsight race winner p 0.133, against the perfect leg caller p 0.017. He is not a leg-start picker; his hour tilt is real-looking but small next to his minute edge. S1 wrong, S2, S3 right.
+
+## 122. What drives NASDAQ's next hour, and is it his? A small real cross-market signal since 2021 - and it is NOT his (2026-12-05) - backtest/his_hour_drivers.py, logs/his_hour_drivers.txt
+
+76,473 moments on 4,148 NQ days (2010-26) with NQ, S&P, DAX, yen, euro, aussie and gold over 30 / 60 minutes (HistData minutes, as-of the minute before). No single feature calls the next hour beyond 53% on both halves. A walk-forward logistic: pooled AUC 0.524 - about 0.50 in 2014-20, 0.540-0.557 every year 2021-26, most confident 20% right 56.6% (D2 wrong: I expected nothing). At his 46 clicks no feature agrees with his side beyond 62% (Holm 1.00), he leans AGAINST 'S&P ahead of NQ' (38%), and the model agrees with him 22 of 45 (49%). His hour tilt is not cross-market intraday momentum. Independent of him, post hoc (2021 split chosen after looking): one trade a day at the model's most confident call nets +2.71 bp (t 2.89) in 2021-26, +1.75 bp gross (t 1.7) in 2014-20, daily correlation with the NOISE book ~0 (-0.025 / +0.031) and +1.4..+1.7 bp on the days NOISE is flat. A lead for a second NASDAQ book, not a claim: it needs a registered test on data it has not seen.
+
+## 123. The hour book registered and read on unseen data - DEAD; and a HistData clock bug that made s122's lead (2026-12-05) - backtest/hour_book_registered.py, backtest/histdata_1m.py (dst_gap), logs/hour_book_registered.txt
+
+s122's one-trade-a-day book was frozen (features, 15-minute grid, logistic C=0.1, threshold = the 80th percentile of the TRAINING fit, first call of the day, 60 minutes, 1.27bp) and read once on two stretches never looked at: 2010-13 (B) and Exness minutes 2026-10-01..12-03 (A), with a parity gate on the Exness build. B failed (net -2.01bp, t -1.5). The parity gate failed too (Exness vs HistData feature correlation 0.77-0.90), and chasing it found a DATA BUG: from 2019 HistData's stamps follow Europe's daylight-saving dates, so in the ~4 US/EU gap weeks a year (3 in March, 1 at the end of October) every HistData bar read as New York time is ONE HOUR EARLY (NSXUSD vs CME NQ 30-minute returns in those weeks: correlation -0.04 as read, 0.93 shifted; 2010-18 fine). A value read at T was printed at T + 1 h: a look-ahead in features, a misplaced window around events. Fixed in `histdata_1m.parse` (`dst_gap`, tests/test_histdata_dst.py 4 tests), every parquet rebuilt from its zips (old ones kept as `.pre_dstfix.parquet`; non-gap bars identical; gap-week correlation with Exness now 0.96-0.999 on all six series). Re-run on the corrected data: parity 1.00 on every feature; B net -0.60bp (t -0.4); A 27 trades net -2.2bp: DEAD. s122's own walk-forward falls from AUC 0.524 to 0.512 and the 2021-26 book from +3.98 to +0.11bp gross a day: **the 'small real signal since 2021' was the bug.** His clicks vs the corrected model: 23 of 45 (51%). The bug also touched the forward ledger's 'NASDAQ before the Fed' lead (13 of 128 statements fell in gap weeks, their '5 minutes before' price was 55 minutes after): +0.250% (t 3.14) -> +0.210% (t 2.69), still a lead, its pinned claim now 0.04 too high. The NASDAQ inside-bar lead is unchanged (+0.0792R).
+
+## 124. The leader of the second - whichever market moved first before his click: NO LEAD (2026-12-05) - backtest/his_second_leader.py, logs/his_second_leader.txt
+The user: "there must be something" -> "do 3". Every earlier cross-market test read one market at a time; this asks which market, of 17 (ES, RTY, QQQ, the 8 mega-caps one by one, bonds, euro / yen, gold, oil, VIX), was furthest ahead of NASDAQ in the 5 / 10 / 30 s before each of his 46 statement clicks, and whether its direction is his side. Two rules (D1 the market moving hardest; D2 the market furthest beyond NQ, NQ to catch up), all moments and the strongest third, 12 cells, 5,113 controls. His side won 39 of 45 NQ races (87%). Agreement with his side: 41-59% on all 46, 29-67% on the strong subsets (n 14-21); Holm 1.00 everywhere. As rules the cells win 49.1-51.7% of control races; the best (D2 W5: NQ catches up with whatever moved most beyond it in 5 s) wins 51.7% (t 2.5, both halves) - a sliver far below the 63-72% a 2-point spread needs, and he agrees with it 54%. Mega-caps lead at 46% of his clicks vs 44% of controls; rates 26% vs 14% (p 0.12 overall, echoes s118's bond lean, post hoc). S0, P4 right; P1-P3 wrong only through small cells and the 51.7% sliver. The market ahead of NASDAQ at his second does not carry his side.
+
+## 125. The micro-dip as a rule: NO EDGE (2026-12-06) - backtest/his_microdip.py, logs/his_microdip.txt
+s113's small push-then-pullback before his clicks, tested as a rule on every second of 231 Exness tick days (TUNE 109, HOLDOUT 73, FRESH 49): three shape sizes and three pure seconds-scale reversals win 49.5-50.9% of +-7 races everywhere (22k-100k signals a cell), net = minus the spread. At his 42 clicks the shape appears with his side 7 times vs 3 against (x1.42 enrichment): it is his entry habit (wait for a small dip), not his side. D2, D3 right; D1 wrong by a hair.
+
+## 126. The 4-hour chart and 4-hour levels (his own description): his side does not follow them (2026-12-10) - backtest/his_4h.py
+The user talked to him (2026-12-10): no private source; he watches the 4-hour chart, then the 1-minute, checks support / resistance levels and the news. The 4-hour chart had never been tested. At his 46 statement entries, over all four possible 4h candle phases: last 4h candle 43-50% with his side, 4h trend (EMA20) 43-54%, forming 4h candle 48-53%, 4h range third (top = resistance, bottom = support) 50-52%, nearest 4h swing high / low 44-46%, trend-at-matching-level 38-53%; smallest raw p 0.45. He may look at the 4h chart for context, but it does not set his side.
+
+## 127. A second account's statement (6 NASDAQ, 3 gold trades) and the 4h x 5-minute idea out of sample: it fails (2026-12-10)
+The user added a statement of a second CapitalFX account he trades (issued 2026-12-09; private rows in strategy_analysis/his_statement_2026-12_account2_trades.csv, git-ignored, no name / account number). CLOCK: its header says GMT+5, but the October rows only line up with the market at UTC+6 (price gap 210 on 10-08 = his main account's 209 the same day; 176-180 on all three 10-16 trades; at UTC+5 the gap jumped 254 / 147 -> 106 within minutes); the November rows are right at UTC+5 (115-116). his_score_new.py now takes --clock=N and logs the clock. Scored: 4 of 6 races won (10-08 buy lost; 11-03 buy lost, cut after 7 s at -2.00 and flipped to a sell 15 s later that banked +17.00). All new trades since first contact: 11 of 13 races won (85%). The post-hoc interaction from the 4h test ('in a 4h uptrend go with the last 5 minutes, in a downtrend against them', 29 of 46 = 63% in-sample) on these 13 unseen trades: 5 of 13 (38%) in both 4h phases - it does not hold.
+
+## 128. His own words tested: 4-hour and daily reference levels at all his trades - no lead (2026-12-10)
+55 of his 59 trades (46 statement + 13 new; Exness minute bars, 4h candles on his app's UTC+3 clock) against ~1,600 same-session moments: his distance to the previous 4h candle's high / low, the current 4h open, 4h swing levels, the prior day's high / low and round 100s is ordinary for every one (ranks 0.48-0.51, p >= 0.70). At the nearest reference he fades it 24 of 55 (44%). Within 15 points of one he fades it 10 of 15, but most of those are one session (2026-09-14) - not evidence. Reading: the 4-hour chart is his background; the side is decided on the 1-minute chart by something not in these levels.
+
+## 129. Direction or risk management? His own 59 trades decomposed (2026-12-10, backtest/his_decompose.py)
+52 trades with ticks. DIRECTION is the source: after his click the market moves his way +1.5 / +2.6 / +5.7 / +7.0 points at 5 / 15 / 30 / 60 s (85% his way at 60 s), the same side at other moments of the sitting ~0 (t +4.7); the lead fades by 2 min and is gone by 5. Race +-7 84% vs 55%. EXITS add nothing a simple bracket would not: +-15 from his entries = +9.23, he banks +9.18. His one management skill is timing the hold: median 70 s, where the edge peaks; held 2-10 min the same entries earn less with -114..-160 point tails. LOSS CONTROL is weak: no stop, 8 of 52 trades 7+ against him that he sat through (6 still won), the 2 losers held ~24 min. Sizing: no information. Patterns: sells 96% vs buys 71% (Holm 0.21); nothing survives Holm. So: he predicts a ONE-MINUTE push, and exits when it ends.
+
+## 130. The 1-minute picture at his click: closed candle, engulfing, failed break, forming break, pullback, tick run - nothing (2026-12-10, backtest/his_minute_shape.py)
+Queue items 1-5 (memory trader-tests-queue). 59 clicks vs 1,180 same-sitting moments at the same second of the minute: each reading agrees with his side 38-57% (controls 48-52%, Holm 1.00); as rules they win the +-7 race 47-53%; no reading separates his sells from his buys (p >= 0.14).
+
+## 131. Which days he trades, and probe-and-flip as a rule - nothing tradable (2026-12-10, backtest/his_days_flip.py)
+His 29 sitting days vs 181 other weekdays, read at his first-click clock time: gap, yesterday's range, range so far, last hour, 4h trend all ordinary (ranks 0.46-0.58, Holm >= 0.91); after the fact neither busier nor clearly trendier (p 0.27-0.75). Probe-and-flip from random entries: a 2-3 point move against in 10 s does continue (race 43% -> 52-53% after flipping) but the probe's loss and the second spread make it -2.8..-3.0 points a trade vs -1.9 for holding. His flips win because his read is right, not because flipping is.
+
+## 132. NASDAQ catching up to the S&P / Russell at one minute - nothing (2026-12-11, backtest/his_catchup.py)
+Queue item 9. s118 already read each market's own 60-s move (nothing); this reads the GAP (NQ vs beta x ES / RTY over 15-120 s, CME 1-s mids, 46 clicks). Catch-up agrees with his side 30-46% (best p 0.052, Holm 0.42); as a rule the next minute moves -0.3..+0.9 NQ points and the +-7 race is 49-52%. Post hoc he leans WITH NASDAQ when it leads the S&P (61-70%), which as a rule earns nothing either. User's notes the same day: his stop is mental (levels he watches), and he skips sittings when the market is not doing what he expects - neither visible in his trade record (we only see trades he took).
+
+## 133. The 4-hour and the 1-minute chart together, every level, the day before - his side in neither; he wins more when they disagree (2026-12-11, backtest/his_chart_link.py)
+26 readings at 57 trades (4h trend / slope / candles / RSI / swing levels / structure; yesterday's candle, close, high and low; today so far; 1m momentum 15 / 60 min, EMAs, RSI, VWAP, swing levels, structure; six 4h x 1m combinations) vs 1,140 same-sitting moments: agreement 30-64% vs controls 40-59%, Holm 1.00. Rules: break-following readings 56-57% in his sittings (not checked on ordinary days). POST HOC: 4h trend and 1m 15-min move disagree -> he won 27 of 29 races (controls 56%); agree -> 12 of 17 (controls 51%); Fisher p 0.083; either side. He goes with the 1m 19 times, with the 4h 13 times when they split. One sheet per trade in logs/his_chart_link.txt, charts in logs/his_chart_link/page_01..15.png.
+
+## 134. The "follow the break" rules on all 224 days - dead (2026-12-11, backtest/break_rules_all_days.py)
+s133's five break readings (4h structure, yesterday's close, yesterday's high / low, 1m structure, 1m through a 4h level) at every 2 minutes of every Exness tick day: 48.3-50.3% of +-7 races outside his sittings (buy-every-moment 49.4%), both halves, -1.85..-2.14 points a trade after the half-spread, day t <= 0. s133's 56-57% was noise in its control set.
+
+## 135. Cues read by eye off the chart pages - none real (2026-12-11, backtest/his_chart_cues.py)
+Big forming 4h candle, near the 4h EMA20, a flat 1m patch before the click, right after a sharp 1m leg: his values ordinary against 1,140 same-sitting and 8,038 other-day moments (ranks 0.45-0.55, Holm 1.00); toward the EMA20 54%, following a sharp leg 6 of 9. The pages that caught my eye were memorable, not typical.
+
+## 136. Is he mixing setups by situation? No (2026-12-11, backtest/his_situations.py)
+The user doubted the tests; the power check showed 57 trades miss a 60-70% habit or a mix of setups. Part 1: the five readings closest to his own description scored alone, no multiple-testing penalty: p 0.58-1.00. Part 2 (rules fixed first): at a level he faded only 4 of 13 (controls 47%), followed breaks 6 of 9 (53%), followed trend days 6 of 14 (50%), faded range days 14 of 21 (69%); the mix 53% vs 56%; as a trade on 224 days 49.9% of races, -1.91 points. He wins in every situation (9/10, 6/7, 10/12, 14/17) - his edge does not depend on the chart situation.
+
+## 137. Between 1m support and resistance: against the 1m momentum, or with the 4h? Neither (2026-12-11, backtest/his_box_4h.py)
+The user's idea. 46 trades with a 1m box (nearest 1m swing high / low of the last 2 h), anywhere inside or only in its middle half: against the 1m 5 / 15-min move 39-50% (controls 43-46%), with the 4h trend 39-43% (41-42%), a 1m pullback taken on the 4h side 35-40% (36-38%), p >= 0.64. When the 1m moves with the 4h he follows the 4h 48-55% (controls 46-50%). As trades on 224 days 50-51% of races, -1.75..-1.86 points a trade.
+
+## 138. The burst and its aftermath, second by second - nothing (2026-12-11, backtest/his_burst_phase.py)
+From the expert read of all 57 pages (he trades the digestion after a burst and flips on the same picture). On the Exness tick mid: time since the last burst, bursts in 30 min, share of the burst given back, time since the day's biggest 5-min move - ordinary against the same sitting and other days (ranks 0.46-0.56, Holm 1.00). Following the burst 49%, 38-52% in every retrace / age subset; as rules 49-50% of races. One lean: the last 10 s are more active at his clicks (rank 0.58-0.61, Holm 0.11-0.45) and he follows them 49%.
+
+## 139. The s133 lead (4h vs 1m disagree) is dead (2026-12-11, backtest/his_disagree_check.py)
+On his 60-s move (more power than win / loss) over 36 definitions (4h EMA 10/20/50 x four 4h clock phases x 1m 5/15/30 min): the disagree-minus-agree difference is positive in 15 of 36, t >= 2 in none, median t -0.51; positive only with the 15-min window that s133 happened to use.
+
+## 140. All his habits as confirmations that must line up - loses (2026-12-11, backtest/his_confluence.py)
+The user's idea. In his hours, after a burst, with the last 10 s moving, trade only when 4h trend, 1m 15-min move, 1m EMAs, VWAP, the burst and the last 10 s all agree (or 5 of 6); his exits (+7 / 70 s, +-15). On 224 days: all six 48.7% of +-7 races, -2.05 points a trade (11.7 trades a day); five of six 49.4%, -1.92; the mirror 51.1%, -1.16. Every version loses on both halves. Stacking confirmations that each carry no side gives fewer trades, not better ones.
+
+## 141. When his edge dies, and what happens then (2026-12-11, backtest/his_edge_decay.py)
+The excess over same-sitting moments peaks at 96 s (+8.6 points), is significant from 10 s to 90 s and gone by 3 min. Then his move REVERSES: +7.9 at 90 s to +2.0 at 4 min (90->240 s -5.9 points, t -2.3 vs controls), while ordinary moves of the same size do not (48,174 moments: -0.12). Post hoc, borderline, driven by a minority of large reversals - mostly trades that had not reached +7 by 90 s (a further -8.2 by 4 min); those that had give back -3.0. Activity is barely raised (1.03-1.08 vs 0.96) and no recent high / low stops the move (9% vs 8%). Reading: a temporary push of about 90 s, not information; his +7-in-70-s exit fits it; a trade not working by 90 s is the dangerous one.
+
+## 142. The after-90-s reversal, checked four ways - a tendency, not solid (2026-12-11, backtest/his_reversal_check.py)
+Survives resampling whole sittings (negative in 99.9%), but it is carried by a few large snap-backs (-91.7, -53.2, -35.9): drop 3 and t is -1.6, drop 5 and -1.1; on CME NQ futures it is a third of the size (-1.9 vs +0.5, t -0.8). 45 of his 47 trades reached +7 within 90 s (all within 30 min), so his +7 exit already sits before any reversal and a 90-s time stop would cost about 1 point a trade. Registered for his next trades: the 90->240 s change negative on average, median trade falling.
+
+## 143. His flips against the push window (2026-12-11, chat analysis on his_decompose.trades, no new file)
+The user: he knows the ~90-s window, and that is why he switches direction. Of 23 consecutive same-day pairs within 30 min: 9 flips, 14 same-side repeats. 8 of the 9 flips came after a WON first trade (one after a loss); gaps 15, 27, 39, 57 s (quick) and 156, 196, 363, 427, 474 s (after the push window). In 6 of 9 the first trade's direction was still in profit (+11..+23 points) when he flipped - he faded an extended push. But after a won trade he repeated the same side 13 times vs flipping 8, and the flips' own 4-minute moves were mixed (5 of 8 against them by 4 min; they won because he took +7 fast). Ordinary 7-point pushes do not reverse (s141: -0.12), so "fade after the push" is not a rule on its own. Consistent with the user's reading, 9 flips - too few to separate; added to the registered checks for his next trades.
+
+## 144. How the window "formed again": his repeats vs his flips (2026-12-11, backtest/his_repeat_window.py, pictures logs/his_repeat_window/pair_01..21.png)
+21 pairs with ticks (12 repeats, 9 flips). REPEAT: the first push ran a median 13 points, price came back about 40% of it, the best was ~34 s old, the last 10 s flat - he went the same way again (sell the first lower high after the drop / buy the first higher low); the second trade's own move +3 at 60 s. FLIP: the push ran a median 17 points, the best only ~11 s old and the last 10 s already turning (-2.8) - he faded the spike right at its top; the second trade's move +9 at 60 s, +10 at 90 s. Descriptive, n 12 / 9; tested as rules in s145.
+
+## 145. The repeat and flip shapes as rules - coin flips (2026-12-11, backtest/his_repeat_rules.py)
+"Re-join a push whose best is 15-60 s old, 25-60% given back, last 10 s flat" (20,894 trades) and "fade a push whose best is under 15 s old and turning" (24,817) on 225 days: 49.6% and 49.9% of +-7 races, both halves, -1.9 points a trade after the half-spread. The shapes describe how his re-entries and flips look; they do not pick the moment - he took a handful of these shapes out of the thousands each day.
+
+## 146. The council's integrity test: are his open times honest to the second? Yes, as far as outside data can tell (2026-12-11, chat analysis; council verdict in the chat)
+The council (5 advisors + 5 reviewers) put the timestamps first: s57 proved ticket ORDER, not seconds; an open stamped 30-90 s before the real decision would produce every null so far. Checks: (1) the broker's ticket counter, timed by other trades' close tickets, puts the 3 open tickets it can bracket within an hour at -3, +17, +18 s of their stamps (resolution ~10-30 s) - not 30-90 s. (2) An entry chosen in hindsight would sit at the move's start; his entries are the best price of the surrounding 60 s in only 4% of 52 trades, the market goes a median 3.4 points against him while he is in (3+ points in 52%, 7+ in 15%). (3) Any back-dating is at most the hold; 13 trades held <= 30 s still show +4.3 at 10 s and +13 at 30 s from the stamp (85-92% his way). Found on the way: the whole edge lies inside his holds - nothing leads his open, and after his (real-time) close the market moves against him (+120 s: -8.5 points, t -2.6 vs controls). Not testable from outside: orders the broker rejected or requoted never reach a statement.
+
+## 147. The council's 'retail burst after the close' (2026-12-11, backtest/his_minute_rhythm.py)
+A rhythm exists but comes BEFORE him: trading activity is 1.27-1.37x normal in the first 5 s after a 1-minute close (NQ, MNQ, Exness alike), 1.08-1.12x at 5-10 s, normal by 10-15 s. In those first 10 s people chase the closed candle with market orders (MNQ +13/+16 lots per 5 s, t 3.2/3.8; NQ t 2.1/2.9) but price barely moves (Exness +-0.02 points): the chase is absorbed. He clicks at 10-16 s, after it; his side agrees with the closed candle 48% (s130). Before his click no flow his way (rank 0.52-0.53); in the 30 s after, aggressive flow strongly his way (MNQ +203 vs +6 lots, rank 0.63, p 0.002) - the push starts after him. He is not front-running the post-close burst; he trades after it has been absorbed.
+
+## 148. Event time and his setups as clusters (2026-12-11, backtest/his_event_clusters.py)
+Fading the last 3-minute extreme by its age: ordinary except one bin - extremes 30-59 s old he FOLLOWED 9 of 10 (fade 10% vs 45%, raw p 0.03, Holm ~0.12; = s144's repeats); as rules every age bin wins 49.4-50.6%. Clusters of his 60-s pre-click shapes: in-sample purity up to 71%, leave-one-out 34-51% (k=3's 34% is the base-rate artifact); the setup rule wins 50.2% of 202,499 races. The clusters are overfitting.
+
+## 149. Does his push start as a sweep completes? No (2026-12-11, backtest/his_sweep_start.py)
+A completed sweep (>= 1 pt past the 5- / 15-min high/low in the last 60 s, back inside at the click) precedes 15% / 9% of his clicks = controls 15% / 9% (p 1.00). When there is one he goes WITH the sweep, not the reclaim: 1 of 7 / 0 of 4 (controls 46% / 36%, p 0.14 / 0.30), the sweep 30-56 s old (= s148's re-join of a 30-59 s old move). Rule (reclaim 10-16 s after): 50.3% / 49.6%. W1, W3 right; W2 wrong (he does the opposite, on 7 trades).
+s149 addendum: his 7 clicks after a 5-min sweep won the +-7 race 7 of 7; 6 went WITH the sweep (the second push through the level), the one reclaim was his 2026-09-14 -31.8 loser (race won, held too long). As a rule, going with the sweep wins 49.7% / 49.6% / 50.0% at sweep ages 10-16 / 17-29 / 30-59 s on 225 days.
+
+## 150. The frozen short list; the statement's books; shifted candles (2026-12-11)
+- FROZEN SHORT LIST (backtest/his_shortlist.py, registry sha256 0411c4669aba..., registered 2026-12-11 19:00 UTC): L1 edge, L2 push after the click with nothing before, L3 turn after his exit, L4 click 5-24 s into the minute, L5 re-join a 30-59 s old extreme, L6 busy last 10 s. Counts NASDAQ trades opened from 2026-11-17 UTC (after the last trade seen); stop at 51 new trades or 2027-10-31, then CONFIRMED / DEAD with Holm. In-sample reference (logs/his_shortlist_reference.txt): L1 86%, L2 +8.1 at 90 s (t 3.5, before +1.9), L3 -6.5 (t -2.4), L4 27/59, L5 10/12, L6 -0.02 (this simpler definition does not reproduce s138). No other study of him unless a statement arrives.
+- STATEMENT BOOKS: begin 1,895.92 + deposits 897.35 + trading P/L 3,534.06 - commission 466.00 = 5,861.33 exactly; every NASDAQ trade's profit = points x lots x 100 to the cent (gold 100, silver 5,000 per point per lot). Our parsed list missed ONE row (ticket 13303838, GOLD 0.05 sell, 2026-02-02 10:00, -27.03): gold only, no NASDAQ figure changes.
+- SHIFTED CANDLES (council #1): his side vs the last closed 1-minute candle with bars closing at second 0..30: 47-66%, controls 49-56%; the best (18 s, 66%, p 0.06 raw, best of 16) is just the last few seconds before his clicks (which sit at 10-24 s), = s36's 'follows the last move'. No different candle clock.
+
+## 151. A neural net trained on the market itself (2026-12-11, backtest/his_tape_net.py)
+After the user's statement that he trades alone from his own screen: a 1-D convolutional net on the raw Exness tick stream (last 180 s per second + last 20 min, mid and tick pace, no hand-made features), trained on ~300,000 moments of 135 days, early-stopped on 45, tested on the last 45 days (97,404 moments): test AUC 0.502, top 1% of calls 53.4%. At his 47 clicks: agrees with his side 55% (p 0.56), confidence ordinary (rank 0.50), gives his side 49.6% vs his 86%. Whatever he reads, it is not a pattern in the price and tick pace that half a million examples can teach.
+
+## 152. Every combination: an evolutionary rule search over all the leads (2026-12-11/12, backtest/his_rule_search.py, his_rule_check.py)
+34 calls (all 26 chart readings of 4h / day / 1m / links + 8 tick calls: recent moves, fade the 3-min extreme, sweep side, burst side, forming 1-m candle) x flip x up to 3 of 322 conditions (distances to every 4h / daily / 1m level, open, VWAP, RSI, momentum, ATR, extreme age, burst phase, tick pace, second, time of day). Exhaustive for 0-1 condition, 5 evolution runs for 2-3, three objectives (money, him + money, imitate him), ~77,000 rules each; days split train / validation / test in time order. Train winners: 66-69% races, or 12 of 12 of his clicks. TEST (read once): 51.7% / 51.4% / 51.0%; his test clicks 4 of 9 and 1 of 4. The one cluster that looked alive afterwards (4h structure break in low-volatility, calm markets) fires on 2 test days and 0 fresh days and wins 37.5-40% counted one race a day - the overlap of moments made it. No combination of the leads reproduces him or makes money.
+
+## 153. Direction only, no fixed target (2026-12-12, backtest/his_direction_search.py)
+The user asked whether the +-7 bracket made rules look worse than they are. Scored on the SIGN of the move (and its points) at 30 s / 90 s / 5 min: his clicks are right 71% / 77% / 63%, +5.7 / +8.0 / +3.9 points his way. The same search (~67,000-76,500 rules per horizon) selected on validation and read on TEST: right 51.4% / 50.0% / 51.2%, mean -0.14 / -0.03 / -0.57 points his way (median spread 2.16 points); the top 100 by train on test 50.9% / 49.9% / 54.2% (the 5-min top 100 rest on few, overlapping moments, like s152's cluster). The bracket was not hiding anything: on direction alone the rules are coin flips and he is not.
+
+## 154. The rare-setup search after the independent audit: the first registered PASS, which is a lead, not money (2026-12-12)
+An independent read-only audit (a fresh agent) of the testing found: three of his trades on the wrong New York day (fixed in his_decompose.trades; his race 84.3% -> 86.3%), the 17:00-18:00 break forward-filled into the grid, and the rule search scoring overlapping 37-s moments as independent with a 300-fire minimum, so a setup as selective as his could never be selected. Verdict: 'no single reading and no broad rule' is trustworthy; 'no rule at all' was not established. backtest/his_rare_search.py fixed all three and searched rare setups (at most 3 trades a day, 30+ min apart, >= 25 train trades; 198,024 rules). Selected on validation and read once on TEST: C2 (4h trend and 1-minute momentum agree) & price a moderate distance below yesterday's high & the last 10 s not already run that way & a big 5-minute move recently & the busiest fifth of tick pace -> +-7 race on the mid 69.6% / 61.1% / 73.5% (train / val / test, 181 / 54 / 34 trades), fresh days 5 of 7, mirror 26-39%, not a few days, the test period not easy for the family. PASS on the registered (mid) line. After the real spread in and out the +-7 bracket nets +0.61 / -0.26 / +1.24 points a trade: positive on two periods, negative on validation - a LEAD, not a strategy. It is not him (it is not his click rule; his clicks were excluded) - a market setup found with his building blocks. Frozen for a forward record.
+s154 addendum (2026-12-12, backtest/his_rare_past.py): exact rule on 2026-12-07..12-10: 2 of 3 (all fresh days 7 of 10). A minute-bar proxy failed its calibration on Exness 2026 (proxy 38.8% vs mirror 42.9% where the exact rule wins 61-74%), so its 16-year NQ reading (46.8% vs mirror 42.9%) says nothing about the rule: the second-level parts carry it. A past test needs second-level NASDAQ data.
+s155 (2026-12-12, backtest/his_rare_nq2025.py; Databento NQ.c.0 ohlcv-1s 2025-07-14..12-31 bought for $19.53 of the free credit): the frozen s154 rule, rebuilt with the same code on CME futures (pace = contracts per second instead of Exness quotes per second): 83 of 165 = 50.3% on 69 days, mirror 49.7%, C2 alone 50.0%; -0.46 points a trade after a 0.5-point futures cost. It does not carry to 2025. Either the Exness-quote pace was the whole effect (untestable without Exness 2025 ticks) or s154's test pass was luck among 198,024 rules; the forward Exness record decides.
+s156 (2026-12-12, backtest/his_rare_calib.py; NQ 1-s 2026-09-29..10-08 bought for $1.60): calibration of the s155 check against the exact Exness rule on the same days and moments: race outcomes agree 95%, the 4h+1m side 99%, levels identical, the 10-s move 0.85 and pace 0.60 rank correlation; the exact rule traded 10 (9 won), the NQ version 6 (6 won), mostly the same episodes. The NQ check is valid: the rule worked in late 2026 on both feeds and did not in 2025 H2 (50.3% of 165). Either it is specific to the 2026 market or its 2026 run is luck among 198,024 rules; the forward Exness record decides. Databento credit left ~$0.02.
+s157 (2026-12-12, backtest/his_rare_plus.py): the s154 rule plus his habits, fixed from his trades first (enter 5-24 s after a minute close; re-join a 30-59 s old high/low with the move; his exit +7 or out at 90 s). On NQ 2025 H2, where the rule failed: 50.3% -> 52.0% / 41.0% / 28.6% (Holm 1.00); on Exness 2026 they lower the train win (69.6 -> 56.1% with his timing) and leave 3-82 trades. His habits are not portable: on their own and added to a rule they do not carry his edge.
+
+s158 (2026-12-12, backtest/his_tactics_search.py + backtest/his_tactics_him.py): every combination of his tactics, ENTRY (34 calls, as is or flipped) x 0-4 filters (368) x EXIT (6: +-7 / +-10 races, +7 at 90 / 120 s, +10 at 300 s, +5 at 60 s), 319,468 combinations, scored in points after costs (Exness 2.16, NQ 0.5). Money: the train winners hit +10 on every trade (memorised); the pick read +1.56 on the Exness TEST days (18, t 0.5) and -11.33 on NQ 2025 H2 (30); 0 of the top 200 pass both. Him: the 200 money combinations fire at his clicks 5 times in all (0 of 5 his side); an imitation search chosen on his first 30 clicks agrees with his last 16 at 41.8% (33/79), and its best early score (4.66) is below what the same search finds with his sides shuffled (median 5.25, p 0.955). His visible tactics, in any combination, neither make money on unseen days nor pick out his moment or side.
+
+s159 (2026-12-12, backtest/his_lead60.py): queue item 8, the 60-second horizon on the pieces never read BEFORE his click - QQQ, the 8 mega-caps (lit prints), VIX, and the lead form (QQQ / MEGA8 moved more than NQ over the last 15-120 s). 31 windows, 46 clicks: no cell survives Holm (best: MEGA8 ahead of NQ over 60 s points his way 30 of 45, raw p 0.036, Holm 0.71; as a rule 51.6% of 2,875 races); every rule 48.8-52.5%; ICs with NQ's next 60 s -0.03..+0.05. With s118 (futures, bonds, FX, commodities over 5-300 s) the 60-s horizon is closed.
+
+s160 (2026-12-12, backtest/nq_tactics16.py): his tactics as minute-bar rules on 16 years of CME NQ (703,245 decisions; 18 calls x flip x 304 filters x 6 exits, managed on minute closes, cost at today's tick-to-volatility ratio), chosen on 2010-18, validated 2019-21, tested 2022-26, with a fast 8-core numba engine (247,223 rules in 3 minutes). NO PASS: the pick (fade the last minute near the 15-min low, +10 or out at 5 min) +3.06 / +2.34 / +0.06 pts a trade (test t 0.07, only 2022 positive); 0 of the top 200 pass the test years; null searches (outcomes shifted away from features) reach a best train t of 5.5-5.9 vs the real 6.9. A first run's 60-min-momentum 'passes' were the day-vote trap (per-day-mean t) and vanished with the per-trade clustered t. With enough data to rule out luck, no combination of his tactics carries.
+
+s161 (2026-12-12, backtest/tick_tactics.py): s158's tick moments (221 Exness days + NQ 2025 H2 1-s) through the fast engine, with the per-trade day-clustered t, twice the evolution and a luck check: 523,819 rules in 125 s (the engine reproduced s158's pick to the cent first). NO PASS: the pick +6.48 / +4.76 on train / val, -3.05 on the Exness test days, -0.11 on NQ 2025 H2; top 200 passing both 0 of 87, random rules 0 of 4,573. The best train t (+103) is day memorisation (40 trades on ~14 days, nearly all hitting +10), which a shifted-outcome null cannot reproduce. With s158 and s160: no combination of his visible tactics carries, on ticks or on 16 years of minutes.
+  s161 addendum (the user: "what was special on those days and why it hit"): the best train rule's 39 of 40 hits (+10 within 300 s, 20 days, almost all 10:00-11:30, top 4h-volatility band) were mostly VOLATILITY, not direction. The OPPOSITE side of the same 40 moments also hit +10 in 30 of 40. Base rates on all Exness moments: in the most volatile fifth at 10:00-11:30 a +10 / 300 s target is hit 78% buying AND 78% selling (both in 57% of moments), mean gross -2.2 / -0.9 points - the misses, held to 300 s, cost what the hits make. The 20 days were somewhat wider than usual (median cash range 445 vs 355 points; percentiles 0.01-1.00) and not trend days (|net| / range median as usual). Hits are cheap on a volatile morning; money needs the side, and the side is what nothing here predicts (his_exit_shape s3 lesson again).
+
+s162 (2026-12-12, backtest/his_side_engine.py): the fast engine asked to predict his SIDE from his 34 tactic readings x 0-4 filters, chosen on his first 30 clicks, read on the last 16, against 200 identical searches on shuffled sides. The best early rules (with the 1-minute chart's trend, away from yesterday's low) matched 14 of 14 / 15 of 16 early and 1 of 4 later; the best early score (+3.74) equals the shuffled median (+3.64, p 0.48); the top 20 agree with his later clicks 23.8%, below the shuffled 5th percentile (32.7%) - before August he went with the 1-min trend, after it he did not (the s108 drift). His side cannot be predicted from his visible tactics; more clicks are the only route.
+
+s163 (2026-12-12, backtest/his_regime_switch.py): the user's reading of s162 - he switches with the market (with the 15-min move when it keeps going, against it when it snaps back). The market's 'with the 15-min move' race win is 48.2-51.1% in every month of 2026 (no regime at that scale); he went with the 15-min move 63% before 08-10 and 56% after (s162's 15/16 -> 1/4 belonged to the selected combination, not plain B1 - my first wording overstated the change); his monthly share does not track the market's (rank +0.32, p 0.37); a live switch (follow if it worked over the last 5 / 10 / 20 days, else fade) calls his side 18-23 of 46, worse than plain B1, and wins 50.1-50.3% of next-day races. If he adapts, it is not to this regime.
+
+s164 (2026-12-12): THE FROZEN SIDE LIST + two new trades. backtest/his_side_shortlist.py freezes five side rules before his next trades (registry 5ff5e564de3e; S1 with the 15-min move away from yesterday's low, S2 re-join a 30-59 s old extreme, S3 with a completed sweep, S4 against the last 60 s when the last 10 s are quiet, S5 with the 15-min move; Holm across five; stop at 40 S5 clicks or 2027-12-31); live parity on 4 known clicks: features identical to the studies'. New statement (issued 2026-12-12, period 12-09): two NASDAQ Dec BUYs of 0.20 lot on 2026-12-09, +5.75 (87 s) and +8.00 (20 s), $10 commission a side (new), balance 6,632.48 -> 6,867.48 exact. CLOCK: UTC+5 fits his four prices to 1.75 points (UTC+3/+4/+6/+7 miss by 26-36), so 13:30:02 and 13:32:04 New York - 30 minutes BEFORE the Fed's 14:00 statement on decision day (s24 had found no trades on Fed days in sample; buying into the pre-Fed window matches the forward ledger's 'NASDAQ before the Fed' lead, n = 2). Winter clock UTC+5 here, not s35's UTC+4. Basis -3 (the Dec contract a week from expiry). Both +-7 races won (3.4 s, 15.5 s). Side list: S1 2/2, S2 1/1, S3 1/1, S4 0 fired, S5 2/2 (recording). Six-lead list: L1 2/2, L2 +12.1 at 90 s but +3.9 before (over the +-2 line), L3 +14.1 after his close (the opposite way), L4 0 of 2 (seconds :02 / :04), L6 +0.30.
+
+s165 (2026-12-12, backtest/his_side_rules_market.py): the five frozen side rules as MARKET rules on data they were not built on - every 37-s moment of 221 Exness days (his sittings out) and 120 NQ days of 2025 H2: race win 49.3-50.5% everywhere, all negative after cost. They do not call the market, so even one that matches his side would not carry his edge; the side list can only tell whether he uses such a reading.
+
+s166 (2026-12-12, backtest/his_rule_contrast.py): the user's follow-up - levels as confirmation, and what made the same signal work for him but not elsewhere. A: each side rule x 9 support / resistance confirmations (bounce off the level behind, room to the level ahead, both; 1-min, 4h, yesterday) = 45 cells: market race win 48.2-52.9%, none above 52% on both Exness 2026 and NQ 2025 H2, all negative after cost. B: his clicks where a rule gave his side vs the same sittings' moments where the rule fired, on every side-aligned feature (room / behind to each level, momentum, VWAP, open, RSI, last 10 s, pace, ATR, extreme age, timing): smallest Holm 1.00 (best raw p 0.05). The 20 one-or-two-condition combinations that most separate his clicks from their neighbours (chosen on his clicks only) win 47.8-52.6% on the market. The moments he takes and the ones he skips look the same on charts, levels and tape.
+
+s167 (2026-12-12, backtest/his_confirm_map.py -> logs/his_confirm_map.png / .csv): THE CONFIRMATION MAP - 41 confirmations (the 34 readings, the nearer 1-min / 4h / yesterday level as a bounce side, side rules S1-S4) on each of his 48 clicks (46 + the 2 new), in sample. A consistent picture: the 1-MINUTE MOMENTUM family gives his side 58-65% (B1 15-min move 62%, B4 1m RSI vs 50 62%, D1 vs yesterday's close 60%, B2 / B3 58%, C2 4h trend + 1m with it 65%); the 4-HOUR readings are coin flips (A1 4h trend 52%, A2 50%, A3 50%, A5 48%); FADING a level goes AGAINST him (nearest 1-min level 38%, at a 4h level fade 1 of 9, yesterday's high/low fade 41%, sweep reclaim 1 of 7) - he goes with the push, through levels and with sweeps, not off them. But only S1 (82%, p 0.004) and S2 (90%, p 0.021) reach p < 0.05 among 41 looks (about 2 by chance), the confirmations with him vs against him are 15.5 vs 14.6 per click, the majority of all 41 is his side at 24 of 47 clicks, and the chart is no more one-sided at his clicks than at the same sittings' other moments (|net| rank 0.54). The 41 behave like ~10 independent readings. So: a mild 1-minute-momentum / breakout style, no 4h-trend filter visible - and s165 showed that style wins 50% at other moments.
+
+s168 (2026-12-12, backtest/his_matched_subsec.py -> logs/his_matched_subsec.png): TAKEN vs SKIPPED at 100 ms against the SAME setup he passed on (same CME window, same second of the minute, same 15-min-move relation to his side; 44 clicks, 769 matched moments). 18 pre-click features (NQ / MNQ aggressor flow over 0.5-10 s, big prints, activity, price path, micro-dip, time since the extreme, aggressor run): smallest Holm 0.42; the one lean is a 3-second move AGAINST him (rank 0.39, raw p 0.023) = his dip-entry habit, already shown to carry no direction as a rule (s125: 49.5-50.9% on 231 days). The 100-ms aggressor-flow profile over the last 10 s is identical to the skipped moments (0 of 100 bins beyond 2 se). Inside the click's own second the price already moves his way (rank 0.63, p 0.004) with no footprint before it. Taken and skipped are indistinguishable in public CME data down to 100 ms; the move begins at his click.
+
+s169 (2026-12-12, backtest/his_chart_compare.py -> logs/his_chart_compare.png): THE AVERAGE CHART around his 60 clicks vs 2,184 same-sitting moments he did not take, lined up to his side, 1-minute (-60..+15 min) and second (-120..+300 s) views. Before the click no horizon differs (|t| <= 1.5); the average shape (wide bands) is an hour-long pullback against his side (price 5-10 points further his way 20-60 min earlier) that turned his way over the last ~5 min and ~40 s, plus a tiny last-3-s dip. After: +2.3 at 10 s (t 4.3), +8.1 at 90 s (t 3.3), then fading into the controls' drift by 5-15 min. Picture of s129/s141/s168: the shape before is ordinary and weak; the separation is after.
+
+s170 (2026-12-12, backtest/his_turns.py -> logs/his_turns.png): turns he took vs turns he skipped. A TURN (fixed first): 5 min ago the price stood >= 3 points against side s vs its level 20-60 min earlier, and it has come back >= 2 points toward s in 5 min and is still moving that way over 40 s. Correction to s169: only 6 of his 60 clicks are turns (10%) - the average 'pullback then turn' blended different shapes. His 6 turns won 6 of 6; the 518 turns he skipped in the same sittings won 48.3% of the races (-1.66 points at +90 s); before the moment they differ on nothing (12 features, Holm 1.00; his a little bigger and faster, raw p 0.23-0.37). All Exness days: 40,534 turns, 49.6%. Turns are not his edge and not a rule; his clicks come in many shapes.
+
+s171 (2026-12-12, backtest/his_momentum_taken.py -> logs/his_momentum_taken.png): momentum taken vs skipped. MOMENTUM (fixed first): the 15-min move >= 5 points toward s and the last 60 s still toward s. 16 of his 60 clicks are momentum trades (27%), won 15 of 16; the 1,106 momentum moments he skipped in the same sittings won 50.2%. Before the moment only the last minute's push leans (median 12.9 vs 6.5 points, Holm 0.76), and on all days a bigger last-minute push does not carry on (49.2 / 50.0 / 50.1 / 47.9% by size). All days: 78,058 momentum moments, 49.4%. With s170: his clicks are 27% momentum, 10% turns, the rest other shapes; in each shape the taken and the skipped look alike and only his win.
+
+s172 (2026-12-12, backtest/his_shape_groups.py -> logs/his_shape_groups.png): his 40 clicks that are neither momentum nor turns, grouped by the price path before (k-means, 3 shapes, scaled to the hour's range): flat hour (12), came back from against him (16), pullback inside an hour running his way (12). His clicks won 83 / 100 / 83%; the same shape skipped in the same sittings 50.8 / 49.8 / 51.1% (870 / 1,614 / 825 moments), on all days 50.2 / 49.4 / 51.1% (221k moments). Closest difference before: his last 40 s moved against him (Holm 0.08 / 0.11) = his dip entry; on all days that lean does not carry on (48.5-51.1% by quartile). With s170-s171 every one of his 60 clicks now sits in a shape, and in every shape the skipped moments are coin flips.
+
+s173 (2026-12-12, backtest/his_candle_patterns.py): candle patterns redone on the 60 CORRECTED clicks (s31 had 24, with the winter clock an hour off) at 1 / 5 / 15-minute candles, 13 patterns each (up, engulfing, hammer, shooting star, inside, outside, doji, three in a row, break of the last high, morning star, marubozu, forming candle against / with him). Nothing survives Holm (best 0.24): three 1-min candles his way 23% vs 11% of the same sittings (x2.05, raw p 0.007), three 5-min candles his way less often (5% vs 16%) = he joins a fresh 1-minute push. In every pattern his clicks win 80-100% and the same pattern skipped in the same sittings 42-55%; as rules on 221 days every pattern wins 47.4-51.6% on both halves (three 1-min 48.9 / 49.1%). Candles describe his style, not his edge.
+
+s174 (2026-12-12, backtest/his_indicators.py): RSI(14), RSI(2), MACD histogram, Stochastic, Bollinger %B, EMA9-21, distance to EMA50, CCI, ROC on 1 / 5 / 15-minute closed candles (Exness bars), 61 corrected clicks vs 2,222 same-sitting moments (s30 had the old clock; s? his_rsi_long did RSI only). Nothing survives Holm (best 0.17); every lean says the 5-minute chart is LESS stretched his way at his click (ranks 0.41-0.44) = he joins before the 5-minute is extended. His clicks win 85-100% in every top / bottom third; the same thirds skipped 46-54%; on 221 days (322,962 moment-sides) every third wins 49.0-51.0% on both halves. Indicators describe his style (fresh 1-min push, 5-min not extended), not his edge.
+
+s175 (2026-12-12, backtest/his_volume_taken.py): REAL CME NQ volume (Databento 1-min bars, to 2026-10-29) at his 54 clicks vs 1,961 same-sitting moments: relative volume, volume trend, volume on his-way candles, volume building in the forming candle, on 1 / 5 / 15-min candles. Nothing survives Holm (best 0.16); leans: volume picking up in the forming 5 / 15-min candle and the last three 1-min candles (ranks 0.60-0.61) - he clicks as trading picks up. His clicks win 86-100% in every third; skipped 44.5-55.5%; on 208 days every third (including a 1-min push on high / low volume) wins 48.8-51.0% on both halves. Volume describes when he clicks, not which way wins.
+
+s176 (2026-12-12, backtest/his_news_month.py): news around his clicks and the month's big releases (ForexFactory to 2026-09-30; FF now blocks scripts with 403, not bypassed). No news right at his clicks: 3 of 46 within 60 min after a High USD release (x1.36, p 0.49), 0 within 60 min before; on release days he clicks 1.5-4.5 h after the number. His side vs the latest big release's 60-min reaction 56% (p 0.55); as a rule 51.0 / 49.2%. NEW, not registered (the user's idea): his trading days bunch in the FIRST FIVE BUSINESS DAYS of the month (jobs / ISM week) - 14 of 36 days vs 23% (p 0.029), but 13 of 28 before 2026-08-10 and 1 of 8 after; not release days as such (50% vs 45%). A WHEN habit, not a side; a candidate for the forward news-timing lead.
+
+s177 (2026-12-12, backtest/his_chart_map.py -> logs/his_chart_map.png): THE CHART MAP - the simple chart-reader's view in 48 boxes (4h trend vs EMA20 x place in the 4h range of the last day (support / middle / resistance) x the futures day's direction x 1-min 3-candle momentum x last 1-min candle push / pullback), 59 clicks and 161,481 moments on 221 days. No box lights up (>= 55% / <= 45% on both halves with 300+ moments each). His clicks are spread over 27 boxes; in each of the 14 boxes holding 3+ of his clicks the market wins 50-51% for his side while he won 100% (12 boxes) or 2 of 3 (2). The only off-50 boxes are rare contradictory states (100-280 moments from 9-27 days) where he never clicked. The simple 4h + 1m + support/resistance + day-momentum view does not contain his side: in the boxes where he trades, the market is a coin flip.
+
+s178 (2026-12-12, backtest/his_box_taken.py): INSIDE THE SAME CHART-MAP BOX, his 59 clicks vs the moments in the same box he did not take - same sitting (544) and other days (296,493 judged for his side). Box-mates win 50.0% / 49.9% for his side; he won 91%. 13 finer details (4h trend strength, place and room in the 4h range, day move, 1-min push and last candle size and range, 15 / 60-min move, last 40 s / 3 s, second, time of day): nothing in the same sitting (Holm 1.00 everywhere; last 3 / 40 s a little against him = dip entry); vs other days only the time of day (rank 0.32, his morning / pre-market hours vs controls 10:00-19:18 - a when-habit). In the same box, taken and skipped look the same on every finer chart detail.
+
+s179 (2026-12-13, backtest/his_goldmine.py): THE GOLD-MINE SEARCH - every single, pair and triple of 186 conditions (thirds of 49 numbers: finer chart s178, 27 indicators s174, 9 shape points s172; plus 39 candle patterns s173) = 1,072,631 rules, aimed at WHICH candidate (moment x side) in his sittings is his pick (4,332 candidates, 58 sittings; learn on the first 60%, check on the rest). Best learn rules picked him 10-15% of firings (base 1.3%); on his later sittings the top 20 picked him 1.4% = the base rate; 100 shuffled-pick searches: median 1.3%, 95th pct 2.6% (p 0.47). As market rules on 221 days: 47.2-51.8% on both halves. No combination of the chart readings finds his pick.
+
+s180 (2026-12-13, backtest/his_goldmine45.py): s179 taken to 4- and 5-way combinations (exact pruned tree search: a branch stops once it catches < 5 learn picks, so no qualifying rule is skipped; 441,126 rules scored). Best 5-way rules caught his pick in 36-56% of their learn firings (5 of 9 ..); on his later sittings the top 20 caught him 0.9% (base 1.41%; 18 of 20 caught none); shuffled-pick searches median 0.4%, 95th pct 6.1% (p 0.41); as market rules 42.5-52.8%. More conditions = tighter fit to 34 trades, nothing forward.
+
+s181 (2026-12-13, backtest/his_goldmine_vn.py): s180's search with VOLUME (11 CME readings, s175) and NEWS TIMING (6: time since / to the last High USD release, release day, business day of month, days since and side vs the latest big release's reaction, s176) added - 235 conditions, up to 5-way, data to 2026-09-30 (43 sittings, 25 learn / 18 check picks), 389,854 rules. Volume and news entered 17 of the top 20 and fit the learn picks best (26-33%); on the later sittings the top 20 caught him 1.5% (base 1.40%, 16 of 20 none); shuffled null median 0.8%, 95th pct 6.4% (p 0.37); market 38-54%. More families = more ways to fit, not a key.
+
+s182 (2026-12-13, backtest/his_first_glance.py): THE FIRST GLANCE - his first click of each sitting (37 sittings, 22 single-trade; 34 with a picture, won 88%) vs what the closed 1-minute chart showed at the minute close just before it. Against the same New York clock minute on ~180 other days nothing stands out (best rank 0.61, Holm 1.00; 0 of 33 closed-candle patterns at p < 0.05). His side from the glance (6 plain readings, leave-one-sitting-out): 62%, worse than always calling his majority side (71%), inside shuffled sides (p 0.84). Single-trade sittings won 94%, multi-trade first clicks 80%; no reading separates them (Holm >= 0.61). The glance picture does not hold the decision either.
+
+s183 (2026-12-14, his_score_new.py): two new statements (both accounts, one pre-market sitting) - 8 of 9 races won; forward record 21 of 24.
+The user added two CapitalFX statements issued 2026-12-14 (no name / account number copied; the PDFs stay in Downloads): the larger account
+(0.25 lots) 2 NASDAQ trades, the smaller (0.02-0.10 lots) 7 NASDAQ + 1 gold, all on 2026-12-14 between 18:44 and 19:03 statement time.
+CLOCK: UTC+5 fits (Dec contract minus the Exness cash mid -9.5 .. -17.5, sd 3.0; market move over each hold vs points banked, median gap
+2.0); UTC+4 does not (basis sd 40, gap 13). So the statement clock is UTC+5 this December (s35 found UTC+4 for January-March 2026).
+That puts the sitting at 08:44-08:58 New York, PRE-MARKET. Scored with his_score_new.py (logs/his_new_trades.csv):
+  all 9 NASDAQ trades banked a profit (+1.5 .. +12.75 points); the +-7 race on the Exness mid WON 8 of 9 (median 28 s, slower than his
+  usual: quiet pre-market tape); the one loss (08:44:42 sell) moved his way +4.25 by his exit and he banked +3.
+  The small account flipped side six times in seven minutes (S S B B S S), every one profitable. Both accounts bought at 08:48:31 /
+  08:48:50, 19 s apart (the small one 7.75 points higher, the market had moved with it).
+  pre5 (the 5 s before the click) -2.5 .. +3.25 - ordinary, as always. Only 1 of 9 clicks fell 5-24 s after a 1-minute close (s73's
+  cluster 24 of 46; s108 saw it fading) and all 9 are pre-market (s108: pre-market share rising).
+Forward record of trades after first contact (logs/his_new_trades.csv): 21 of 24 races won = 88%, exactly his statement rate.
+
+s184 (2026-12-14, backtest/his_flips_skipped.py): HIS FLIPS vs THE MOMENTS HE SKIPPED - nothing separates them. 17 sittings since January,
+13 flips (a click opposite to his previous one within 10 minutes), 16 repeats, 13,501 skipped seconds of the same sittings. His flips won
+92% of +-7 races, his repeats 94%; flipping at the skipped seconds would have won 42.3% and repeating 57.7% - inside his sittings the market
+keeps going his previous way, so the flip is the hard side and he still wins it. Nine readings (last 5-60 s move, his previous trade's
+mark, time since it, place in the 2-minute range, range, churn): all ordinary (Holm >= 0.19); leans only - busier tape (rank 0.69, raw p
+0.021), sooner after his last click, after the minute moved against the new side, previous trade further in profit. As rules the best third
+of any reading wins the flip race 47-53%. Today's four flips sit in different places on every reading (one faded the strongest minute,
+another followed one); flipping at today's 1,117 skipped seconds: 46%.
+
+s185 (2026-12-14, inline check, no script): DOES THE DAY'S 4-HOUR PICTURE SET HIS SIDE? No. 70 clicks on 37 days since January (today's
+9 included; Exness H4 and M1 bars from MT5, closed 4h candles only): his side agrees with the last 24 h of 4h candles 54% (p 0.55), with the
+last closed 4h candle 54% (p 0.55), with the day so far from the 18:00 New York open 51% (p 0.90). Within a day he does not hold one
+bias: on the 6 days with 3+ clicks 71% of clicks sit on the day's majority side vs 72% for coin flips. 2026-12-14: the 4h trend up, the
+last 4h candle and the day down - and he sold, bought, bought, sold, sold, bought, bought, sold, sold, winning all. Same answer as s133 /
+s136 / s137 / s177 (the 4h picture, day types, the 4h box): the day's context is not where his side comes from.
+
+s186 (2026-12-14, backtest/his_today_seconds.py, logs/his_today_seconds.png): TODAY'S SITTING SECOND BY SECOND on Exness ticks - his 9
+clicks vs 1,698 skipped seconds (each read as a buy and a sell). Before the click all 17 readings (last 1-60 s move, tick pace, up/down
+tick balance, time since the mid moved, place in the 5-minute range) are ordinary - every click sits somewhere different (spread is a tie
+artifact: a fixed 0.90 quote). After the click: +1.25 points his way at 5 s, +3.8 at 20 s, +7.1 at 60 s, +9.6 at 120 s, skipped ~0; races
+8 of 9 vs 55% / 45% for skipped buys / sells. On the chart: buys inside the rise, a sell just after the top turned, then dips bought and
+pops sold in the range after - yet his place in the 5-minute range is mixed (0.06..0.91). The same picture as s168-s169 on all days:
+nothing before, his way right after.
+
+s187 (2026-12-14, backtest/his_pattern_clock.py): HIS SEQUENCE / A FIXED PATTERN AT FIXED CLOCK TIMES, EVERY DAY - a coin minus the spread.
+225 Exness tick days (cash session), 8 trades every 90 s, patterns BBSS / SSBB / BSBS / SBSB / BBBB / SSSS and his own S B B S S B B S S at
+his own spacing, 72 start times x 12 seconds-of-minute = 6,048 configs, +-7 bracket. Gross -0.06..+0.06 points a trade for every pattern;
+after the real spread -1.5..-2.3; 0 configs net-positive on either half; the best learn clock (SBSB 15:25:40) -1.46 -> -1.52 on later days;
+learn vs check rank correlation +0.014. The side, not the clock or the rhythm, is everything.
+
+s188 (2026-12-14, backtest/his_blind_test.py): THE BLIND CHART TEST - I (the AI) read 80 pictures (40 of his clicks, 40 skipped moments
+from the same sittings; 4h candles, the last hour of 1m candles, the last 120 s of the 1-s price, cut at the moment, no dates or sides)
+and wrote buy / sell for each BEFORE the key was opened. My call matched his side 19 of 40 (48%, p 0.88). At his moments my calls won the
++-7 race 46% while his side won 90%; at the skipped moments my calls won 68% (27 of 40, raw p 0.038 - a lean on a clustered sample). A
+chart reading done the way a trader would - trend, pullbacks, failed spikes - does not find his side: at his moments it disagrees with
+him about half the time and loses.
+
+s189 (2026-12-14, backtest/his_blind_followup.py): THE BLIND TEST LOOKED AT DEEPLY. (1) 'Where my chart read disagreed with him, he was
+right': my calls followed the 15 / 60-minute move 78-80% of the time, so the disagreements are simply the clicks where he went against that
+move (his side with the 15-min move 24%, 60-min 29% there; in the range he bought low / sold high, aligned place 0.22) - by construction,
+not a clue; overall his side is with each reading 48-65%. (2) My 8 of 13 confident matches were pictures where 30 s, 15 min, 60 min and 4h
+all pointed the same way. Tested on his clicks NOT in the blind test: with full alignment he went with it 7 of 9 in the blind 40 but 2 of
+6 on the other 21 (all 60: 9 of 15, p 0.61); 3+ of 4 aligned 61% -> 40%; as a rule at the skipped moments 53.7%. The lean was the sample.
+
+s190 (2026-12-14, inline check + web search): IS HIS BROKER'S FEED SLOW? The web has nothing on CapitalFX / VertexFX feed speed (vendor pages
+only: VertexFX is a white-label platform fed by the broker's own price source). His statement is itself a sample of his broker's prices at
+the exact moments that matter: on the 6 days with 3+ trades (28 trades), after removing each day's constant CapitalFX - Exness gap, his
+entry prices match the Exness mid best at +0.5 s from his click (median gap 0.37 points), worse at -0.5 .. -3 s (0.75-1.38). A lagging
+feed would match the market of 1-3 s EARLIER. Same as s34 (d = 0 / +1 s over the hold) and s68's latency scanner on CME prints (fills
++0.12 vs the live print). His broker quotes the live market; a stale-quote edge is ruled out by his own fills.
+
+s191 (2026-12-14, backtest/his_app_video/vid_lag.py, vid_lag2.py): THE APP RECORDING - his broker's live quotes vs the market. The user
+screen-recorded the CapitalFX VertexFX app (the smaller account, NASDAQ Dec, 1-minute TradingView-style chart, clock 21:13:41-21:14:37
+UTC+5 = 11:13-11:14 New York). 106 bid prices read off the frames with their app-clock time, compared with Exness USTECm ticks: the app's
+price is a constant -14.2 points from Exness (Dec future vs cash) and follows it at the SAME time or slightly AHEAD (half-second sampling:
+best fit +0.75 s; with the clock fitted to its exact ticks on 59 samples: flat between 0 and +2 s, never behind). His broker does not
+lag the market (s190 by his fills, now by its live quotes). Seen on the way: the app's spread is 4.25-4.5 points (Exness 0.9), so a
+round trip costs him ~4.5 points - his +7 race edge pays that and still wins; the chart has no signal / news / sentiment panel in view;
+tabs Quotes, Chart, Trades, History, Net Trade; 'One Click Trading' buys or sells at market in one tap (default 0.01 lot).
+
+s192 (2026-12-14, backtest/his_china.py): CHINA. The Hang Seng was already in s79 (nothing). The China market that trades in US hours, the
+offshore yuan (USD/CNH, Exness ticks), at 70 clicks: moved his way (stronger yuan before his buys) 36-59% over 10-300 s, ranks vs
+same-sitting moments 0.43-0.53, Holm >= 0.48; as a rule 49.6% of races. China headlines were in s29 (posts) and s24/s28 (news calendar).
+
+s193 (2026-12-14, backtest/his_dollar.py): THE DOLLAR AND BONDS. Bonds (10-year and 30-year Treasury futures), the euro and the yen were in
+s118 (CME, 5-300 s before 46 clicks: Holm 1.00; bonds moved his way over 5 min before ~70% of clicks, raw p 0.03, post hoc, as a rule 49%;
+s160's 'rates moving most' lean 26% vs 14%, p 0.12). New: the Dollar Index (Exness DXYm ticks) at all 70 clicks to today: moved his way
+(weaker dollar before his buys) 40-50% over 10-300 s, ranks 0.47-0.52, Holm 1.00; as a rule 49.7% of 2,337 races. No Treasury data after
+2026-10-29, so the bond lean cannot be re-checked on his 14 newest clicks without buying CME data.
+
+s194 (2026-12-14, backtest/nq_deep_skill.py): 'BUILD THE SKILL' - a convolutional network learned the +-7 race straight from the raw
+1-minute chart (last 2 hours of price and volume), practising on 2010-15 .. 2010-23 and tested on the following unseen years, 815,358
+decisions in his hours. It learned nothing that carries: every test period it wins what 'buy always' wins (validation loss 0.693 = a coin);
+its most confident 0.1% win 51.5% (-1.95 points a trade at the 2.16 spread). At his 54 clicks its read agreed with his side 37% (p 0.08) -
+like my blind read (s188), the chart's best read leans against him. A machine with 16 years of chart practice cannot do what he does.
+
+s195 (2026-12-14, backtest/his_imitate.py): THE NETWORK TRAINED ON HIS CLICKS. The 2010-2023 network as the 'eyes' (68 numbers per chart),
+a small layer learning HIS side from his 54 clicks, scored leaving one sitting out: nearest-5 57% (p 0.34), nearest-9 54%, logistic
+30-39% (the leave-one-group-out base-rate trap of s3, not anti-skill); yardstick 52%. Trading on its own over 2026: 43.2% vs 42.7% for
+buy-always, its most confident 1% 36.3%, -3 to -4 points a trade after the spread. What the chart shows does not carry his side.
+
+s196 (2026-12-14, inline check): HIS BROKER'S FILL OFFSET. His fill minus the live Exness mid at the click, after removing each day's
+constant broker gap (50 trades, 17 days with 2+ trades): median 0.0 points; the offset does not predict the move his way over 30 s
+(rank -0.08, p 0.59) or 90 s (+0.03, p 0.86); better-than-market fills moved his way +6.0 vs +8.1 points for worse ones (p 0.43). His
+broker's price is not skewed toward his side before he clicks. Today's 9 trades (08:44-09:03 New York) came 14-33 minutes after an 8:30
+slot (a Fed speaker on CNBC per TD Economics' calendar, unverified); across his record only 3 of 48 NASDAQ clicks follow a US release (s51).
+
+s197 (2026-12-14, backtest/his_nasdaq_drivers.py): EVERY NASDAQ DRIVER ON ONE TABLE, all 70 clicks to today: S&P, Dow, the 8 mega-caps,
+DAX / Stoxx / FTSE / Nikkei / Hang Seng / ASX, dollar index, yen, euro, Aussie, yuan, bitcoin, oil, gold and a composite, over the 10-300 s
+before each click vs same-sitting moments. 125 cells, none survives Holm (smallest raw p 0.045, Apple 300 s); ranks 0.43-0.58; every rule
+47.8-52.0%; composite 0.48-0.53. Calendar check: BLS had no release on 2026-12-14 (CPI 12-10, PPI 12-15); the only US item was a Fed
+speaker on CNBC at 8:30 (TD / Bloomberg); his 9 trades came 14-33 minutes later.
+
+s198 (2026-12-14, inline check): SUPPORT AND RESISTANCE ON TODAY'S TRADES. All 9 of today's trades sat at the top of the last 15/30/60-min
+range (place 0.61-0.99, one 0.41 on 15 min), buys and sells alike: at the same resistance he sold, bought twice, sold twice, bought twice,
+sold twice - the level picks WHERE he trades, not the side. Over all 70 clicks: textbook bounce (buy at support / sell at resistance)
+34-36%, breakout (buy at resistance / sell at support) 34-39%, middle 27-30% - an even split (earlier: s55, s91-s93, s101, s117).
+
+s199 (2026-12-14, backtest/his_level_behaviour.py): HOW PRICE BEHAVES AT THE LEVEL BEFORE HIS CLICKS. 44 of 70 clicks at a level (outer
+quarter of the 60-min range): through it 20, against it 24, races 91%. Before his breaks price sat on the level (0.3 points), had poked
+through and was pushing (+2.3 in 30 s); before his holds it was already 14 points back and moving away - raw p 0.04-0.05, Holm 0.30: he
+goes with the last half-minute's push (s36 again). At 5,530 at-the-level moments in his sittings: the level broke 52.4%; touches, time
+at the level, distance, poke, failed poke, push, rising lows, pace each call hold / break 45-54%; an 8-behaviour model 50.0% on unseen
+days, agreeing with his choice 52%.
+
+s200 (2026-12-14, backtest/his_level_flow.py): ORDER FLOW AT THE LEVEL + A CHECK OF THE TEST ITSELF. CME NQ windows (Jan-Sep): 24 of his
+clicks at a level (through 12, against 12). Delta 30 / 60 s, big-trade delta, absorption, book imbalance, pulled resting size, pace: none
+differs between his break and hold clicks (Holm 1.00); at 2,073 at-the-level moments the textbook reads call hold / break 48.8-51.3%, a
+model of all 8 49.4%, agreeing with him 42%. Is the testing flawed? The same race code gives his own sides 84% (it sees his edge), and
+planted fake signals pushed through the identical pipeline read 57.8 / 66.0 / 73.3% at weak / medium / strong - it finds a signal when
+there is one. ~50% is the market at levels, not the method.
+
+s201 (2026-12-14, backtest/his_sr_confluence.py): SUPPORT / RESISTANCE COMBINED WITH EVERY EARLIER LEAN. 45 clicks at a level. Before his
+breaks the push is into the level (+2.4 vs -1.5 points in 30 s), price is on it (52% vs 25%), NASDAQ leads the S&P, the tape is quiet
+(57% vs 29%). When push + on-the-level + NASDAQ-lead all agree he takes that side 17 of 20 (85%) - the first rule that describes his
+choice well - but at the 2,160 such moments of his sittings that side wins 48.4%. A model learned from his 45 choices agrees 62% (one
+sitting out) and wins 50.3%. The confluence is HOW he trades levels; which confluence moment pays is the part no clue carries.
+
+s202 (2026-12-14, backtest/his_confirmation_hunt.py): THE MISSING CONFIRMATION, HUNTED. The s201 confluence at every 15 s of 247 days of
+2026 (04:00-16:00 New York): 145,942 moments, wins 49.7% Jan-Jun / 50.2% Jul-Dec. Time windows 49.4-50.9% (pre-market, open, each hour);
+12 confirmations by tercile (second of the minute, push size, NASDAQ lead, pace, room to the 4-hour extreme, 4-hour and day trend, last
+1-minute candle, 60-min range, tests of the level, the S&P's own place, spread) 48.5-51.2%, chosen on Jan-Jun and read on Jul-Dec; the best
+(room high) 51.2% -> 51.1%; pairs <= 51.9%. His 16 confluence clicks spread over every cell. No confirmation separates the paying setups.
+  s202b (same data): WAITING as the confirmation - the setup already on for 0 / 15 s / 30-45 s / 1-2 min / 2 min+ wins 49.0-50.7% on both
+  halves; the setup COMING BACK after a break of 30 s-2 min / 2-10 min / 10-60 min / first of the day 48.1-50.5%. Neither patience nor a
+  second appearance is the confirmation.
+
+s203 (2026-12-14, inline checks on his_confirmation_moments.parquet): THE 3-CLUE SETUP ON 14 DECEMBER, AND MORE CONFIRMATIONS.
+  14 Dec: 481 setup moments 04:00-14:00 New York, won 55.9% (break side 62.2% of 201, hold 51.4% of 280); in his sitting (08:35-09:10)
+  15 of 26 (58%). His 9 trades: 4 with the setup (08:44 both lost; 08:48, 08:52, 08:58 both won), 2 AGAINST a setup that then failed
+  (08:51:45 sell after the 08:50:45-08:51 break-buy setups lost; 08:56:02 buy while the 08:55-08:56 sell setups lost - both his won),
+  3 with no setup on. He took the setup's working instances and faded its failing ones.
+  More confirmations on all 145,942 moments (Jan-Jun / Jul-Dec): the 4-hour chart (current / previous 4h candle with the trade, last two
+  4h candles, beyond or inside the previous 4h range, place in it) 48.6-51.1%; how far price already ran since the setup appeared
+  49.2-50.9%; the last 5 minutes 48.8-51.2%. TRAP CAUGHT: 'the previous setup pointed the same way and won' read 58.5% / 57.9% - a look-ahead
+  (its race had not finished yet and overlaps this one); counting only outcomes already known it is 49.8% / 51.2%.
+
+s204 (2026-12-14, backtest/his_override.py): HIS OVERRIDE MOMENTS, ALL TRADES. Against the 3-clue setup in the 30 s before each click:
+WITH 20 clicks (he won 90%; the setup won 85% there), OVERRIDE 6 (he won 6/6; the setup lost 4/6), no setup 44 (86%). He takes the
+setup's good instances and fades its bad ones - which is the whole edge restated: the same setup wins 50% at all 146k moments. His overrides
+came on extended pushes AT the 4-hour extreme (push 10 vs 4 points, room to the 4h extreme 5 vs 140, last 5 minutes +49 vs +8; best p 0.033,
+Holm 0.63). As a rule that exhaustion read wins 48.7-50.6% on both halves; a model learned from his 26 with / override choices scores
+every 2026 setup and its most override-like 1-5% win 48.3-51.5% (fading them 51.0%). What makes him fade a setup is not in these data.
+
+s204b (2026-12-15, CORRECTION from an independent audit agent; scratch only, nothing in the repo changed by it): THE s201 / s204 'BREAKTHROUGH'
+IS MOSTLY CIRCULAR. (1) his_override.py read the setup's race from a moment 0-30 s before his click; that race overlaps his own trade's race,
+so 'the setup won 85% at his WITH clicks / lost at his overrides' restates his own ~90% win rate - it is not evidence that he separates good
+setups from bad. (2) Recomputed at the exact click second, 3 of the 6 'overrides' had the setup already OFF (matched 14-25 s earlier) and 5
+of the 20 WITH clicks too; 3 real overrides, the setup lost 2 of 3. The s204 override profile rests mostly on misclassified clicks.
+(3) s201's 85% agreement builds up in the last seconds: 53 / 64 / 74 / 79 / 85 / 88% when the setup is read 30 / 20 / 10 / 2 / 0 s before
+and 1 s after the click - price drifts his way into the click (+1.6 points over 10 s; about twice that on the 24 new trades), so the three
+clues mostly restate 'price moved his way in the last seconds', which wins 50% elsewhere. (4) his_confirmation_hunt.py's day_grid floors
+ticks to the second (state of k+1 labelled k) and starts races at k+2; his_clicks() matched moments up to 7 s after the click. Population
+results (~50% on 146k moments) stand; s201's 85% and s204's override reading do not. Open: whether the recorded click times lag the true click
+(s190 / s196: his fill matches the mid at +0.5 s, so the time is the fill's).
+
+s205 (2026-12-15, backtest/his_retail_flow.py): RETAIL FLOW. From the data-scout agent: two fields never read. 6.09M sub-penny retail prints
+in QQQ + the 8 mega-caps (BJZZ rule, 66% buys) and 2.47M MNQ trades split by size: his side agrees 39-64%, ranks 0.43-0.58 (Holm 1.00);
+trading with the top-quintile reading 48-55% vs a 55.7% baseline. Neither the retail crowd nor small / large micro-futures traders lead him.
+
+s206 (2026-12-15, backtest/his_confirmation_more.py): THE PRACTITIONER'S EIGHT HOLD-OR-BREAK READS (from the practitioner-review agent),
+seven tested on all 146,030 setup moments of 2026, cut on Jan-Jun and read on Jul-Dec: volume beyond vs in front of the level (CME
+minutes), mega-caps at their own 60-min level, bounce decay across touches, number of touches, equal highs / lows vs a single spike, a volume
+climax at the 4-hour extreme, the S&P through / on / lagging its own level, rejection speed after first contact: 47.9-51.5% on both halves
+(one 470-moment cell 44.3%), break-only and hold-only cells 48.3-51.5%. The eighth (a hidden order refilling the exact level price, CME MBO,
+31 windows) is the last untested read on disk.
+
+s207 (2026-12-15, backtest/his_level_refill.py): HIDDEN REFILL AT THE EXACT LEVEL PRICE, the practitioner's eighth read (CME order adds /
+cancels with prices, 31 windows): adds, cancels, net refill, cancel share over the 30 s before: his break vs hold p 0.43-0.80; textbook
+calls 48.9-50.9% on 2,073 moments; model 51.5%. With s206 all eight practitioner reads and the scout's two unread fields (s205) are done;
+the scout's remaining items (VIX quote liquidity, refills on the 7 newest clicks, order adds by size) are low-novelty or n = 7.
+
+s208 (2026-12-16, scratch check after a false-negative audit agent): THE TWO CANDIDATE UNDERSTATED CLUES, ON THE 24 FORWARD TRADES (from
+2026-10-08, never used to form them). (1) 'His side is still right an hour later' (s119): forward first clicks of a sitting (n 8) went
+-15.9 / -64.8 points his way at +30 / +60 min (his way 50% / 38%) - it does NOT replicate. (2) NASDAQ ahead of the S&P his way before the
+click (s159 / s122 / s201): 58 / 54 / 67 / 58% over 15 / 30 / 60 / 120 s; the 60-s cell repeats its in-sample 67% (16/24, p 0.15 alone;
+pooled 46/69 = 67%, p 0.007 but the 60-s cell was picked in-sample). A weak, possibly real STYLE lean; as a market rule it wins ~51.6%
+(s124, s159). The audit also judged the 5-24 s click timing (s73 / s103) broken forward (4/24 vs 24/46, Fisher p 0.005) and asked that
+every 'his side agrees X%, Holm 1.00' line on <= 60 clicks be read as 'cannot tell whether he uses it' (power for a 62% habit ~28% raw).
+
+s209 (2026-12-16, logs/ext70/*.txt; HIS_TICKS_EXT=1, strategy_analysis/data/ustec_tick_days_ext.pkl): THE 18 MISSING CLICKS PUT BACK. A
+bug-hunt agent found the plumbing sound (clocks of all 70 clicks fit their periods, signs 46/46, caches match MT5 exactly, controls share
+~2 points of his edge) but 18 of 70 clicks - the pre-market ones and all 11 December trades - were outside the tick caches, so ~30 tests
+read 42-61 clicks. An extended cache (MT5, 04:00-20:00 New York on all 37 click days, identical to the old caches where both exist) and
+an opt-in switch in his_decompose.ticks() let 28 click-level tests re-run (originals kept). NOTHING CHANGES: the edge itself on 70 of 70
+(race +-7 87% vs 54% controls, p 7e-9; +60 s +7.0 vs +0.4, t +5.4 - stronger than on 52); the 5-minute pullback lean (EMA50 / RSI14 5m,
+rank 0.42, p 0.006, Holm 0.17) the same as on 61; volume, candles, situations, chart maps, box mates, turns, momentum, glance, rules
+unchanged in verdict; one post-hoc cluster of 11 clicks (s173's middle group) now has push60 at rank 0.24 (Holm 0.04 inside its group,
+~0.12 over the three groups): in that group he clicks after a calmer last minute than look-alike skipped moments - fragile. Scripts with
+their own 09:30-19:30 window still read 49 clicks; his_minute_rhythm.py fails on pre-market (negative) seconds. The audit agent's other
+note: five newer scripts ignore his_new_trades.csv's clock column (time bombs on re-run; no published log affected yet).
+
+s210 (2026-12-16, backtest/his_three_leans.py): HIS THREE SURVIVING LEANS TOGETHER (as-of grid, no floored seconds). 70 clicks, 350,293
+moments of 2026. Agreement with his side: NASDAQ ahead of the S&P (60 s) 60%, fade the 5-minute stretch 57%, both 66% of 38, both + a calm
+last minute 76% of 17 (p 0.049) - they stack the way he trades. As rules: 49.7-50.5% on both halves; a model of all four fitted on his 70
+sides wins 50.2 / 50.3% (surest 5%: 50.5%). The more of his habits are stacked, the better they describe him and the less often they
+fire - and they never call the market.
+
+s211 (2026-12-16, inline check): HIS OWN LAST TRADE AS HIS REFERENCE. 30 clicks that follow one of his trades within 30 min of its exit
+(17 repeats, 13 flips). Where price stood vs his previous ENTRY (measured his previous trade's way): price still beyond his last entry ->
+he repeated 15 of 23; price back through his last entry -> he flipped 5 of 7. 'Repeat if still past my last entry, else flip' matches 20
+of 30 (67%, p 0.10); medians vs his last exit -0.5 (repeats) vs -2.3 (flips), p 0.17; gap and last trade's profit no difference. A plain
+scalper habit (stay with the side while price holds beyond your entry) and a lean, not a finding; as a market rule it is 'go with the move
+since a recent point', which s36 / s125 / s171 put at ~50%.
+
+s212 (2026-12-16, backtest/nq_tick_read.py): A NETWORK READING THE LIVE TICK RHYTHM. The last 120 s second by second (NASDAQ mid change,
+ticks per second, the S&P beside it) + time of day, 176,284 decisions of 2026, cross-fitted by half-year: 49.7 / 50.0% on all decisions,
+surest 1% 51.0 / 47.1%, surest 0.1% 53.5 / 44.0%, validation loss 0.693 both ways; at his 69 clicks it agrees with his side 49%. The tick
+rhythm at one-second resolution holds no learnable read.
+
+s213 (2026-12-16, backtest/nq_setup_read.py): THE LAST MACHINE ANGLES TOGETHER - only his kind of moment (145,292 level setups), the last
+20 s at 0.1-second steps + the last 120 s at 1 s with the S&P, and the session's memory, cross-fitted: 50.8 / 51.1% all, surest 1% 51.2 /
+51.7%, surest 0.1% 66.7 / 45.3% (~70 calls, flips); validation loss 0.693. About one point at any clock and any memory.
+
+s214 (2026-12-16, backtest/his_live_events.py): DOES HE TRADE LIVE REMARKS? All 70 clicks vs live speech / TV windows (ForexFactory USD
+speeches Jan-Sep; TD/Bloomberg weekly calendars Oct-Dec, incl. 'Fed's Musalem Appears on CNBC'), event started <= 60 min before, vs the
+same clock time on other days. By click 17/70 (24%) vs 11%, 2.28x - but 9 are the 14 Dec sitting. By sitting 7/38 (18%) vs 12%, 1.54x,
+p 0.22. 31 of 38 sittings had no live event in the hour before: live remarks are not his general source; 14 Dec is the one sitting that
+fits the live-interview shape.
+
+s215 (2026-12-16, backtest/his_headlines_after.py): IS HE AHEAD OF THE WIRE (a terminal)? Public reposts in the 0-120 s AFTER his 48
+clicks vs same-sitting moments (minute-matched): 0.81-0.94x on any channel; 28 of 48 clicks have no headline in the 60 s after. A terminal
+reader would leave reposts just after his clicks; there are none in excess. Exception: 2026-02-20 10:02:15 NY SELL (+$95) 3 s before
+'SUPREME COURT ISSUES RULING' (tariffs) - like 14 Dec, he sometimes trades a live scheduled event; it is not his general source.
+
+s216 (2026-12-16, HIS_ALL70=1 his_headlines_after.py): the after-click wire test on ALL 70 clicks (Oct-Dec windows fetched read-only via
+the VM; WalterBloomberg / breakingmarketnews no longer serve public previews, FinancialJuice + marketfeed do): any channel 0.64-0.92x the
+minute-matched control at 10-120 s; 43 of 70 clicks have no headline in the 60 s after. CORRECTION of s213-s214's 14 Dec reading:
+FinancialJuice quoted Musalem 13:25-13:30 UTC and never after - the interview ended ~08:30 NY; his 9 trades (08:44-08:58) came 14-28 min
+AFTER it, 8 of 9 with no headline after. 9 Dec: his clicks came at the end of USTR Greer's CNBC interview, after the remarks. The
+live-interview idea fits no sitting; only 2026-02-20 (Supreme Court tariff ruling, sold 3 s ahead of the wire) is a live-event trade.
+
+s217 (2026-12-18/19, backtest/his_oracle_match.py + his_oracle_within.py): WHAT MUST HE KNOW? His edge's shape matched against perfect-knowledge
+"cheaters" on 10,500 moments of his own sittings (70 clicks, 37 days, Exness mid). (1) No knowledge of WHERE the price will be at a fixed time
+reaches his +-7 race rate (87%) even when always right: price 5 s .. 30 min ahead 59-77% (best 45-60 s, 77%), next 1-minute candle 64%, the
+current 1- / 5-minute candle's close 76% / 71%, next-60-s tick flow 75%. A perfect trend, candle or hour reader cannot make his record. (2) Only
+knowing which way the next SWING goes gets there: first 5-point swing 87%, first 10-point swing 86%, bigger extreme in the next 60 s 84% - he
+must call the next ~5-10 point swing almost perfectly where he clicks. The 10-point-swing cheater matches his small races (61/67/76/86% vs his
+60/71/74/87% at +-2/3/5/7) but would win 100% of +-10 and keep drifting; he wins 86% of +-10 and his move is front-loaded (+8.2 at 90 s) then
+fades (+5.1 at 240 s): a temporary push. (3) Same endpoint, same sitting: matching the move at 60 / 90 / 120 s to +-2 points within his own
++-20 min, he wins +-7 86 / 87 / 89% vs the market's 71 / 70 / 66% (z +3.4 / +3.5 / +4.3; day-clustered +16 points, t +3.5, 78% of days) -
+his move comes first and fast; not his dip habit (matching the last 3-30 s too: 68-74%). Trap met: a pooled comparison read his tape as far
+busier (rank 0.75, p 4e-13); within the sitting 0.52 - day mixing. Also from the statements: his two accounts are not copied (12-14 buys 19 s
+apart at prices 7.75 apart; 10-08 account 2 bought ~2.5 min before the main account sold) - hand-traded. Reading: the +-7 swing was the right
+target in every earlier test; trend / hour / candle explanations are ruled out by construction.
+
+s218 (2026-12-19, backtest/push_atlas_build.py + push_atlas.py): THE PUSH ATLAS - can a NASDAQ push be seen coming, when and which way? Fresh
+Exness ticks via MT5 for 250 days of 2026 (NASDAQ with bid / ask separately, S&P, Dow, DAX, STOXX 50, NVIDIA, dollar index), every 10th
+second 04:05-16:00 New York = 1,087,500 moments, 128 causal inputs (NASDAQ moves 1 s - 1 h, pace and acceleration, up / down ticks, bid vs
+ask update counts, spread, wiggle, range position, session / prior-day high-low, round numbers, time, a causal 7-point zigzag, the other
+markets and NASDAQ's lead over S&P / Dow); target = a 7-point first passage within 90 s of entry (k+2) and its direction; cross-fitted by
+half-year. TIMING is very visible (wiggle alone AUC 0.86 / 0.84, model 0.86 / 0.82) - it is volatility. DIRECTION is not: best single input
+0.507, model AUC 0.504 / 0.503, surest 1% 52-53%, combined best moments 49.8-53.4% of the +-7 race. His clicks: a push followed 86% (all
+moments 72%), but inside his sitting his timing score is ordinary (0.508) and the model agrees with his side 51%. Power: a planted input
+right 80% on 3% of push moments is recovered at 78.7%. A look-ahead of mine (other markets scaled by the day's median) was caught by the
+automatic causality check before any result. CORRECTION to my chat claim: "a push follows 44% of ordinary moments" came from one quiet day;
+over the year it is 72%. Reading: whether a push is coming is public (volatility); which way it goes is in none of these 128 inputs.
+
+s219 (2026-12-19, read of his December days, push_atlas grids + TD calendar): the user asked why he traded "12 and 14 Dec" but not 13. 12 Dec
+was a Saturday and 13 Dec a Sunday - NASDAQ CFDs were shut (futures reopen Sunday 18:00 New York = Monday 04:00 Pakistan); the "12 Dec"
+statement was ISSUED on Saturday and holds his Wednesday 9 Dec trades. His December sittings: Wed 9 Dec 13:30-13:32 New York, 2 buys
+(+5.75 / +8), out ~28 min before the 14:00 Fed decision, after which NASDAQ fell ~260 points; Mon 14 Dec 08:44-08:58 (pre-market), 9 trades
+S B B S S B B S S all profitable, buying the climb 26,315 -> 26,414 (Exness, 08:22-08:52) and selling its top. Days he did not trade: Thu 10
+Dec (November CPI at 08:30: the wildest day of the month, 08:30-09:30 range 341 points, day 1,060, 5-min wiggle 545 vs 255-277 on his days)
+and Fri 11 Dec. Both of his sittings sat in moderate tape, before or 15-30 min after a scheduled item, never inside the event. Two sittings -
+a description, not evidence; the 10-11 Dec gap holds only if the statements cover those days.
+
+s220 (2026-12-19, backtest/push_readable.py): the push-direction model re-trained ONLY on 'readable' conditions he favours, every filter
+known at the moment (calendar, wiggle and session range so far, his hours); Jan-Sep (ForexFactory impact ratings), 839,550 moments, folds
+by alternating month. No event that day / none within 60 min / his 5-min wiggle band / calm session / his hours, alone and stacked:
+direction AUC 0.505-0.511 everywhere, surest 1% 48-55%, top 0.1% races 27-60% flipping between folds; model = his side about half. And
+his clicks are not concentrated on quiet calendar days: 23 of 45 on USD high-impact days (44% of days), 42 of 45 outside the hour around
+a release (91% of moments) - the December CPI-day skip was one instance. Calm conditions do not make the direction readable in the data.
+
+s221 (2026-12-19, backtest/push_follow.py): REACT INSTEAD OF PREDICT - join a push once visible, exit his way (+7 or 90 s, real Exness
+spread). 250 days, 1.61M trigger trades: every visible push (2-6 points in 5/10/15 s) joined 1 s later wins the +-7 race 48.6-49.7% and
+loses -2.1 .. -3.3 points a trade on both halves; 192 'his kind' cells (minute before quiet / against / with, mid wiggle, his hours): 0
+positive on both halves. HIS pushes joined equally late: +3.0 points at 5 s (race 78%), +2.6 at 10 s, ~+1 at 15-30 s. Once visible, his
+pushes continue and look-alikes do not - the difference is not in how the push starts.
+
+s222 (2026-12-19, backtest/push_who.py): WHO PUSHES HIS PUSHES? CME NQ and MNQ trades (aggressor side, by lot size) during the first 10 s
+and the next 90 s of his 45 pushes vs 1,041 look-alike pushes and path-matched ordinary moments in the same 30 windows. Raw start
+differences were my selection (look-alikes picked for >= 3 points in 10 s; his had moved +2.0). With the price path matched (same first
+10 s; for the follow-through the same next 90 s) every bucket is ordinary - NQ 1 / 2-4 / 5-9 / 10+ lots, MNQ 1-2 / 3-9 / 10+, ranks
+0.43-0.51, smallest p 0.068; the start tape tells his pushes from look-alikes at AUC 0.54. His follow-through mix (18.5% big NQ lots, 31.6%
+retail-size MNQ) = look-alikes that also continued (14.7% / 32.9%). His pushes are made by the same traders as any push that continues;
+what differs is only that his DO continue - i.e. which of identical-looking moments he picks.
+
+## s223 - "it only works on NASDAQ" is wrong: off the 2 Feb frenzy his gold / silver side is as good as his NASDAQ side (2026-12-19, backtest/his_gold_split.py)
+
+The user's idea: contrast NASDAQ with gold, where his edge was thought to be absent (s51: 51% vs 47%). Race = first passage of
+k x the median 90-s move in the +-20 min around each entry (Exness XAUUSDm / XAGUSDm mid, entry + 2 s), controls = every 15 s of
+the same window, his side. 48 gold / silver entries (all statements, both accounts).
+- 2026-02-02 (gold crash day; 37 trades in ~48 min, mostly BUYING a falling market): 49% / 65% / 57% at k 1 / 0.5 / 2 vs
+  controls 45 / 48 / 42%. That one sitting was s51's whole 'no edge on gold'.
+- The other 11 (6 days: silver Jan x3 + Feb, gold Feb 04 / 18, Apr 06, Sep 14, Nov 16 x3): **10 of 11 = 91% at k 1 and 2, 8 of 11 =
+  73% at k 0.5, vs controls 52-57%** (binomial p ~0.006 at k 1). The same size-dependence as NASDAQ (s56).
+Reading: his read is NOT NASDAQ-specific -> NASDAQ-only mechanisms (mega-caps, index arbitrage, QQQ 0DTE gamma, NQ-vs-ES lead)
+cannot be his source; whatever he reads works on metals too. And it has a failure mode: a frantic, many-trade sitting in a crash,
+buying against the move. n = 11, account-2 clock assumed UTC+5.
+
+## s225 - K-means on his clicks (2026-12-19, backtest/his_kmeans.py; idea from the r/algotrading thread the user pasted)
+
+69 NASDAQ clicks, 32 generic causal features on the 1-s grids aligned to his side, K-means k 2-5. No real clusters
+(silhouette 0.15-0.19; > 0.25 would mean structure). The only split is k = 2: 34 clicks AGAINST the last 1-5 minutes'
+move (mv60 -1.0, mv300 -1.4 typical moves) and 35 WITH it (+1.2 / +2.2) - he wins 85% and 86%. Finer splits (a strong-
+downtrend fade group of 14 at 93%, a with-the-trend group) the same. Every cluster as a rule on 250 days: 48.5-51.0% on
+both month halves (hundreds of thousands of moments). Predictions right. Reading: his setups have no shape that picks the
+side; he is equally right fading and following, so the side is decided by something outside the chart shape.
+
+## s224 - does the next swing give itself away on ANY market? (2026-12-19, backtest/cross_market_reveal.py)
+
+The user: his read works on metals too (s223), so find a market where direction is readable and carry it to NASDAQ. Same 32
+causal features from each market's own 1-s mid and tick count, +-X race (X = recent median 90-s move), ~520k moments per
+market, 2026, cross-fitted by alternating months. AUC: NASDAQ 0.504 / 0.504, S&P 0.500 / 0.504, Dow 0.504 / 0.503, DAX 0.502 /
+0.503, dollar index 0.505 / 0.509, gold 0.508 / 0.509, silver 0.521 / 0.519, Euro Stoxx 0.532 / 0.522 (surest 1% 59.8%).
+The two leans are the quote grid: Euro Stoxx's typical 90-s move is ONE tick (1.0) against a 1.64 spread, silver's 0.027
+against 0.030 -> untradable bounce between ticks. Transfers to NASDAQ: the first run's S&P -> NASDAQ 0.528 / 61.3% was a leak
+(full-year fit memorised the same days); on unseen months 0.500 / 50.5%. No market gives the next swing away.
+
+## s226 - SMT divergence gold vs silver at his metal trades (2026-12-19, backtest/his_smt_metals.py)
+
+At his 11 calm metal clicks SMT (traded metal takes a 5-60-min low / high, the other metal does not) was present at 6 (vs
+33% of same-sitting moments, p ~0.10) and pointed his way at 5 of 6 (p ~0.11) - the same lean as NASDAQ vs Dow / S&P in s99,
+not significant on n = 6. As a rule on every 20 s of 2026: gold 49.6-51.3% in all 8 cells (no edge); silver 51-54% = the
+quote-grid bounce of s224 (spread > typical move, untradable). The 2 Feb frenzy clicks are outside the grids' hours.
+
+## s227 - the four untested ideas from the scalper research (2026-12-19, backtest/scalper_ideas4.py; reports/NQ scalping and trader cloning.md)
+
+All four null; predictions right. T1 'today's pushes' (121,089 pushes of >= 5 pts in 15 s, 2026): continuation 49.5% and
+flat across the share of the last six that continued (48.6-50.4%); follow/fade rule 50.1% / 49.9%; at his clicks its call
+agrees 40% (52). T3 up vs down pushes: 48.4-50.3% at 5 / 7 / 10 points, no asymmetry (his 96% vs 71% sell/buy split is
+not a property of the market's pushes). T4 1-min delta divergence all day (tick-direction delta): 50.3% / 49.8%; his side
+50% (16). T2 drift before 08:30 / 10:00 USD high-impact releases, NQ 2010-26 (2,339 events): T-15 -> T-1 hit 47.8%,
++0.55 pts (t 1.5), -1.61 net of the spread; only 2022-26 +2.16 pts gross (= the spread); through the release +0.48.
+
+## s228 - his read needs CALM, not watching time (2026-12-19, backtest/his_watch_time.py)
+
+Registered: quick re-entries would win less (the 2 Feb frenzy). WRONG: < 60 s after a close 90% (20), fresh clicks 81%
+(37); trade #1 / #2 / #3+ of a sitting 81 / 88 / 94%; after a win 89%, after a loss 5 of 5. Post hoc, by the market's
+volatility at the click (median 90-s move over the past 30 min) with the race scaled to that move: calm 95.7% (22 of 23),
+middle 83.3%, wild 70.8% (17 of 24), same-sitting controls 52-53% in all three (Fisher calm vs wild p 0.028, one of several
+splits). With the fixed +-7 race: 91 / 88 / 75%. The same shape as the metals (s223: calm days 91%, the crash-day frenzy
+49%). Reading: an information edge (news, insider, a feed) should not fade in wild markets; a perceptual read of orderly
+price action does. It also says WHEN his calls are most trustworthy: calm sessions.
+
+## s229 - calm markets only (2026-12-19, backtest/his_calm_compare.py)
+
+Predictions right. Next-swing direction (37 price + tick-flow + spread features, +-X race, cross-fitted by months): all
+moments AUC 0.504 / 0.503 (surest 1% 53.0%); calm (X <= 7.0, 299k moments) 0.502 / 0.504 (50.9%); very calm (X <= 5.0)
+0.498 / 0.507 (48.3%). The market is NOT more readable when calm. His 26 calm clicks vs calm same-sitting moments: every
+feature ordinary (best flow300 rank 0.59, p 0.10, Holm 1.00); the calm model agrees with his side 50%. So s228's calm
+advantage is his, not the market's: in calm markets he is near-perfect while the market is exactly as unreadable as ever.
+
+## s230 - are his fills better than the market? (2026-12-19, backtest/his_fill_side.py)
+
+Idea: if he hit stale or skewed quotes at his broker, his buy fills would sit LOW and his sell fills HIGH against the real
+market (Exness mid at his second), i.e. the buy-minus-sell basis would be well under his broker's ~4.3-pt spread. 64 NASDAQ
+fills, 33 on 9 days with both sides: day-centred buys +2.05, sells -1.85 -> buy minus sell +3.90 pts = the spread
+(normal fills). Per day very noisy (median +0.5, t 0.8; Oct days mix the two accounts). No sign of favourable quotes.
+
+## s231 - a neural chart reader trained on the market (2026-12-19, backtest/chart_net.py; the user: 'you can make it')
+
+The label he gets right (next swing's direction) is free at every moment, so no clicks are needed to train. 298,345 moments
+of 2026 NASDAQ (1-s mid 120 s, 60 one-minute candles with tick counts, 24 five-minute candles, all scaled by the recent move
+X), 1-D CNN, trained on odd months -> scored on even and back. AUC all 0.504 / 0.508, calm 0.503 / 0.508, very calm
+0.503 / 0.509; surest 1% ~52%. The chart, read by a network, carries no usable next-swing signal. At his clicks the network
+agrees with his side 42% (65) and only 22% (5 of 23, p ~0.005) at his CALM clicks: the network's calm call fades the last
+30 minutes (call = 30-min move 9%), learning calm NASDAQ's mild mean reversion; his calm side goes WITH the 5-30-min move
+70% (16 of 23) and wins 96%. As a rule, trading with the 30-min (and 5-min) move in calm markets is 48.3-50.0% on both
+halves. So at his calm moments the chart's typical behaviour (drift back) is the trap he avoids, but 'with the trend' is
+not the rule - which trend moments continue is the unknown.
+
+## s232 - which calm trend moments continue? (2026-12-19, backtest/trend_continue.py)
+
+92,739 calm trend moments (X <= 7.0, 30-min and 5-min moves agree, 30-min move >= 1 X); continuation (+-X race in the
+trend's direction) 48.9% (49.5 / 48.3 by half). Every practitioner 'healthy trend' sign is flat in all five quintiles on
+both halves (47.1-51.1%): pullback depth, pullback speed, pullback vs impulse activity, smoothness, trend strength,
+distance from the leg's extreme, last-minute move, 5-min alignment. All raw chart inputs + signs in one cross-fitted model:
+AUC 0.503 / 0.503, top decile 50.3% (51.6 / 49.5), bottom decile 49.1%. Predictions right. Nothing in the chart separates
+the trends that keep going from those that drift back - the exact thing his 96% calm record does.

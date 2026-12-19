@@ -1,0 +1,22 @@
+backtest/his_rare_plus.py - the frozen rule + his habits
+
+EXNESS 2026 (exact rule):
+  train base         126/181 =  69.6% races (p 0.000)   his exit +7 or 90 s: +0.04 pts a trade after 2.16 (75% positive)
+  train +H1 timing    87/155 =  56.1% races (p 0.074)   his exit +7 or 90 s: -1.56 pts a trade after 2.16 (65% positive)
+  train +H2 re-join   45/82  =  54.9% races (p 0.220)   his exit +7 or 90 s: -0.83 pts a trade after 2.16 (68% positive)
+  train +H1+H2        25/51  =  49.0% races (p 0.610)   his exit +7 or 90 s: -0.95 pts a trade after 2.16 (61% positive)
+  val   base          33/54  =  61.1% races (p 0.067)   his exit +7 or 90 s: -0.37 pts a trade after 2.16 (74% positive)
+  val   +H1 timing    27/48  =  56.2% races (p 0.235)   his exit +7 or 90 s: -2.02 pts a trade after 2.16 (65% positive)
+  val   +H2 re-join   14/20  =  70.0% races (p 0.058)   his exit +7 or 90 s: -0.11 pts a trade after 2.16 (75% positive)
+  val   +H1+H2         7/11  =  63.6% races (p 0.274)   his exit +7 or 90 s: +2.34 pts a trade after 2.16 (82% positive)
+  test  base          25/34  =  73.5% races (p 0.005)   his exit +7 or 90 s: -2.25 pts a trade after 2.16 (74% positive)
+  test  +H1 timing    17/24  =  70.8% races (p 0.032)   his exit +7 or 90 s: -0.54 pts a trade after 2.16 (67% positive)
+  test  +H2 re-join    5/7   =  71.4% races (p 0.227)   his exit +7 or 90 s: -5.41 pts a trade after 2.16 (71% positive)
+  test  +H1+H2         2/3   =  66.7% races (p 0.500)   his exit +7 or 90 s: +0.58 pts a trade after 2.16 (67% positive)
+
+NQ 2025 H2 (where the bare rule failed):
+  NQ    base          83/165 =  50.3% races (p 0.500)   his exit +7 or 90 s: +0.53 pts a trade after 0.5 (57% positive)
+  NQ    +H1 timing    64/123 =  52.0% races (p 0.359)   his exit +7 or 90 s: +0.23 pts a trade after 0.5 (57% positive)
+  NQ    +H2 re-join   16/39  =  41.0% races (p 0.900)   his exit +7 or 90 s: -1.01 pts a trade after 0.5 (44% positive)
+  NQ    +H1+H2         6/21  =  28.6% races (p 0.987)   his exit +7 or 90 s: -4.40 pts a trade after 0.5 (24% positive)
+  Holm over the four NQ looks: +H1 timing 1.000, base 1.000, +H2 re-join 1.000, +H1+H2 1.000

@@ -1,0 +1,13 @@
+backtest/his_sweep_start.py - completed sweep (run >= 1 pt past the N-minute high/low, back inside) in the 60 s before
+
+N = 5 min
+  A  sweep completed before the click: his 7 of 49 = 14%  controls 16%  (binomial p 1.00)
+  B  his side = reclaim: 1 of 7 = 14%  controls 48%  (p 0.13); sweep age at his clicks 30, 39, 46, 56, 53, 37, 9 s
+
+N = 15 min
+  A  sweep completed before the click: his 4 of 49 = 8%  controls 10%  (binomial p 1.00)
+  B  his side = reclaim: 0 of 4 = 0%  controls 39%  (p 0.16); sweep age at his clicks 39, 53, 37, 9 s
+
+C  RULE N=5: reclaim 10-16 s after the sweep's extreme, all tick days: 50.3% of 15538 races
+
+C  RULE N=15: reclaim 10-16 s after the sweep's extreme, all tick days: 49.6% of 9492 races

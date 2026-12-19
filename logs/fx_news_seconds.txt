@@ -1,4 +1,4 @@
-backtest/fx_news_seconds.py, 2026-10-12 13:36 UTC; Exness ticks, 2026 high-impact releases (|score| >= 1): 51 releases, 97 release-pair trades (69 USD on 3 pairs)
+backtest/fx_news_seconds.py, 2026-12-05 00:39 UTC; Exness ticks, 2026 high-impact releases (|score| >= 1): 51 releases, 97 release-pair trades (69 USD on 3 pairs)
 CLOCK CHECK - second of the biggest 1-s mid move on US payroll / CPI releases (0 = the stamped second): {1: 15, 3: 1, 7: 1, 29: 1}
 SPREAD: median the minute before 0.74bp, in the first 2 s after 0.74bp (1.0x)
 

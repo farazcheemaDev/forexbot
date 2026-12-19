@@ -1,0 +1,14 @@
+backtest/his_leg_start.py, 2026-12-04 23:30 UTC; Exness tick mid, seen days; rank 0 = best price of the window for the side
+
+   who                                      n  rank 90 min  best tenth  rank +-30  +60 drift
+   his clicks                              38        0.398          8%      0.432       22.1
+   R random side                        10660        0.505          7%      0.504       -1.1
+   W race winner (hindsight)            10585        0.442         11%      0.442        8.8
+   WH race + hour winner (hindsight)     5794        0.304         19%      0.378       65.4
+
+   his 90-min rank vs W (one-sided, his lower): p 0.133;  vs WH (two-sided): p 0.017
+
+PREDICTIONS
+  S1 his rank below W's by >= 0.05 -> WRONG
+  S2 R ~0.50, W 0.40-0.47 -> RIGHT
+  S3 his share in the best tenth under 30% -> RIGHT

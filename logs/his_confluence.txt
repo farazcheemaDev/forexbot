@@ -1,0 +1,12 @@
+D:\forexbot\backtest\his_burst_phase.py:89: RuntimeWarning: invalid value encountered in scalar divide
+  out.update(AGE=t - u, b=b, RETRACE=(ext - g[t]) * b / size)
+backtest/his_confluence.py - 224 tick days, every 30 s in his hours, his sittings left out, one trade at a time
+
+   rule         trades per day  +-7 race  HIS exit pts  +-15 pts    race half1 / half2     HIS pts half1 / half2
+   ALL6           2618   11.69     48.7%         -2.05     -1.56         47.1% / 50.0%          -2.21 / -1.92
+   FIVE           7782   34.74     49.4%         -1.92     -1.21         49.4% / 49.4%          -1.98 / -1.86
+   FADE ALL6      2639   11.78     51.1%         -1.16     -0.32         52.8% / 49.7%          -0.79 / -1.47
+
+   (points are after the half-spread; his own record from his entries: +9.2 a trade, 84% of +-7 races)
+
+[exited with code 0]

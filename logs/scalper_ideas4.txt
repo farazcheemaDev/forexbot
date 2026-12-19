@@ -1,0 +1,25 @@
+backtest/scalper_ideas4.py, 2026-12-18 23:55 UTC
+
+T1 TODAY'S PUSHES (push = >= 5 pts in 15 s, +-7 race, Exness USTECm 2026)
+  pushes 121,089, continuation 49.5%
+  half 0: continuation by share of last 6 that continued: (-0.01, 0.2]: 50.4% (6251) | (0.2, 0.4]: 49.2% (13425) | (0.4, 0.6]: 50.1% (17765) | (0.6, 0.8]: 50.0% (13333) | (0.8, 1.0]: 49.3% (5899)
+  half 1: continuation by share of last 6 that continued: (-0.01, 0.2]: 49.7% (7089) | (0.2, 0.4]: 49.2% (14932) | (0.4, 0.6]: 49.3% (19201) | (0.6, 0.8]: 49.3% (13854) | (0.8, 1.0]: 48.6% (6284)
+  RULE follow >= 4/6, fade <= 2/6: 50.1% (38,908) / 49.9% (42,159)  [break-even ~65%]
+  his clicks: the rule's call agrees with his side 40% (52)
+
+T3 UP vs DOWN PUSHES: continuation % by half (n)
+  >= 5 pts in 15 s | UP 49.3% (28,451) / 49.1% (30,984) | DOWN 50.3% (28,999) / 49.4% (31,208)
+  >= 7 pts in 15 s | UP 49.6% (21,150) / 48.4% (23,587) | DOWN 50.1% (21,349) / 49.7% (23,556)
+  >= 10 pts in 30 s | UP 49.1% (17,514) / 48.8% (19,555) | DOWN 48.8% (17,714) / 49.2% (19,896)
+
+T4 1-MIN DELTA DIVERGENCE, ALL DAY (tick-direction delta proxy)
+  rule: 50.3% (19,838) / 49.8% (20,761)  [break-even ~65%]
+  his clicks with a signal on the last closed bar: agrees 50% (16)
+
+T2 DRIFT BEFORE 08:30 / 10:00 USD HIGH-IMPACT RELEASES (NQ futures 1-min, direction = T-30 -> T-15 move)
+  events 2,339
+  T-15 -> T-1 (flat before): hit 47.8%, mean +0.55 pts (t +1.51), net of 2.16 pts -1.61
+     by era: 2010-13 -0.32 (650) | 2014-17 -0.10 (665) | 2018-21 +0.43 (369) | 2022-26 +2.16 (655)
+  T-15 -> T+5 (through): hit 49.6%, mean +0.48 pts (t +0.57), net of 2.16 pts -1.68
+     by era: 2010-13 +0.15 (650) | 2014-17 +0.37 (665) | 2018-21 -0.16 (369) | 2022-26 +1.26 (655)
+  biggest quarter of drifts: pre +2.12 (t +1.67), through +0.77 (n 593)

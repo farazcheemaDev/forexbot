@@ -1,0 +1,20 @@
+Jan-Sep 2026: 839,550 moments, 193 days (85 with a USD high-impact release); his clicks 45
+his bands: 5-min wiggle 132-529 points (10th-90th of his clicks), session range so far <= 497, hours [5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+
+   filter                               moments kept  his clicks inside   push dir AUC  odd|even   surest 1%  odd|even    surest 0.1%  odd|even   top-0.1% race (60 s apart)  model = his side
+   R0 all                                 839,550     45 of 45        0.507|0.510     51.9|51.9      42.2|43.0        44.8|43.9%              19/45  [86s]
+   R1 no event day                        469,800     23 of 45        0.507|0.505     53.3|54.6      55.5|47.4        56.2|48.2%              14/23  [130s]
+   R2 no event within 60 min              767,370     42 of 45        0.509|0.506     52.5|53.2      47.8|56.4        51.6|57.5%              19/42  [195s]
+   R3 R2 + his wiggle band                533,424     34 of 45        0.509|0.510     52.7|54.2      52.5|54.3        58.1|54.4%              16/34  [248s]
+   R4 R3 + calm session + his hours       393,339     31 of 45        0.507|0.511     54.6|52.4      60.3|50.8        56.6|53.4%              13/31  [291s]
+   R5 no event day + band + his hours     274,253     18 of 45        0.510|0.506     51.6|48.0      53.2|32.6        50.7|27.3%              9/18  [323s]
+
+   inside R4, best single inputs for direction (same sign both folds):
+     US500m_r300        0.491 | 0.488
+     nq_r300            0.491 | 0.488
+     nq_pos300          0.491 | 0.489
+     STOXX50m_r300      0.492 | 0.489
+     DE30m_r300         0.492 | 0.487
+     nq_pos900          0.491 | 0.492
+     DXYm_r300          0.507 | 0.508
+     nq_tv300           0.507 | 0.507

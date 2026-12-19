@@ -1,0 +1,30 @@
+backtest/his_level_flow.py - CME NQ, 31 windows around his statement clicks (Jan-Sep 2026)
+  (4) THE RACE CODE ON HIS OWN SIDES: 38 of 45 won = 84%  <- the test sees his edge
+  24 of his clicks were AT a level: through it 12, against it 12; 2,073 at-the-level moments in the windows (one per 15 s): the level broke 52.5%
+
+  order flow (1) his BREAK vs HOLD clicks (median)         | (2) textbook call at all moments
+   delta30   break     6.50  hold    32.50  p 0.82     | 48.8% of 2,052
+   delta60   break    55.50  hold    75.00  p 0.71     | 50.0% of 2,056
+   big30     break     5.00  hold     2.50  p 0.42     | 49.2% of 1,956
+   absorb    break     8.50  hold     7.68  p 0.75     | 50.9% of 2,065
+   imb1      break     0.00  hold     0.10  p 0.68     | 51.3% of 1,377
+   imb5      break    -0.01  hold     0.01  p 0.54     | 48.9% of 2,062
+   pull      break     0.04  hold    -0.06  p 0.17     | 49.8% of 1,899
+   pace      break     0.96  hold     1.13  p 0.54     | 49.8% of 2,072
+   Holm (1): delta30 1.00, delta60 1.00, big30 1.00, absorb 1.00, imb1 1.00, imb5 1.00, pull 1.00, pace 1.00
+
+  all 8 order-flow features in one model, each window held out: 49.4% (always 'break' 52.5%)
+  (3) that model's call at his clicks agrees with his choice 42% of 24
+
+  (5) PLANTED SIGNALS through the SAME pipeline (a fake feature = the next 20 s of price + noise):
+   weak    (noise 3.0 x its size): the model calls hold / break 57.8%
+   medium  (noise 1.0 x its size): the model calls hold / break 66.0%
+   strong  (noise 0.3 x its size): the model calls hold / break 73.3%
+
+  PREDICTIONS
+   F1 nothing separates his break / hold after Holm -> RIGHT (smallest 1.00)
+   F2 model 45-55% -> RIGHT (49.4%)
+   F3 agrees with him 40-60% -> RIGHT (42%)
+   F4 race code on his sides >= 80% -> RIGHT (84%)
+   F5 planted 55-90% and rising -> RIGHT (57.8%, 66.0%, 73.3%)
+RIGHT (57.8%, 66.0%, 73.3%)

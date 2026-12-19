@@ -1,0 +1,27 @@
+backtest/his_momentum_taken.py - his clicks with a reading: 60; MOMENTUM trades (his side = the push): 16 (27%)
+  skipped momentum moments in the same sittings: 1106
+
+OUTCOMES (move with the push, points; +-7 race)
+  his momentum trades      n   16  +10 s +1.60  +90 s +1.75  race  93.8% of 16
+  momentum he skipped      n 1106  +10 s +0.14  +90 s -0.25  race  50.2% of 1099
+
+TAKEN vs SKIPPED - BEFORE the moment (mid-rank of taken among skipped; > 0.5 = larger at his)
+  push60    rank 0.64  p 0.063  Holm 0.761   median taken +12.86  skipped +6.52
+  pace      rank 0.46  p 0.582  Holm 1.000   median taken +0.00  skipped +0.00
+  place60   rank 0.54  p 0.595  Holm 1.000   median taken +0.37  skipped +0.36
+  depth     rank 0.54  p 0.627  Holm 1.000   median taken -16.52  skipped -26.13
+  mom60     rank 0.53  p 0.676  Holm 1.000   median taken +46.28  skipped +40.56
+  turn40    rank 0.53  p 0.727  Holm 1.000   median taken +5.12  skipped +4.74
+  range60   rank 0.52  p 0.786  Holm 1.000   median taken +128.81  skipped +138.23
+  room60    rank 0.48  p 0.805  Holm 1.000   median taken +31.69  skipped +17.65
+  dip3      rank 0.48  p 0.818  Holm 1.000   median taken +0.33  skipped +0.25
+  sec       rank 0.51  p 0.903  Holm 1.000   median taken +18.50  skipped +21.00
+  hour      rank 0.49  p 0.903  Holm 1.000   median taken +921.50  skipped +943.00
+  mom15     rank 0.50  p 0.975  Holm 1.000   median taken +32.05  skipped +32.27
+
+ALL DAYS (Exness, every 37-s moment, his sittings out): 78058 momentum moments; race win 49.4% of 75814; +90 s with the push -0.10 points
+
+  PREDICTIONS
+   K1 skipped win 45-55% and move < 2 at +90 s -> RIGHT
+   K2 no feature at Holm < 0.05 -> RIGHT
+   K3 all days win 47-53% -> RIGHT

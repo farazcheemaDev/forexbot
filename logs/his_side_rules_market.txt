@@ -1,0 +1,15 @@
+backtest/his_side_rules_market.py - the frozen side rules as market rules, every 37-s moment, his sittings left out
+
+  Exness 2026 (221 days): 157454 moments
+   S1 with 15-min move, away from y-low    fires  89131 (56.6%)  race win  49.7% of  86269 (t -1.16)  points after cost -2.21 (t -58.57)
+   S2 re-join 30-59 s old extreme          fires  35643 (22.6%)  race win  49.9% of  34598 (t -0.53)  points after cost -2.18 (t -58.65)
+   S3 with a completed sweep               fires  24869 (15.8%)  race win  49.7% of  24515 (t -0.86)  points after cost -2.20 (t -43.10)
+   S4 against last 60 s, quiet 10 s        fires  62577 (39.7%)  race win  50.0% of  61047 (t +0.10)  points after cost -2.15 (t -76.04)
+   S5 with the 15-min move                 fires 157267 (99.9%)  race win  49.6% of 152761 (t -2.01)  points after cost -2.22 (t -79.83)
+
+  CME NQ 2025 H2 (120 days): 86712 moments
+   S1 with 15-min move, away from y-low    fires  36004 (41.5%)  race win  49.3% of  32674 (t -1.36)  points after cost -0.59 (t -9.33)
+   S2 re-join 30-59 s old extreme          fires  19901 (23.0%)  race win  50.1% of  18000 (t +0.14)  points after cost -0.50 (t -9.55)
+   S3 with a completed sweep               fires  13066 (15.1%)  race win  50.4% of  12428 (t +0.81)  points after cost -0.45 (t -6.46)
+   S4 against last 60 s, quiet 10 s        fires  33982 (39.2%)  race win  50.5% of  31261 (t +1.56)  points after cost -0.43 (t -11.34)
+   S5 with the 15-min move                 fires  86178 (99.4%)  race win  49.8% of  78090 (t -0.53)  points after cost -0.54 (t -13.16)

@@ -54,11 +54,15 @@ def score(date, side, ot, op, ct, cp):
     row = dict(date=date, side=side.upper(), open=ot, open_px=op, close=ct, close_px=cp, ny_time=f"{o.tz_localize('UTC').tz_convert('America/New_York'):%H:%M:%S}",
                basis=round(op - at(o), 2), market_move=round(s * (at(c) - at(o)), 2), banked=round(s * (cp - op), 2),
                race=race, race_secs=round(float(secs), 1) if np.isfinite(secs) else "", pre5=round(s * (at(o) - at(o - pd.Timedelta(seconds=5))), 2),
-               quote_pace_30s_vs_10min=round(calm, 2))
+               quote_pace_30s_vs_10min=round(calm, 2), clock=CLOCK)
     return row
 
 
 def main(argv):
+    global CLOCK
+    if argv and argv[0].startswith("--clock="):          # a statement on another clock (2026-12-10: the second account's October rows are UTC+6)
+        CLOCK = float(argv[0].split("=")[1])
+        argv = argv[1:]
     if len(argv) != 6:
         sys.exit(__doc__)
     date, side, ot, op, ct, cp = argv

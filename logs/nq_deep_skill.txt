@@ -1,0 +1,23 @@
+backtest/nq_deep_skill.py - 815,358 decisions 2010-2026 (every 2nd minute 08:00-16:00 New York); labels: up first 48.4%, down first 48.4%, both in one bar 3.2%  [17s]
+
+  practice (learn -> test)       tested  all calls   top 1%  top 0.1%  buy always    pts/trade top 0.1% (2.16 / 0.5 cost)
+  2010-2015 -> 2016-2017           88,682     50.3%    52.1%     53.9%       50.4%                 -1.61 / +0.05   (val loss 0.6939) [230s]
+  2010-2017 -> 2018-2019          114,377     49.9%    49.8%     43.5%       50.4%                 -3.07 / -1.41   (val loss 0.6930) [541s]
+  2010-2019 -> 2020-2021          119,697     48.4%    49.5%     51.7%       49.1%                 -1.93 / -0.27   (val loss 0.6932) [837s]
+  2010-2021 -> 2022-2023          120,352     47.1%    44.9%     49.6%       47.5%                 -2.22 / -0.56   (val loss 0.6932) [1200s]
+  2010-2023 -> 2024-2026          170,336     45.3%    44.1%     36.3%       45.3%                 -4.08 / -2.42   (val loss 0.6932) [1647s]
+
+  ALL OUT-OF-SAMPLE YEARS 2016-2026 pooled
+   every decision  n   613,444  wins  47.8%  (its calls 43% buys; buying there wins 48.1%)  pts a trade -2.46 at 2.16 / -0.80 at 0.5
+   top 10%         n    61,345  wins  50.3%  (its calls 35% buys; buying there wins 50.3%)  pts a trade -2.12 at 2.16 / -0.46 at 0.5
+   top 1%          n     6,135  wins  50.7%  (its calls 13% buys; buying there wins 49.6%)  pts a trade -2.07 at 2.16 / -0.41 at 0.5
+   top 0.1%        n       614  wins  51.5%  (its calls 7% buys; buying there wins 48.9%)  pts a trade -1.95 at 2.16 / -0.29 at 0.5
+   top 0.01%       n        62  wins  53.2%  (its calls 13% buys; buying there wins 43.5%)  pts a trade -1.71 at 2.16 / -0.05 at 0.5
+
+  AT HIS CLICKS (the read of the last complete minute before each click, by the model that never saw that period)
+   54 of his clicks: the network agrees with his side 20 of 54 = 37%  (p 0.08)
+
+  PREDICTIONS
+   K1 all-decision accuracy 49-52% every period -> WRONG (50.3%, 49.9%, 48.4%, 47.1%, 45.3%)
+   K2 top 0.1% < 60% and losing at 2.16 -> RIGHT (51.5%, -1.95)
+   K3 agrees with him 40-60% -> WRONG (37%)

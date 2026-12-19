@@ -1,0 +1,118 @@
+backtest/his_headlines_after.py - 48 NASDAQ clicks in 32 sittings; 3558 same-sitting control moments; headlines 2637
+share with >= 1 headline in the window AFTER the moment (his vs control; minute-matched control in brackets)
+  FinancialJuice       |  10s  4.2% vs  4.1% [ 4.8%] 0.86x p 0.680 |  30s  8.3% vs 10.2% [12.6%] 0.66x p 0.871 |  60s 10.4% vs 18.3% [21.3%] 0.49x p 0.985 | 120s 25.0% vs 30.6% [34.7%] 0.72x p 0.944
+  WalterBloomberg      |  10s  4.2% vs  2.1% [ 1.8%] 2.37x p 0.207 |  30s  6.2% vs  5.5% [ 5.6%] 1.12x p 0.504 |  60s  8.3% vs  9.7% [ 9.1%] 0.92x p 0.643 | 120s 14.6% vs 16.6% [17.3%] 0.84x p 0.747
+  breakingmarketnews   |  10s  4.2% vs  4.2% [ 5.1%] 0.82x p 0.708 |  30s  8.3% vs 10.3% [12.4%] 0.67x p 0.863 |  60s 10.4% vs 18.6% [21.7%] 0.48x p 0.987 | 120s 25.0% vs 31.1% [34.8%] 0.72x p 0.946
+  marketfeed           |  10s  8.3% vs 10.3% [11.5%] 0.73x p 0.815 |  30s 33.3% vs 29.0% [33.7%] 0.99x p 0.576 |  60s 41.7% vs 44.5% [48.9%] 0.85x p 0.876 | 120s 62.5% vs 62.7% [65.2%] 0.96x p 0.712
+   _sit 30s sittings 14/32
+   _sit 60s sittings 16/32
+  any                  |  10s 14.6% vs 15.2% [16.8%] 0.87x p 0.720 |  30s 33.3% vs 33.0% [37.9%] 0.88x p 0.788 |  60s 41.7% vs 47.1% [51.1%] 0.81x p 0.928 | 120s 62.5% vs 64.1% [66.5%] 0.94x p 0.774
+
+HEADLINES IN THE 60 s AFTER EACH CLICK (side, $, seconds after, channel: text)
+  2026-01-02 14:51:10 UTC SELL   +38.25
+      + 23s marketfeed   #EARNINGS FOR THE WEEK OF JANUARY 5, 2026    $APLD $AIR $STZ $NX $APOG $TLRY $ANGO $AYI $WDFC $AZZ $CMC $JEF $
+  2026-01-06 15:33:13 UTC SELL    +4.75   (none)
+  2026-01-16 15:45:05 UTC SELL   +14.00   (none)
+  2026-01-19 14:54:21 UTC BUY    +48.00   (none)
+  2026-01-21 14:52:45 UTC BUY    +41.25   (none)
+  2026-01-26 15:19:54 UTC BUY    +10.00   (none)
+  2026-02-04 13:54:41 UTC BUY    -24.00
+      + 16s marketfeed   AI WILL AFFECT ABOUT 60% OF JOBS IN ADVANCED ECONOMIES AND 40% GLOBALLY, PER THE IMF ...
+      + 16s marketfeed   AMONG THE OLDEST GEN ZERS, 38% OWN HOMES VERSUS 43% OF THEIR PARENTS AT THE SAME AGE, PER REDFIN. ...
+  2026-02-11 15:14:14 UTC BUY    +40.50   (none)
+  2026-02-17 18:58:50 UTC SELL   +33.75   (none)
+  2026-02-17 18:59:11 UTC SELL   +20.00   (none)
+  2026-02-20 15:01:48 UTC BUY     +3.75
+      +  3s breakingmark US New Home Sales - Units Actual 0.745M (Forecast 0.73M, Previous 0.737M)
+      +  5s FinancialJui US New Home Sales - Units Actual 0.745M (Forecast 0.73M, Previous 0.737M)|FJ
+      +  6s WalterBloomb 🚨 U.S. SUPREME COURT DOES NOT ISSUE RULING IN CHALLENGE TO LEGALITY OF TRUMP'S GLOBAL TARIFFS (@WalterBloomber
+      + 19s marketfeed   US NEW HOME SALES - UNITS ACTUAL 0.745M (FORECAST 0.73M, PREVIOUS 0.737M) ...
+      + 19s marketfeed   🚨 U.S. SUPREME COURT DOES NOT ISSUE RULING IN CHALLENGE TO LEGALITY OF TRUMP'S GLOBAL TARIFFS ...
+      + 20s marketfeed   TRUMP’S GLOBAL TARIFFS STRUCK DOWN BY U.S. SUPREME COURT ...
+      + 30s WalterBloomb 🚨🚨  U.S. SUPREME COURT ISSUES RULING IN CHALLENGE TO LEGALITY OF TRUMP'S GLOBAL TARIFFS (@WalterBloomberg)
+      + 47s breakingmark ⚠BREAKING: Trump’s global tariffs struck down by the US Supreme Court.
+      + 48s FinancialJui ⚠BREAKING: Trump’s global tariffs struck down by the US Supreme Court.|FJ
+      + 49s marketfeed   ⚠BREAKING: TRUMP’S GLOBAL TARIFFS STRUCK DOWN BY THE US SUPREME COURT. ...
+      + 49s marketfeed   🚨🚨  U.S. SUPREME COURT ISSUES RULING IN CHALLENGE TO LEGALITY OF TRUMP'S GLOBAL TARIFFS ...
+  2026-02-20 15:02:15 UTC SELL   +95.00
+      +  3s WalterBloomb 🚨🚨  U.S. SUPREME COURT ISSUES RULING IN CHALLENGE TO LEGALITY OF TRUMP'S GLOBAL TARIFFS (@WalterBloomberg)
+      + 20s breakingmark ⚠BREAKING: Trump’s global tariffs struck down by the US Supreme Court.
+      + 21s FinancialJui ⚠BREAKING: Trump’s global tariffs struck down by the US Supreme Court.|FJ
+      + 22s marketfeed   ⚠BREAKING: TRUMP’S GLOBAL TARIFFS STRUCK DOWN BY THE US SUPREME COURT. ...
+      + 22s marketfeed   🚨🚨  U.S. SUPREME COURT ISSUES RULING IN CHALLENGE TO LEGALITY OF TRUMP'S GLOBAL TARIFFS ...
+      + 36s WalterBloomb *TRUMP’S GLOBAL TARIFFS STRUCK DOWN BY US SUPREME COURT (@WalterBloomberg)
+      + 52s marketfeed   SCOTUS RULES AGAINST #TRUMP'S GLOBAL #TARIFFS ENACTED UNDER A FEDERAL LAW MEANT FOR NATIONAL EMERGENCIES ...
+      + 52s marketfeed   *TRUMP’S GLOBAL TARIFFS STRUCK DOWN BY US SUPREME COURT ...
+  2026-02-24 13:32:10 UTC SELL   +45.50
+      + 18s FinancialJui Redfin Report: Nearly 1 in 7 home sales are falling through, a record for this time of year|FJ
+      + 18s breakingmark Redfin Report: Nearly 1 in 7 home sales are falling through, a record for this time of year
+      + 19s marketfeed   US PHILADELPHIA FED NON-MANUFACTURING ACTIVITY FEB: -17.3 (EST -6.8 PREV -4.2)  ...
+      + 20s WalterBloomb TRUMP: 'THE DEMOCRAT SHUTDOWN IS KILLING THE BLUE STATES!' (@WalterBloomberg)
+      + 20s marketfeed   🚨 PUTIN SAYS RUSSIA'S ADVERSARIES KNOW HOW THINGS COULD END IF THEY RESORT TO USING 'A NUCLEAR ELEMENT' IN ANY
+      + 21s marketfeed   PUTIN:  IT IS IMPORTANT TO PROTECT THE SECURITY OF THE DIGITAL SPACE ...
+      + 21s marketfeed   REDFIN REPORT: NEARLY 1 IN 7 HOME SALES ARE FALLING THROUGH, A RECORD FOR THIS TIME OF YEAR ...
+      + 38s WalterBloomb 🚨 PUTIN SAYS RUSSIA'S ADVERSARIES KNOW HOW THINGS COULD END IF THEY RESORT TO USING 'A NUCLEAR ELEMENT' IN ANY
+      + 51s marketfeed   PUTIN:  RUSSIA'S ADVERSARIES KNOW HOW THINGS COULD END IF THEY RESORT TO USING 'A NUCLEAR ELEMENT' IN ANY ATTA
+      + 51s marketfeed   CANADA JAN MANUFACTURING SALES MOST LIKELY DOWN 3.3% FROM PREVIOUS MONTH - STATSCAN FLASH ESTIMATE ...
+  2026-02-25 18:51:18 UTC BUY    +12.50   (none)
+  2026-02-27 19:15:09 UTC BUY     +9.00   (none)
+  2026-03-02 19:02:40 UTC BUY    +23.75
+      +  5s marketfeed   KUWAIT ARMY SAYS ONE NAVY SOLDIER KILLED WHILE ON DUTY - KUNA. ...
+      + 50s marketfeed   THE US COURT OF APPEALS FOR THE FEDERAL CIRCUIT REJECTED THE TRUMP ADMINISTRATION’S REQUEST TO DELAY PROCEEDIN
+  2026-03-03 21:02:10 UTC SELL   +37.50
+      + 16s marketfeed   DOW JONES UNOFFICIALLY CLOSES DOWN 415 POINTS, OR 0.85%, AT 48,489 ...
+      + 16s marketfeed   NASDAQ UNOFFICIALLY CLOSES DOWN 233 POINTS, OR 1.02%, AT 22,516 ...
+      + 30s marketfeed   S&P 500 UNOFFICIALLY CLOSES DOWN 67 POINTS, OR 0.98%, AT 6,814 ...
+  2026-03-06 11:54:33 UTC SELL   +15.00
+      + 28s marketfeed   EXPLOSION, SMOKE NEAR ERBIL AIRPORT IN IRAQI KURDISTAN -  AFP ...
+  2026-03-16 17:04:28 UTC BUY    +63.00
+      + 20s marketfeed   TRUMP ON IRAN: WE DON'T KNOW IF SUPREME LEADER IS DEAD OR NOT ...
+      + 39s WalterBloomb TRUMP ON STRAIT OF HORMUZ: SHIP OWNERS DON'T WANT TO TAKE A CHANCE (@WalterBloomberg)
+      + 57s WalterBloomb TRUMP ON STRAIT OF HORMUZ: POSSIBLE MINES IS ENOUGH TO KEEP SHIPS AWAY (@WalterBloomberg)
+  2026-03-31 19:58:14 UTC BUY    +68.00   (none)
+  2026-04-02 15:10:35 UTC BUY   +112.00
+      + 48s marketfeed   #OOTT | IRAN, OMAN TO FORMULATE PROTOCOL FOR SAFE NAVIGATION IN HORMUZ STRAIT – TASNIM NEWS  ...
+  2026-04-02 15:11:16 UTC BUY    +28.75
+      +  7s marketfeed   #OOTT | IRAN, OMAN TO FORMULATE PROTOCOL FOR SAFE NAVIGATION IN HORMUZ STRAIT – TASNIM NEWS  ...
+  2026-04-06 15:38:36 UTC BUY    +96.00   (none)
+  2026-04-06 15:44:39 UTC SELL    +6.50   (none)
+  2026-04-28 16:16:15 UTC BUY    +86.25
+      + 53s marketfeed   IRAN IS REPORTEDLY WORKING ON A NEW PEACE PLAN AFTER THE US REJECTED THE PREVIOUS ONE, PER REUTERS ...
+  2026-05-05 15:03:41 UTC BUY   +240.00   (none)
+  2026-05-07 15:07:11 UTC SELL    +3.00
+      + 37s breakingmark NY Fed: April forecasts higher future unemployment rate, highest since April 2025  NY Fed: April current and f
+      + 40s FinancialJui NY Fed: April forecasts higher future unemployment rate, highest since April 2025  NY Fed: April current and f
+      + 45s marketfeed   NY FED: APRIL FORECASTS HIGHER FUTURE UNEMPLOYMENT RATE, HIGHEST SINCE APRIL 2025  NY FED: APRIL CURRENT AND F
+  2026-05-07 15:13:06 UTC SELL   +28.00
+      + 21s marketfeed   IRAN'S TRADE PROMOTION DEHNAVI: MAZANDARAN CAN BECOME MAIN NORTHERN CORRIDOR VIA CASPIAN SEA - IRNA  IRAN'S DE
+      + 50s marketfeed   IRAN'S HEAD OF TRADE PROMOTION DEHNAVI: MAZANDARAN CAN BECOME MAIN NORTHERN CORRIDOR VIA CASPIAN SEA - IRNA  I
+  2026-06-05 15:02:16 UTC BUY   +150.00   (none)
+  2026-06-05 15:04:00 UTC BUY   +155.00
+      +  8s breakingmark Fitch Ratings: We assume global oil supply to exceed demand in 2026 on average for the year.
+      + 10s FinancialJui Fitch Ratings: We assume global oil supply to exceed demand in 2026 on average for the year.|FJ
+      + 23s marketfeed   FITCH RATINGS: WE ASSUME GLOBAL OIL SUPPLY TO EXCEED DEMAND IN 2026 ON AVERAGE FOR THE YEAR. ...
+  2026-06-05 15:04:39 UTC SELL   +70.00   (none)
+  2026-07-01 15:39:33 UTC SELL   +60.00   (none)
+  2026-07-01 15:40:20 UTC SELL  +147.50   (none)
+  2026-07-10 09:11:46 UTC BUY    +75.00   (none)
+  2026-07-10 16:18:29 UTC BUY    +65.00
+      + 60s marketfeed   IRAN DENIES UPCOMING TALKS WITH US - FARS   ...
+  2026-07-24 18:57:02 UTC SELL  +115.00
+      + 28s marketfeed   GOOGLE: EXPRESSED CONCERNS ABOUT IMPACT OF RECENT EC DECISIONS ...
+      + 58s marketfeed   GOOGLE: APPRECIATE US GOVERNMENT ENGAGEMENT ...
+  2026-08-07 16:59:59 UTC BUY   +123.75   (none)
+  2026-08-07 17:03:15 UTC SELL   +97.50   (none)
+  2026-08-10 22:30:21 UTC SELL  +273.75   (none)
+  2026-09-14 18:14:37 UTC BUY   -483.75   (none)
+  2026-09-14 18:30:13 UTC BUY    +95.00
+      + 10s marketfeed   JUST IN: 🇺🇸 HOUSE FINANCIAL SERVICES COMMITTEE TO VOTE ON ADVANCING THE STRATEGIC BITCOIN RESERVE BILL THIS WE
+  2026-09-14 18:38:07 UTC SELL   +40.00   (none)
+  2026-09-14 18:46:11 UTC SELL  +165.00   (none)
+  2026-09-14 18:49:02 UTC SELL  +156.25   (none)
+  2026-09-14 19:00:16 UTC SELL  +206.25   (none)
+  2026-09-14 19:02:30 UTC SELL  +418.75
+      + 25s marketfeed   IRGC NAVY SAYS SUPERTANKER EL GAIA STRUCK A SEA MINE WHILE ENTERING A PROHIBITED ZONE SOUTH OF THE STRAIT OF H
+      + 55s marketfeed   UK PRIME MINISTER ANDY BURNHAM IS CONSIDERING SAUDI REQUESTS FOR MILITARY SUPPORT AGAINST THE HOUTHIS, INCLUDI
+  2026-10-08 17:10:48 UTC SELL  +225.00
+      +  5s marketfeed   GLOBAL BORROWING COSTS RISE AS BOND YIELDS INCREASE –    ...
+  2026-10-08 17:17:55 UTC BUY    +75.00   (none)

@@ -1,0 +1,57 @@
+days 250 (2026-01-02 .. 2026-12-18), moments 1,087,500, inputs 128; push (7 pts within 90 s) at 71.9% of moments, up 49.7% of those  [126s]
+
+A. EACH INPUT ALONE. direction AUC on push moments (0.5 = none) and timing AUC (push yes/no) on all moments, H1 | H2
+   top 15 for DIRECTION (same sign both halves, ranked by the weaker half):
+     nq_rng900          0.506 | 0.506
+     US500m_r300        0.495 | 0.494
+     nq_tv300           0.507 | 0.505
+     nq_d_rthlo         0.495 | 0.495
+     nq_rng300          0.507 | 0.505
+     nq_pos300          0.494 | 0.495
+     US30m_pace60       0.506 | 0.505
+     nq_tv30            0.507 | 0.505
+     nq_r3600           0.495 | 0.495
+     nq_tv60            0.507 | 0.504
+     nq_pos3600         0.495 | 0.496
+     zz_swings30        0.504 | 0.505
+     nq_pos120          0.494 | 0.496
+     zz_age_piv         0.495 | 0.496
+     NVDAm_r300         0.495 | 0.496
+   top 10 for TIMING:
+     nq_tv300           0.860 | 0.843
+     nq_tv60            0.854 | 0.835
+     nq_tv30            0.845 | 0.825
+     zz_swings30        0.839 | 0.822
+     nq_rng900          0.822 | 0.798
+     nq_tv10            0.818 | 0.798
+     US30m_pace60       0.821 | 0.797
+     nq_rng3600         0.815 | 0.796
+     nq_rng300          0.821 | 0.794
+     nq_rng120          0.815 | 0.791
+   fitted half H1 as test  [364s]
+   fitted half H2 as test  [504s]
+
+B. DIRECTION MODEL on push moments (tested on the half it did not learn)
+   H1: AUC 0.504 | surest 10%: 50.9% of 38053 | surest 1%: 52.2% of 3806 | surest 0.1%: 52.5% of 381
+   H2: AUC 0.503 | surest 10%: 50.9% of 40175 | surest 1%: 52.7% of 4018 | surest 0.1%: 58.5% of 402
+
+C. TIMING MODEL (a push starts within 90 s?)
+   H1: AUC 0.864; push rate in its top 1% 100% vs 69% overall
+   H2: AUC 0.815; push rate in its top 1% 100% vs 75% overall
+
+D. COMBINED - surest moments of timing x direction confidence, >= 60 s apart: +-7 race in 10 min on the mid (65% needed at the spread)
+   H1 top 1%: 2228 trades, race won 50.6%
+   H1 top 0.1%: 247 trades, race won 53.4%
+   H1 top 0.01%: 29 trades, race won 86.2%
+   H2 top 1%: 2180 trades, race won 49.8%
+   H2 top 0.1%: 247 trades, race won 48.6%
+   H2 top 0.01%: 33 trades, race won 45.5%
+
+E. HIS CLICKS (scored by the model of the half that did not see them)
+   clicks scored 69; a push followed his click 86% (all moments 72%)
+   direction model agrees with his side 35 of 69 (51%), binomial p 1.00
+   his click's TIMING score vs his own sitting: mean rank 0.508 (0.5 = ordinary), Wilcoxon p 0.78
+   model's lean toward HIS side at his click vs the same side at his sitting's other moments: mean rank 0.546, p 0.21
+
+F. POWER: plant an input right 80% of the time on 3% of push moments (noise elsewhere); same direction pipeline
+   H1: AUC 0.522; surest 1%: 78.7% of 3806

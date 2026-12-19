@@ -1,0 +1,17 @@
+backtest/his_round_magnet.py, 2026-11-26 23:25 UTC
+
+A. HIS SIDE vs THE ROUND-NUMBER RULES (CME NQ mid the second before his click)
+   M1 magnet 100    calls  11  his side agrees   5 ( 45.5%)  p 1.000  Holm 1.000
+   M2 magnet 50     calls  15  his side agrees   7 ( 46.7%)  p 1.000  Holm 1.000
+   M3 cascade 100   calls   3  his side agrees   2 ( 66.7%)  p 1.000  Holm 1.000
+
+B. THE RULES ON CME NQ 1-MINUTE BARS 2010-06-07 .. 2026-10-29 (tune < 2020-04-14 <= holdout), +-7 race 10 min, enter next open
+   M1 magnet 100    tune  50.4% (n   55093)   holdout  50.1% (n  125101)
+   M2 magnet 50     tune  49.6% (n   64457)   holdout  50.0% (n  147626)
+   M3 cascade 100   tune  49.2% (n    4413)   holdout  49.7% (n   17242)
+   control          tune  49.9% (n   90254)   holdout  50.1% (n  210314)
+
+PREDICTIONS
+  R1 his side 35-65%, none Holm < 0.05 -> WRONG
+  R2 magnets 47-53%, within 2 points of control (50.2%, 49.9% vs 50.0%) -> RIGHT
+  R3 cascade under 54% (49.6%) -> RIGHT

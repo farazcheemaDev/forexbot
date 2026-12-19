@@ -1,0 +1,70 @@
+backtest/his_hour_drivers.py, 2026-12-05 00:11 UTC; 76473 moments on 4148 NQ days 2010-06-07 .. 2026-10-29; tune < 2020-04-20 <= holdout; target = sign of NQ's next 60 min
+
+A. EACH FEATURE AS A RULE (trade NQ the way it moved): next-hour hit rate
+   feature          n    tune  holdout
+   NQ30         75530   50.3%    50.3%
+   NQ60         75847   50.1%    50.6%
+   NQday        76218   50.4%    52.8%
+   SPX30        70610   49.9%    50.5%
+   SPX60        70927   50.0%    50.7%
+   SPX-NQ30     72443   49.4%    50.4%
+   SPX-NQ60     72212   49.7%    49.7%
+   DAX30        70763   50.2%    50.6%
+   DAX60        70739   50.3%    50.1%
+   DAX-NQ30     71618   50.1%    49.9%
+   DAX-NQ60     71332   50.5%    49.5%
+   JPY30        73609   49.5%    50.4%
+   JPY60        73715   49.6%    50.5%
+   EUR30        74097   50.3%    49.8%
+   EUR60        74063   50.1%    49.8%
+   AUD30        73881   50.2%    50.6%
+   AUD60        73896   50.1%    50.6%
+   GOLD30       74499   50.7%    49.7%
+   GOLD60       74350   50.8%    50.0%
+   features beyond 53% (either direction) on BOTH halves: none
+
+B. WALK-FORWARD LOGISTIC (all features, standardised on the training years; test each year)
+   2014: n  4381  AUC 0.511
+   2015: n  4597  AUC 0.501
+   2016: n  4623  AUC 0.505
+   2017: n  4428  AUC 0.506
+   2018: n  4540  AUC 0.532
+   2019: n  4664  AUC 0.492
+   2020: n  4682  AUC 0.501
+   2021: n  4592  AUC 0.487
+   2022: n  4703  AUC 0.567
+   2023: n  2574  AUC 0.550
+   2024: n  4606  AUC 0.520
+   2025: n  4658  AUC 0.497
+   2026: n  3484  AUC 0.509
+   pooled AUC 0.512; mean of yearly AUCs 0.514 (se 0.006); all calls right 53.7%; most confident 20% right 54.9% (n 11307)
+
+C. HIS CLICKS (46): his side vs the feature's sign (feature measured to the minute before the click)
+   feature      n  with him       p   Holm
+   NQ30        46       59%   0.302  1.000
+   NQ60        45       56%   0.551  1.000
+   NQday       46       46%   0.659  1.000
+   SPX30       45       47%   0.766  1.000
+   SPX60       45       56%   0.551  1.000
+   SPX-NQ30    45       38%   0.135  1.000
+   SPX-NQ60    45       49%   1.000  1.000
+   DAX30       45       56%   0.551  1.000
+   DAX60       45       47%   0.766  1.000
+   DAX-NQ30    45       49%   1.000  1.000
+   DAX-NQ60    45       51%   1.000  1.000
+   JPY30       46       50%   1.000  1.000
+   JPY60       46       41%   0.302  1.000
+   EUR30       46       61%   0.184  1.000
+   EUR60       46       48%   0.883  1.000
+   AUD30       45       58%   0.371  1.000
+   AUD60       46       57%   0.461  1.000
+   GOLD30      45       62%   0.135  1.000
+   GOLD60      45       64%   0.072  1.000
+   his next-60-min move (NQ log, his way): mean +10.3 bp, his way 72% (n 46)
+
+D. THE MODEL (trained on 2010-2025) AT HIS CLICKS: agrees with his side 23 of 45 (51%, p 1.000); clicks where it is in its most confident 20%: 18, agreeing 11
+
+PREDICTIONS
+  D1 no feature beyond 53% on both halves -> RIGHT
+  D2 pooled AUC 0.49-0.53, top 20% under 54% -> WRONG
+  D3 no feature over 70% with him at Holm < 0.05 -> RIGHT

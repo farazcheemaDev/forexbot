@@ -1,0 +1,18 @@
+backtest/his_shape_groups.py - his clicks with a reading 69: momentum 18, turns 7, other 46 (grouped here)
+
+GROUP 1: centre (price vs now, in hour-ranges, his way +) -60m -0.46; -15m -0.12; -5m -0.05; -1m +0.04; -10s +0.01
+  his clicks 18: race  94.1% of 17, +90 s +6.81 | skipped in the same sittings 1764: race  49.8%, +90 s +0.67 | all days 100755: race  49.4%
+  closest differences before: turn40 rank 0.32 p 0.009 Holm 0.11; push60 rank 0.37 p 0.049 Holm 0.54; range60 rank 0.37 p 0.055 Holm 0.55
+
+GROUP 2: centre (price vs now, in hour-ranges, his way +) -60m +0.17; -15m +0.02; -5m +0.04; -1m +0.07; -10s +0.01
+  his clicks 11: race  81.8% of 11, +90 s +7.21 | skipped in the same sittings  973: race  51.0%, +90 s +0.20 | all days  58132: race  50.2%
+  closest differences before: push60 rank 0.24 p 0.003 Holm 0.04; turn40 rank 0.25 p 0.004 Holm 0.05; range60 rank 0.67 p 0.056 Holm 0.56
+
+GROUP 3: centre (price vs now, in hour-ranges, his way +) -60m +0.59; -15m +0.36; -5m +0.17; -1m +0.03; -10s -0.01
+  his clicks 17: race  82.4% of 17, +90 s +14.75 | skipped in the same sittings 1008: race  50.8%, +90 s -0.53 | all days  56415: race  51.1%
+  closest differences before: hour rank 0.38 p 0.082 Holm 0.98; sec rank 0.57 p 0.343 Holm 1.00; push60 rank 0.43 p 0.348 Holm 1.00
+
+  PREDICTIONS
+   G1 skipped members win 45-55% in every group -> RIGHT
+   G2 all-days members win 47-53% in every group -> RIGHT
+   G3 no feature at Holm < 0.05 in any group -> WRONG

@@ -1,0 +1,44 @@
+backtest/his_override.py - 70 of his 2026 NASDAQ clicks vs the 3-clue level setup in the 30 s before each click
+
+  Q1 class      clicks   he won the race   the setup won there
+     WITH           20              90%                   85%
+     OVERRIDE        6             100%                   33%
+     NONE           44              86%                     -
+     at his 6 overrides the setup LOST 4 times (67%; p vs a coin 0.69)
+
+  Q2 readings at his WITH vs OVERRIDE moments (median)
+     push       with     3.77   override    10.19   p 0.121
+     lead       with     0.90   override     3.02   p 0.033
+     pace       with     1.07   override     0.81   p 0.242
+     room4      with   140.50   override     4.68   p 0.247
+     trend4     with    -1.36   override    66.45   p 0.457
+     daytrend   with    12.49   override    92.26   p 0.573
+     candle     with     0.23   override     0.36   p 0.484
+     range60    with   114.12   override   204.76   p 0.144
+     tests      with     2.50   override     2.50   p 0.926
+     spx_conf   with     0.42   override     0.48   p 0.295
+     ext        with     0.12   override     6.35   p 0.415
+     m5         with     8.12   override    48.59   p 0.235
+     c4col      with    -1.00   override     1.00   p 0.275
+     p4col      with     1.00   override     1.00   p 0.644
+     vsprev     with     0.00   override     0.50   p 0.457
+     prevplace  with    -0.04   override     0.56   p 0.447
+     mod        with   681.00   override   596.00   p 0.094
+     secm       with    30.00   override    15.00   p 0.251
+     isbreak    with     0.00   override     1.00   p 0.380
+     smallest: lead p 0.033 (Holm 0.63), mod p 0.094 (Holm 1.00), push p 0.121 (Holm 1.00)
+
+  Q3 every 2026 setup moment scored by how much it looks like his OVERRIDES (model learned from his 26 clicks)
+     override-likeness            Jan-Jun: setup wins     Jul-Dec: setup wins
+     least like (bottom half)          50.1% of 38,007           50.3% of 34,964 
+     50-80%                            49.6% of 22,084           50.2% of 21,698 
+     80-95%                            49.2% of 10,561           50.1% of 11,330 
+     95-99%                            48.9% of 2,873            48.9% of 2,965  
+     most like (top 1%)                48.3% of 922              51.5% of 538    
+     fading the setup at the top 5% override-like moments wins 51.0% (break-even 65%)
+
+  PREDICTIONS
+   O1 setup lost at most overrides -> RIGHT (4 of 6)
+   O2 nothing separates WITH / OVERRIDE after Holm -> RIGHT (smallest 0.63)
+   O3 override-like setups win 45-55% -> RIGHT (49.0%)
+e-like setups win 45-55% -> RIGHT (49.0%)

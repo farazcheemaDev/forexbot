@@ -1,0 +1,41 @@
+backtest/his_today_seconds.py - 2026-12-14, 20,082 Exness ticks 13:28:42-14:19:29 UTC; his 9 clicks 13:44:42-13:58:30 UTC (08:44-08:58 New York); 1698 skipped seconds, each read as a buy and a sell
+
+  race on ticks: his 8 of 9; skipped seconds as buys 55%, as sells 45%
+
+  BEFORE THE CLICK (aligned to his side; rank among the skipped seconds read on the same side; 0.5 = ordinary)
+   reading   his median  skipped median  mean rank      p   Holm   per click ranks
+   mv1            -0.50           +0.00       0.38  0.273   1.00   0.51 0.89 0.71 0.15 0.51 0.28 0.10 0.29 0.00
+   mv2            +0.25           +0.00       0.47  0.738   1.00   0.59 0.76 0.64 0.17 0.78 0.41 0.17 0.67 0.01
+   mv3            +0.25           +0.00       0.48  0.852   1.00   0.74 0.76 0.85 0.22 0.82 0.55 0.12 0.24 0.01
+   mv5            -0.50           +0.00       0.47  0.754   1.00   0.73 0.70 0.89 0.27 0.73 0.40 0.14 0.21 0.19
+   mv10           -0.49           +0.00       0.52  0.770   1.00   0.66 0.70 0.95 0.42 0.43 0.62 0.08 0.38 0.47
+   mv20           +0.00           +0.00       0.48  0.824   1.00   0.37 0.46 0.95 0.06 0.74 0.46 0.17 0.13 0.95
+   mv30           +3.00           +0.00       0.58  0.445   1.00   0.64 0.70 0.91 0.30 0.73 0.68 0.33 0.05 0.88
+   mv60           +1.25           +0.00       0.59  0.434   1.00   0.63 0.73 0.79 0.52 0.99 0.20 0.40 0.06 0.95
+   tk1            +4.00           +5.50       0.43  0.480   1.00   0.17 0.38 0.62 0.17 0.38 0.27 0.62 0.27 0.98
+   tk5           +31.00          +31.00       0.48  0.844   1.00   0.13 0.09 0.90 0.87 0.50 0.18 0.59 0.37 0.72
+   tk10          +53.00          +63.00       0.41  0.270   1.00   0.09 0.17 0.67 0.86 0.34 0.25 0.45 0.50 0.35
+   tk30         +206.00         +190.00       0.53  0.637   1.00   0.34 0.30 0.28 0.67 0.59 0.67 0.35 0.84 0.77
+   push5          +0.00           +0.00       0.52  0.766   1.00   0.68 0.68 0.91 0.41 0.76 0.49 0.18 0.19 0.41
+   push10         +2.00           +0.00       0.60  0.262   1.00   0.63 0.75 0.97 0.51 0.51 0.80 0.10 0.45 0.69
+   quiet          +0.25           +0.18       0.60  0.145   1.00   0.75 0.89 0.51 0.63 0.60 0.28 0.44 0.78 0.53
+   spread         +0.90           +0.90       0.55  0.004   0.07   0.55 0.55 0.55 0.55 0.55 0.55 0.55 0.55 0.55
+   fade300        +0.69           +0.50       0.55  0.645   1.00   0.82 0.25 0.06 0.79 0.36 0.80 0.91 0.80 0.17
+
+  AFTER THE CLICK (aligned mid move, points; skipped = mean over the skipped seconds read on each click's side)
+   +  1s  his mean  -0.08  skipped  -0.00   mean rank 0.47   his way 4/9
+   +  2s  his mean  +0.03  skipped  -0.01   mean rank 0.49   his way 3/9
+   +  5s  his mean  +1.25  skipped  -0.01   mean rank 0.66   his way 6/9
+   + 10s  his mean  +1.80  skipped  -0.02   mean rank 0.68   his way 7/9
+   + 20s  his mean  +3.83  skipped  -0.04   mean rank 0.76   his way 8/9
+   + 30s  his mean  +5.19  skipped  -0.06   mean rank 0.75   his way 8/9
+   + 60s  his mean  +7.14  skipped  -0.14   mean rank 0.77   his way 7/9
+   + 90s  his mean  +7.92  skipped  -0.29   mean rank 0.73   his way 6/9
+   +120s  his mean  +9.61  skipped  -0.40   mean rank 0.78   his way 8/9
+
+  picture: logs\his_today_seconds.png
+
+  PREDICTIONS
+   T1 nothing before the click survives Holm -> RIGHT (smallest Holm 0.07)
+   T2 his path above the skipped at +30..+90 s -> RIGHT (gaps +5.3, +7.3, +8.2)
+   T3 his 8-9 of 9, skipped 45-55% both ways -> WRONG (8/9; 55% / 45%)

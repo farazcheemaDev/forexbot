@@ -1,0 +1,25 @@
+backtest/his_sr_confluence.py - 45 of his clicks at a level (through 21, against 24; races won 91%); 5,638 at-the-level moments of his sittings, the level broke 52.5%
+
+  how often each clue was ON before his BREAK vs his HOLD clicks:
+   push30     median    2.40 before breaks vs   -1.45 before holds
+   at_level     52% before breaks vs   25% before holds
+   reclaim       0% before breaks vs    0% before holds
+   nq_lead    median    0.52 before breaks vs   -0.33 before holds
+   quiet        57% before breaks vs   29% before holds
+   big_level    38% before breaks vs   46% before holds
+   room       median   92.25 before breaks vs  125.51 before holds
+   min_phase    24% before breaks vs   46% before holds
+
+  rule                                  agrees with HIS choice    wins the race at all moments
+  R1 go with the last 30 s push                64% of 44                50.6% of 5,589
+  R2 fake break -> hold, else push             64% of 44                50.6% of 5,590
+  R3 vote of all clues                         62% of 39                48.9% of 4,583
+  R4 strict confluence (all agree)             85% of 20                48.4% of 2,160
+  R5 model learned from HIS choices            62% of 45                50.3% of 5,638  (its surest 10%: 45.7%)
+  weights it learned (+ = he breaks): push30 +0.55, at_level +0.48, reclaim +0.00, nq_lead +0.16, quiet +0.49, big_level -0.07, room -0.23, min_phase -0.28
+
+  PREDICTIONS
+   S1 agreement 40-70%, R1 highest -> WRONG (64%, 64%, 62%, 85%, 62%)
+   S2 every rule 45-56% -> RIGHT (50.6%, 50.6%, 48.9%, 48.4%)
+   S3 R5 45-56% -> RIGHT (50.3%)
+5-56% -> RIGHT (50.3%)

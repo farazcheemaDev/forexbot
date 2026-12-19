@@ -1,0 +1,54 @@
+backtest/gold_from_nasdaq.py, 2026-12-06 14:00 UTC; HistData XAUUSD minutes (DST-gap fixed); cost 1.72bp a trade
+
+G1  GOLD BEFORE THE FED (long from 24 h before each FOMC statement to 5 min before; HistData XAUUSD; 1.72bp)
+   130 statements 2010-01..2026-09: mean +0.035% (t +0.50), won 45%; first 60% -0.009% (t -0.12), rest +0.101% (t +0.82)
+   by year: 2010 -0.14, 2011 +0.25, 2012 -0.47, 2013 -0.03, 2014 -0.18, 2015 +0.06, 2016 +0.38, 2017 +0.13, 2018 +0.00, 2019 +0.02, 2020 +0.45, 2021 -0.29, 2022 -0.16, 2023 +0.10, 2024 +0.39, 2025 -0.23, 2026 +0.46
+   -> no lead
+
+G2  MARKET PROFILE (nq_profile's nine rules on gold 09:30-16:00 New York, tick 0.10, 1.72bp; VOL = minute-count profile)
+   4071 sessions 2010-01..2026-09; tune 2442, holdout 1629
+   cell                                n tune|hold  net tune  net hold ex t tune ex t hold   Holm  verdict
+   R1 80% rule                          399|236        -2.32     -1.87     -0.25     -0.29   1.00  no
+   R2 back to POC                      1886|1333       -1.64     -4.40     +0.52     -1.90   1.00  no
+   R3 fade value edge                   639|390        -1.21     -0.51     +0.64     +0.47   1.00  no
+   R4 acceptance outside value         2161|1472       -1.06     +1.21     +0.19     +1.78   0.34  no
+   R5a value migration (POC)           1834|1258       -3.17     -2.12     -1.26     -0.40   1.00  no
+   R5b value migration (no overlap)    1298|943        -3.60     -1.35     -1.27     -0.01   1.00  no
+   R6a IB break                        2208|1463       +1.17     -1.23     +2.31     +0.02   1.00  no
+   R6b IB break, narrow IB              268|142        +1.52     +0.24     +1.08     +0.36   1.00  no
+   R7 open drive                         85|82        -10.54     -8.29     -1.20     -0.91   1.00  UNDERPOWERED
+   80% rule far-edge touch 36.3% | 37.3% vs random days 37.1% | 39.1%
+
+G3  ML SCALPING (nq_scalp_ml's walk-forward, 13 price features, gold 09:30-16:00 New York; test years 2014-2026)
+   447,810 decisions; sigma of the forward move (bp): 3m 5.6, 5m 7.1, 15m 12.1, 30m 16.9; skill needed at 1.72bp: 3m 0.175, 5m 0.138, 15m 0.081, 30m 0.058
+   model      h      IC   top  trades   gross net@1.72     t net@0.25     t
+   ridge      3  +0.022 10.0%   33770   +0.11    -1.61 -33.8    -0.14  -3.0
+   ridge      3  +0.022  2.0%    6758   +0.12    -1.60 -11.8    -0.13  -0.9
+   ridge      3  +0.022  0.5%    1695   -0.58    -2.30  -6.5    -0.83  -2.3
+   ridge      5  +0.020 10.0%   33770   +0.09    -1.63 -24.5    -0.16  -2.4
+   ridge      5  +0.020  2.0%    6758   +0.02    -1.70  -8.6    -0.23  -1.2
+   ridge      5  +0.020  0.5%    1695   -0.13    -1.85  -3.6    -0.38  -0.7
+   ridge     15  +0.000 10.0%   33770   +0.01    -1.71 -10.8    -0.24  -1.5
+   ridge     15  +0.000  2.0%    6758   +0.27    -1.45  -3.2    +0.02  +0.0
+   ridge     15  +0.000  0.5%    1695   -0.65    -2.37  -2.3    -0.90  -0.9
+   ridge     30  -0.011 10.0%   33770   -0.19    -1.91  -6.4    -0.44  -1.5
+   ridge     30  -0.011  2.0%    6758   -0.72    -2.44  -3.1    -0.97  -1.2
+   ridge     30  -0.011  0.5%    1695   -2.42    -4.14  -2.2    -2.67  -1.4
+   boosting   3  +0.015 10.0%   58574   +0.10    -1.62 -59.7    -0.15  -5.5
+   boosting   3  +0.015  2.0%    8992   +0.16    -1.56 -14.5    -0.09  -0.8
+   boosting   3  +0.015  0.5%    2349   +0.02    -1.70  -7.0    -0.23  -1.0
+   boosting  15  +0.016 10.0%   33788   +0.16    -1.56  -9.9    -0.09  -0.6
+   boosting  15  +0.016  2.0%    6759   +0.02    -1.70  -4.3    -0.23  -0.6
+   boosting  15  +0.016  0.5%    1695   +1.41    -0.31  -0.3    +1.16  +1.2
+   largest IC +0.022; cells net > 0 with t >= 3 at 1.72bp: 0 of 18; positive at 0.25bp: 2
+
+G4  VOLATILITY GATE ON THE NOISE RULE (gold 08:20 New York, 310 min; trade only when the gauge closed above its 1-year median the day before)
+   GVZ: on 46% of 4191 sessions; on-days -0.10bp (t -0.11), off-days -0.91bp; tune +0.73 (t +0.56), holdout -0.90 (t -0.64) -> no
+   VIX: on 45% of 4191 sessions; on-days -0.36bp (t -0.41), off-days -0.69bp; tune +0.69 (t +0.63), holdout -1.73 (t -1.21) -> no
+   ungated: -0.54bp a day (t -0.96)
+
+PREDICTIONS
+  G1 no lead before the Fed -> RIGHT
+  G2 0 of 9 profile cells pass or lead -> RIGHT
+  G3 IC < 0.03 and 0 cells t >= 3 at 1.72bp (IC +0.022, 0 cells) -> RIGHT
+  G4 neither gate passes -> RIGHT

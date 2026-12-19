@@ -1,0 +1,7 @@
+backtest/nq_setup_read.py - 145,292 level-setup moments of 2026; the setup side wins 50.0%
+  learn Jan-Jun -> test Jul-Dec: all 50.8%  surest 10% 50.9%  surest 1% 51.2%  surest 0.1% 66.7%   (take only its top 1% 'setup pays': 50.1% of 713; val loss 0.6936)
+  learn Jul-Dec -> test Jan-Jun: all 51.1%  surest 10% 51.7%  surest 1% 51.7%  surest 0.1% 45.3%   (take only its top 1% 'setup pays': 52.1% of 741; val loss 0.6931)
+
+  PREDICTIONS
+   Z1 48-52% both ways -> RIGHT
+   Z2 surest 1% under 58% both ways -> RIGHT

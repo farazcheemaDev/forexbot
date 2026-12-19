@@ -1,0 +1,76 @@
+backtest/his_news_month.py - 46 of his clicks inside the calendar (2025-12-01 .. 2026-09-30); High USD events 234, BIG releases 59
+
+1  CLICK BY CLICK (New York time; last High-impact USD event before, next after)
+  2026-01-02 Fri 09:51:10  SELL  last: Unemployment Claims              2961 min before  | next: ISM Manufacturing PMI       4329 min after
+  2026-01-06 Tue 10:33:13  SELL  last: ISM Manufacturing PMI            1473 min before  | next: ADP Non-Farm Employment     1302 min after
+  2026-01-16 Fri 10:45:05  SELL  last: Unemployment Claims              1575 min before  | next: President Trump Speaks      7065 min after
+  2026-01-19 Mon 09:54:21  BUY   last: Unemployment Claims              5844 min before  | next: President Trump Speaks      2796 min after
+  2026-01-21 Wed 09:52:45  BUY   last: President Trump Speaks             83 min before (same day)  | next: Final GDP q/q               1357 min after
+  2026-01-26 Mon 10:19:54  BUY   last: Flash Services PMI               4355 min before  | next: FOMC Statement              3100 min after
+  2026-02-04 Wed 08:54:41  BUY   last: ADP Non-Farm Employment Chan       40 min before (same day)  | next: ISM Services PMI              65 min after
+  2026-02-11 Wed 10:14:14  BUY   last: Non-Farm Employment Change        104 min before (same day)  | next: Unemployment Claims         1336 min after
+  2026-02-17 Tue 13:58:50  SELL  last: CPI y/y                          6089 min before  | next: FOMC Meeting Minutes        1441 min after
+  2026-02-17 Tue 13:59:11  SELL  last: CPI y/y                          6089 min before  | next: FOMC Meeting Minutes        1441 min after
+  2026-02-20 Fri 10:01:48  BUY   last: Flash Manufacturing PMI            17 min before (same day)  | next: President Trump Speaks       163 min after
+  2026-02-20 Fri 10:02:15  SELL  last: Flash Manufacturing PMI            17 min before (same day)  | next: President Trump Speaks       163 min after
+  2026-02-24 Tue 08:32:10  SELL  last: President Trump Speaks           5507 min before  | next: President Trump Speaks       748 min after
+  2026-02-25 Wed 13:51:18  BUY   last: President Trump Speaks           1011 min before (same day)  | next: Unemployment Claims         1119 min after
+  2026-02-27 Fri 14:15:09  BUY   last: PPI m/m                           345 min before (same day)  | next: ISM Manufacturing PMI       4065 min after
+  2026-03-02 Mon 14:02:40  BUY   last: ISM Manufacturing PMI             243 min before (same day)  | next: ADP Non-Farm Employment     2532 min after
+  2026-03-03 Tue 16:02:10  SELL  last: ISM Manufacturing PMI            1802 min before  | next: ADP Non-Farm Employment      973 min after
+  2026-03-06 Fri 06:54:33  SELL  last: Unemployment Claims              1345 min before  | next: Average Hourly Earnings       95 min after
+  2026-03-16 Mon 13:04:28  BUY   last: JOLTS Job Openings               4504 min before  | next: Core PPI m/m                2606 min after
+  2026-03-31 Tue 15:58:14  BUY   last: JOLTS Job Openings                358 min before (same day)  | next: ADP Non-Farm Employment      977 min after
+  2026-04-02 Thu 11:10:35  BUY   last: Unemployment Claims               161 min before (same day)  | next: Average Hourly Earnings     1279 min after
+  2026-04-02 Thu 11:11:16  BUY   last: Unemployment Claims               161 min before (same day)  | next: Average Hourly Earnings     1279 min after
+  2026-04-06 Mon 11:38:36  BUY   last: ISM Services PMI                   99 min before (same day)  | next: President Trump Speaks        81 min after
+  2026-04-06 Mon 11:44:39  SELL  last: ISM Services PMI                  105 min before (same day)  | next: President Trump Speaks        75 min after
+  2026-04-28 Tue 12:16:15  BUY   last: Fed Chairman Warsh Testifies    10216 min before  | next: Federal Funds Rate          1544 min after
+  2026-05-05 Tue 11:03:41  BUY   last: JOLTS Job Openings                 64 min before (same day)  | next: Average Hourly Earnings     4166 min after
+  2026-05-07 Thu 11:07:11  SELL  last: JOLTS Job Openings               2947 min before  | next: Average Hourly Earnings     1283 min after
+  2026-05-07 Thu 11:13:06  SELL  last: JOLTS Job Openings               2953 min before  | next: Average Hourly Earnings     1277 min after
+  2026-06-05 Fri 11:02:16  BUY   last: Unemployment Rate                 152 min before (same day)  | next: CPI y/y                     7048 min after
+  2026-06-05 Fri 11:04:00  BUY   last: Unemployment Rate                 154 min before (same day)  | next: CPI y/y                     7046 min after
+  2026-06-05 Fri 11:04:39  SELL  last: Unemployment Rate                 155 min before (same day)  | next: CPI y/y                     7045 min after
+  2026-07-01 Wed 11:39:33  SELL  last: ISM Manufacturing PMI             100 min before (same day)  | next: Average Hourly Earnings     1250 min after
+  2026-07-01 Wed 11:40:20  SELL  last: ISM Manufacturing PMI             100 min before (same day)  | next: Average Hourly Earnings     1250 min after
+  2026-07-10 Fri 05:11:46  BUY   last: FOMC Meeting Minutes             2352 min before  | next: CPI y/y                     5958 min after
+  2026-07-10 Fri 12:18:29  BUY   last: FOMC Meeting Minutes             2778 min before  | next: CPI y/y                     5532 min after
+  2026-07-24 Fri 14:57:02  SELL  last: Fed Chairman Warsh Testifies    13257 min before  | next: Federal Funds Rate          7143 min after
+  2026-08-07 Fri 12:59:59  BUY   last: Average Hourly Earnings m/m       270 min before (same day)  | next: Core CPI m/m                6930 min after
+  2026-08-07 Fri 13:03:15  SELL  last: Average Hourly Earnings m/m       273 min before (same day)  | next: Core CPI m/m                6927 min after
+  2026-08-10 Mon 18:30:21  SELL  last: Average Hourly Earnings m/m      4920 min before  | next: Core CPI m/m                2280 min after
+  2026-09-14 Mon 14:14:37  BUY   last: CPI y/y                          4665 min before  | next: Federal Funds Rate          2865 min after
+  2026-09-14 Mon 14:30:13  BUY   last: CPI y/y                          4680 min before  | next: Federal Funds Rate          2850 min after
+  2026-09-14 Mon 14:38:07  SELL  last: CPI y/y                          4688 min before  | next: Federal Funds Rate          2842 min after
+  2026-09-14 Mon 14:46:11  SELL  last: CPI y/y                          4696 min before  | next: Federal Funds Rate          2834 min after
+  2026-09-14 Mon 14:49:02  SELL  last: CPI y/y                          4699 min before  | next: Federal Funds Rate          2831 min after
+  2026-09-14 Mon 15:00:16  SELL  last: CPI y/y                          4710 min before  | next: Federal Funds Rate          2820 min after
+  2026-09-14 Mon 15:02:30  SELL  last: CPI y/y                          4712 min before  | next: Federal Funds Rate          2818 min after
+
+2  PROXIMITY (vs the same New York clock time on 188 other weekdays)
+  within 60 min AFTER a High USD event: his 3/46 (7%) vs 4.8%  ratio 1.36  p 0.485
+  within 60 min BEFORE a High USD event: his 0/46 (0%) vs 2.0%  ratio 0.00  p 1.000
+
+3  BUSINESS DAY OF THE MONTH (his distinct click days vs all business days)
+  business days  1- 5: his days  43.3%  all days  22.9%
+  business days  6-10: his days  13.3%  all days  22.9%
+  business days 11-15: his days  20.0%  all days  22.9%
+  business days 16-23: his days  23.3%  all days  31.2%
+
+4  THE LATEST BIG RELEASE'S 60-MIN NASDAQ REACTION vs his side
+  his side agrees with it 25/45 = 56%  binomial p 0.551
+    latest = Non-Farm Employment Change  7 clicks, agree 3
+    latest = Core CPI m/m               14 clicks, agree 8
+    latest = Federal Funds Rate          1 clicks, agree 0
+    latest = Core PCE Price Index m/m    2 clicks, agree 2
+    latest = ISM Manufacturing PMI       8 clicks, agree 6
+    latest = ISM Services PMI            8 clicks, agree 4
+    latest = Advance GDP q/q             5 clicks, agree 2
+  clicks within a day of the big release: 14, agree 9
+  AS A RULE (follow the latest big release's reaction, from 60 min after it), Exness days to 2026-09-30: first half 51.0% of 66694, second half 49.2% of 67841
+
+  PREDICTIONS
+   N1 within 60 min after a High USD release at 0.67-1.5x -> RIGHT
+   N2 side agrees with the big release's reaction 40-60% -> RIGHT
+   N3 as a rule 47-53% on both halves -> RIGHT

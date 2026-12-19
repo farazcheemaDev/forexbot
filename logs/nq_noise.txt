@@ -1,7 +1,7 @@
 backtest/nq_noise.py - 5,458,196 NQ minute bars -> 4016 cash sessions 2010-06..2026-10 (67 roll sessions without a previous close); net of 1.27 bp per entered trade; tune = first 2409
 
 V1 CROSS-CHECK: NOISE on NQ futures +2.27 bp/day (t +2.92), Sharpe 0.73, trades 0.81/day
-   HistData CFD over its own sessions +2.25 bp/day; common sessions 3638: CFD +2.28 / NQ +2.52 bp/day, daily correlation 0.972
+   HistData CFD over its own sessions +2.07 bp/day; common sessions 3756: CFD +2.09 / NQ +2.38 bp/day, daily correlation 0.961
    halves: tune +1.13 bp (t +1.22), holdout +3.98 bp (t +2.91); at DOUBLE costs +1.25 bp/day (t +1.59; tune t +0.12, holdout t +2.15)
 
 V2 THE PUBLISHED VWAP TRAIL vs the bound-only rule (paired daily differences, bp/day):

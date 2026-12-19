@@ -1,0 +1,21 @@
+backtest/his_reversal_check.py - 49 of his trades with 30 min of ticks, 28 sittings, 961 controls
+
+   his 90 -> 240 s: -5.58 points (median -4.00); controls +1.09; Welch t -2.27
+
+V1 SITTINGS (5,000 resamples of whole sittings): his minus controls negative in 99.8%; 90% range -10.93 .. -2.70
+
+V2 OUTLIERS (dropping his largest reversals)
+   dropped 0: mean -5.58, t vs controls -2.27, trades falling 63%
+   dropped 1: mean -3.79, t vs controls -2.05, trades falling 62%
+   dropped 3: mean -2.01, t vs controls -1.49, trades falling 61%
+   dropped 5: mean -0.94, t vs controls -1.00, trades falling 59%
+   largest five reversals: -91.7, -53.2, -35.9, -29.4, -21.6
+
+V3 CME NQ futures (another market, another vendor): his 90 -> 240 s -1.94 (n 46), controls +0.35 (n 828), t -0.75, trades falling 54%
+
+V4 FROM HIS ENTRIES (Exness mid, no spread; points a trade)
+   (a) +7, no stop, up to 30 min     +7.00   worst    +7.0   won 100%   n 49
+   (b) +7 or out at 90 s             +6.10   worst    -4.5   won  96%   n 49
+   (c1) +7 or out at 60 s            +5.19   worst   -10.2   won  94%   n 49
+   (c2) +7 or out at 120 s           +6.40   worst    -2.8   won  96%   n 49
+   (d) out at 90 s whatever          +8.05   worst   -61.5   won  82%   n 49

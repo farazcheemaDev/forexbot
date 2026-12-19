@@ -1,0 +1,48 @@
+backtest/his_edge_decay.py - 49 clicks with ticks and 15 min after, 956 same-sitting controls
+
+A. THE AVERAGE PATH HIS WAY (points)
+     after     his  controls   excess      t  his way %
+        5s   +1.55     +0.25    +1.30    1.9        57%
+       10s   +2.10     +0.17    +1.92    3.2        73%
+       15s   +2.70     +0.29    +2.42    3.6        69%
+       30s   +5.38     +0.48    +4.91    3.8        69%
+       45s   +6.56     +0.22    +6.34    3.2        78%
+       60s   +7.19     +0.27    +6.92    3.3        86%
+       90s   +8.05     +0.43    +7.62    2.8        82%
+      120s   +5.94     +0.14    +5.80    1.7        76%
+      180s   +4.25     +0.70    +3.55    0.9        69%
+      240s   +2.47     +1.44    +1.04    0.2        57%
+      300s   +3.91     +1.52    +2.39    0.4        65%
+      420s   +5.11     +1.87    +3.23    0.7        69%
+      600s   +4.05     +3.72    +0.33    0.1        65%
+      900s   +8.71     +3.57    +5.15    0.7        65%
+   excess peaks at 93 s (+8.49 points); last horizon with t >= 2: 90 s
+
+B. PER TRADE: the best point within 10 min and what was given back
+   his: best 22.0 points (median), reached at 444 s (median; quartiles 102-564 s)
+        given back by 5 min 72% (median), by 10 min 53%; still positive at 10 min in 65%
+   controls: best 19.5, at 341 s; positive at 10 min 58%
+
+C. HIS PUSH vs ANY PUSH OF THE SAME SIZE (first 60 s went 5-10 points; his 11, ordinary 52059)
+     after     his  ordinary  his - ord
+       60s   +7.32     +7.17      +0.14
+       90s   +7.74     +7.17      +0.57
+      120s   +5.77     +7.14      -1.37
+      180s   +5.07     +7.14      -2.07
+      240s   +2.73     +7.14      -4.41
+      300s   +2.77     +7.11      -4.33
+      420s  +10.10     +7.06      +3.04
+      600s  +14.62     +7.09      +7.53
+   from 60 s to 10 min his pushes add +7.30, ordinary pushes -0.09
+
+D. ACTIVITY around his click (ticks per 10 s / the 10 min before; 1.0 = usual)
+           window    his  controls
+         -60..0 s   1.04      0.98
+          0..30 s   1.06      0.97
+         30..60 s   1.06      0.97
+        60..120 s   1.08      0.96
+       120..180 s   0.99      0.97
+       180..300 s   0.97      0.97
+       300..600 s   0.91      0.96
+
+   the 10-min best sits at the last 30 min's high (buys) / low (sells), within 2 points: his 8%, controls 9%

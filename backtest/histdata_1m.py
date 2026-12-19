@@ -47,6 +47,50 @@ def fetch_zip(pair: str, year: int, month: int | None = None) -> bytes:
                                                     "Content-Type": "application/x-www-form-urlencoded"}), timeout=180).read()
 
 
+GAP_FROM = 2019
+
+
+def dst_gap(t_utc) -> np.ndarray:
+    """True where a UTC time (naive datetime64) falls in a US / EU daylight-saving GAP from 2019 on: the US switched and Europe has
+    not (2nd Sunday of March 07:00 UTC .. last Sunday of March 01:00 UTC), or Europe switched back and the US has not (last Sunday
+    of October 01:00 UTC .. 1st Sunday of November 06:00 UTC).
+    FOUND 2026-12-05 (backtest/hour_book_registered.py's parity gate, then NSXUSD against CME NQ week by week, 2010-2026): from 2019
+    HistData's stamps follow the EUROPEAN daylight-saving dates, so in these ~4 weeks a year a stamp read as New York time with US
+    daylight saving is ONE HOUR EARLY (30-minute return correlation with NQ in those weeks: -0.04 as read, 0.93 shifted +1 h; every
+    other week 0.97). Before 2019 the stamps follow the US dates (gap weeks 2010-2018 align at 0). A value read at stamp T was really
+    printed at T + 1 h: a look-ahead in any feature, and a misplaced event window. Pre-fix parquets kept as <PAIR>.pre_dstfix.parquet."""
+    ts = pd.DatetimeIndex(np.asarray(t_utc, dtype="datetime64[ns]"))
+    m = np.zeros(len(ts), bool)
+    for y in range(GAP_FROM, 2031):
+        mar = pd.date_range(f"{y}-03-01", f"{y}-03-31", freq="D")
+        octo = pd.date_range(f"{y}-10-01", f"{y}-10-31", freq="D")
+        nov = pd.date_range(f"{y}-11-01", f"{y}-11-30", freq="D")
+        us_on, eu_on = mar[mar.weekday == 6][1] + pd.Timedelta(hours=7), mar[mar.weekday == 6][-1] + pd.Timedelta(hours=1)
+        eu_off, us_off = octo[octo.weekday == 6][-1] + pd.Timedelta(hours=1), nov[nov.weekday == 6][0] + pd.Timedelta(hours=6)
+        m |= np.asarray(((ts >= us_on) & (ts < eu_on)) | ((ts >= eu_off) & (ts < us_off)))
+    return m
+
+
+def reparse_all():
+    """Rebuild every <PAIR>.parquet from its kept zips with the current parse(); the old file is kept as .pre_dstfix.parquet."""
+    raw = OUT / "zips"
+    for pf in sorted(OUT.glob("*.parquet")):
+        if pf.name.endswith(".pre_dstfix.parquet"):
+            continue
+        pair = pf.stem
+        zs = sorted(raw.glob(f"{pair}_*.zip"))
+        if not zs:
+            print(f"{pair}: no zips, left as is")
+            continue
+        bak = OUT / f"{pair}.pre_dstfix.parquet"
+        if not bak.exists():
+            pf.rename(bak)
+        d = pd.concat([parse(z.read_bytes()) for z in zs], ignore_index=True)
+        d = d.drop_duplicates("t").sort_values("t", kind="stable").reset_index(drop=True)
+        d.to_parquet(pf)
+        print(f"{pair}: {len(d):,} bars rebuilt from {len(zs)} zips", flush=True)
+
+
 def parse(b: bytes) -> pd.DataFrame:
     z = zipfile.ZipFile(io.BytesIO(b))
     name = next(n for n in z.namelist() if n.endswith(".csv"))
@@ -56,6 +100,7 @@ def parse(b: bytes) -> pd.DataFrame:
     # year 2007-2026, and it produced a fake +10bp "post-release drift" at t +21 (fx_surprises_1m.py, first run).
     t = pd.to_datetime(d.ts, format="%Y%m%d %H%M%S")
     t = t.dt.tz_localize("America/New_York", ambiguous="NaT", nonexistent="NaT").dt.tz_convert("UTC").dt.tz_localize(None)
+    t = t + pd.to_timedelta(np.where(dst_gap(t.to_numpy()), 3600, 0), unit="s")
     ok = t.notna().to_numpy()
     # .dt.as_unit("ms") first: to_datetime with a format returns datetime64[us] here, and int64 // 10**6 on
     # MICROseconds stamped every bar in January 1970 (first run, caught on the first pair's printout)

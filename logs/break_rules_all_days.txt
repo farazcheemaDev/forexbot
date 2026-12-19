@@ -1,0 +1,22 @@
+backtest/break_rules_all_days.py, 2026-12-10 21:28 UTC - 224 tick days, moments every 2 min
+
+   rule                            where             calls  mid race  day t  quote race  pts/trade    half1 / half2 mid race
+   A7 4h structure break           his sittings        283     50.9%    0.6       43.5%      -2.00           50.7% / 51.3%
+   A7 4h structure break           all other         26825     50.3%   -3.1       43.7%      -1.87           50.1% / 50.4%
+                                     of which       buy calls 50.3% (15280), sell calls 50.2% (12720)
+   D1 vs yesterday's close         his sittings        584     51.7%    0.4       44.5%      -1.77           48.6% / 57.7%
+   D1 vs yesterday's close         all other         53067     49.8%   -0.6       43.4%      -1.92           49.9% / 49.8%
+                                     of which       buy calls 49.3% (29040), sell calls 50.4% (26227)
+   D4 beyond yesterday's high/low  his sittings        288     52.4%    0.9       44.8%      -1.77           51.6% / 54.0%
+   D4 beyond yesterday's high/low  all other         24430     50.2%   -3.1       43.8%      -1.85           49.9% / 50.4%
+                                     of which       buy calls 50.2% (14284), sell calls 50.1% (11114)
+   B8 1m structure break           his sittings        236     46.6%   -1.8       40.3%      -2.37           43.3% / 53.2%
+   B8 1m structure break           all other         20243     48.5%   -4.3       42.0%      -2.11           49.1% / 47.9%
+                                     of which       buy calls 48.2% (10730), sell calls 48.9% (10225)
+   C4 1m broke a 4h level          his sittings        122     51.6%   -0.5       46.7%      -1.52           47.2% / 58.0%
+   C4 1m broke a 4h level          all other          7830     48.3%   -3.2       41.9%      -2.14           48.2% / 48.4%
+                                     of which       buy calls 46.9% (4320), sell calls 49.9% (3656)
+   BUY buy every moment (drift)    his sittings        584     48.3%   -0.1       41.6%      -2.18           52.0% / 41.3%
+   BUY buy every moment (drift)    all other         53069     49.4%   -2.0       42.9%      -1.98           49.7% / 49.1%
+
+[exited with code 0]

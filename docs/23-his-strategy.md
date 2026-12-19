@@ -5,6 +5,14 @@ is [`strategy_analysis/his_strategy.md`](../strategy_analysis/his_strategy.md); 
 below point into it, and every number names the section or file that measured it. His name and account number are
 in the gitignored statement files only and appear nowhere here.*
 
+> **Current picture (2026-12-19, s1-s232).** 70 NASDAQ clicks: he wins the +-7 race 87% against 54% for other moments of
+> the same sittings (p 7e-9, s209); the edge is the side over the next ~60-90 s, worth knowing the next 5-10-point swing
+> (s217). It also works on gold / silver off one frantic crash-day sitting (s223), equally when he fades or follows (s225),
+> and is near-perfect in CALM markets (96%) and weaker in wild ones (71%) (s228) - while the market is no more readable
+> when calm (s229), a neural chart reader trained on 298k moments scores 0.50 (s231) and no chart sign separates trends
+> that continue from those that drift back (s232). Every public source and every published scalping method tested is at
+> chance (section 9c). What a bot can take is his exit and discipline, not his side. Read section 9c for December.
+
 ---
 
 ## 1. In one paragraph
@@ -196,7 +204,7 @@ latency scanner were each tested and closed (`backtest/his_loopholes.py`, `his_c
 
 ---
 
-## 9b. The last four forensic tests (s105-s108, 2026-11-22)
+## 9b. The last four forensic tests (s105-s109, 2026-11-22)
 
 - **His entry minutes do not look different (s105).** By chart shape (DTW and cosine on 1- and 5-minute bars with volume,
   leave-one-day-out) his clicks separate from the other minutes of his own sittings at an AUC of 0.48; the same pipeline finds a
@@ -208,12 +216,54 @@ latency scanner were each tested and closed (`backtest/his_loopholes.py`, `his_c
   (+4..+9 points a trade, about +1-2.7% a month at 1% risk) on 46 trades - it needs his clicks live (`backtest/his_copy_surface.py`).
 - **What changed in October-November (s108).** The 5-24 s reaction to the candle close (24/46 -> 1/7, Fisher p 0.07) and his
   hours (pre-market 9% -> 43%) changed; hold, points, size, tickets and win rate did not (`backtest/his_drift.py`).
+- **The forming candle, the tape's last seconds and VWAP (s109).** At his click second they look like the same second of every other minute (ranks 0.44-0.52, Holm p >= 0.93); as rules they win only the spread's baseline (`backtest/his_forming_vwap.py`).
+- **His staircase pullback, practised (s110).** Tuned on NQ 2010-17, frozen, traded 2018-26 with +7 / a hard -15 / his daily cap: -2.25 points a trade at the Exness cost, gross about zero (`backtest/his_staircase_practice.py`).
+- **The expert's side (s112).** ICT draw on liquidity, after-the-sweep, premium / discount, the opening-range break: his side agrees 38-49%, and as trades they win 49-51% of +-7 races (`backtest/his_draw_liquidity.py`). His discipline on the noise rule (s111) turns +2.27 bp a day into -3.7..-5.5 (`backtest/noise_his_discipline.py`).
+- **Inside his second (s113).** At 100 ms on real CME prints: no burst before or at his click; a small dip against him just before it, then the price drifts his way about a point every 5 s for half a minute (`backtest/his_subsecond.py`).
+- **Second-by-second charts (s114).** Runs his way he follows, similar runs against him he fades, flat tape he trades too; the push-then-pullback shape is as common at random moments (22% vs 21%) and wins 49-52% as a rule (`backtest/his_micro_shape.py`).
+- **Quiet tape at the day's extreme (s115).** He faded the day there 8 of 12 times and won all 11 resolved; every such moment counted wins 48.7% (seen) - the pick was his, not the moment's (`backtest/his_quiet_extreme.py`).
+- **The fair-value screen (s116).** Futures rich / cheap against QQQ and the mega-caps ahead of the index: 50-55% agreement with him (best cell 64%, no dose-response), 49-52% as rules (`backtest/his_fair_value.py`).
+- **Round numbers (s117).** Magnet to the next 100 / 50 and the cascade through a crossed 100: 5 of 11 / 7 of 15 with him, 49-50% over 16 years of NQ minutes (`backtest/his_round_magnet.py`).
+- **Macro markets before his click (s118).** Bonds, euro, yen, oil, gold, RTY, ES over 5-300 s before: 48 cells, Holm 1.00; bonds had leaned his way over 5 minutes at ~70% of his clicks, but as a rule they call NQ 49% (`backtest/his_macro_lead.py`).
+- **The big picture (s119).** 30 minutes either side of every click: his side is still right an HOUR later (first click of each sitting +39.5 points at +60 min, 23 of 30, p 0.005), beyond a hindsight 7-point winner's +10 at t 1.3-1.7 (suggestive); the context at the click is ordinary on every axis (`backtest/his_big_picture.py`).
+- **The hour is not his edge (s120-s122).** An oracle that knows the next hour wins only 54% of +-7 races, so an hour view at his implied accuracy (0.76) explains ~5% of his 88% - his race wins are a MINUTE edge (`his_hour_oracle.py`). He does not pick leg starts better than a perfect minute caller (`his_leg_start.py`). A cross-market next-hour model (NQ / S&P / DAX / FX / gold) agrees with his side 51% (`his_hour_drivers.py`). Its apparent 'signal since 2021' was a HistData clock bug (s123: stamps an hour early in the US/EU daylight-saving gap weeks from 2019, fixed in `histdata_1m.dst_gap`); registered and read on unseen data it is DEAD (`hour_book_registered.py`).
+
+## 9c. November-December 2026 (s123-s232)
+
+- **The decomposition (s129).** His edge is direction over ~60 s: +1.5 points at 5 s, +7 at 60 s, gone by 5 min; he exits
+  at ~+7 / ~70 s; sells won 96% vs buys 71% on the statement trades; flips within 15-60 s after a wrong start.
+- **Frozen forward scorers (s154, s176-s177).** `backtest/his_shortlist.py` and `backtest/his_side_shortlist.py` score every new
+  statement blind (clock first, by basis fit); new trades since 2026-11-17 are the only clean test left.
+- **Taken vs skipped is closed (s166-s175).** Shape, candles, indicators, volume, the tape at 100 ms, levels and every
+  'confirmation' tried: the moments he takes look like the moments he skips.
+- **The blind chart test (s188).** Read blind from 4-hour / 1-minute / 1-second pictures, my calls matched his side 48%.
+- **All 70 clicks (s209).** Pre-market and December clicks put back: 87% vs 54%, p 7e-9; no verdict changed.
+- **Networks on raw ticks (s212-s213).** Cross-fitted on 145-176k decisions: 49.7-51.1%, agreeing with him ~49%.
+- **News, wire, live TV (s214-s216).** Headlines after his clicks (the 'terminal reader' test), live speeches and interviews:
+  no fit to his sittings.
+- **What a perfect cheater would need (s217, `his_oracle_match.py`).** Knowing the price at ANY fixed horizon wins at most 77%
+  of his races; only knowing the next 5-10-point swing reaches his 87%. Same sitting, same endpoint: he 86-89% vs 66-71%.
+- **The push atlas (s218-s222).** 1.09M moments x 128 inputs: push TIMING readable (AUC 0.82-0.86, volatility), direction
+  not (0.503); readable-condition filters, reacting after a push, and who trades his pushes on the CME tape: all ordinary.
+- **Beyond NASDAQ (s223-s226).** Off the 2 Feb gold crash-day frenzy his gold / silver side wins 10 of 11 (91% vs 52%);
+  no market's own chart gives the next swing away (s224); K-means finds no setup groups - half his clicks fade the last
+  1-5 min, half follow, both ~85% (s225); gold-silver SMT leans his way 5 of 6 (not significant), 50% as a rule (s226).
+- **Outside research (s227).** A deep web search of NQ scalpers, the microstructure literature and trader-cloning cases
+  ([report](../reports/NQ%20scalping%20and%20trader%20cloning.md)): no published rule picks a 60-90 s side; no one has cloned a
+  discretionary scalper. Its four testable ideas (today's pushes, pre-release drift, up/down asymmetry, all-day delta
+  divergence) are all ~50% (`scalper_ideas4.py`).
+- **Calm, not watching time (s228-s232).** Quick re-entries win 90%; accuracy falls with volatility (96 / 83 / 71% scaled);
+  calm markets are not more readable (s229); his fills are normal - no stale quotes (s230); a CNN chart reader is 0.50
+  and at his calm clicks it disagrees with him 78% (it fades the 30-min move, he goes with it 70% and wins) - but 'with
+  the trend in calm' is 48-50% as a rule (s231); no 'healthy trend' sign separates continuation from drift-back (s232).
+- **Where this leaves it.** His side is a live read of moments that look ordinary in every public measurement. Not found in
+  anything tested; the only unmeasured things on his screen are CapitalFX's own tick stream and whatever he watches beside it.
 
 ## 10. Files
 
 | file | what |
 |---|---|
-| `strategy_analysis/his_strategy.md` | the full lab notebook, s1-s108 |
+| `strategy_analysis/his_strategy.md` | the full lab notebook, s1-s232 |
 | `strategy_analysis/statement_trades.csv`, `his_statement_2026-10_trades.csv` | his trades (gitignored: name and account number) |
 | `backtest/his_*.py`, `backtest/ustec_burst*.py` | every test, each with its predictions and RESULT in the docstring |
 | `logs/his_*.txt` | each test's output |

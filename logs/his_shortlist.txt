@@ -1,0 +1,10 @@
+backtest/his_shortlist.py  registry 0411c4669aba (pinned)
+FORWARD - NASDAQ trades opened from 2026-11-17 00:00 UTC
+trades scored: 2
+  L1 edge                 2 of 2 = 100% vs 55%                         p 0.303  Holm 1.000  recording
+  L2 push after           +90 s +12.1 (t +2.8), before +3.9            p 1.000  Holm 1.000  recording
+  L3 turn after exit      +120 s after close +14.1 (t +1.9)            p 0.847  Holm 1.000  recording
+  L4 click delay 5-24 s   0 of 2 (base 33%)                            p 1.000  Holm 1.000  recording
+  L5 re-join 30-59 s      1 of 1 with the move                         p 0.550  Holm 1.000  recording
+  L6 busy last 10 s       log ratio +0.30 (t +3.9)                     p 0.081  Holm 0.484  recording
+  stop at 51 new trades or 2027-10-31: 2 so far

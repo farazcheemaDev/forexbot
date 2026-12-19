@@ -1,0 +1,34 @@
+backtest/his_smt_metals.py, 2026-12-18 23:34 UTC; 48 metal clicks
+
+AT HIS CLICKS: SMT fires / agrees with his side (calm = not 2026-02-02; frenzy = 2026-02-02)
+  L  5 min, W  30 s | calm fires 1/11, agrees 0/1 | frenzy fires 0/0, agrees 0/0
+  L  5 min, W 120 s | calm fires 2/11, agrees 2/2 | frenzy fires 0/0, agrees 0/0
+  L 15 min, W  30 s | calm fires 1/11, agrees 1/1 | frenzy fires 0/0, agrees 0/0
+  L 15 min, W 120 s | calm fires 4/11, agrees 4/4 | frenzy fires 0/0, agrees 0/0
+  L 30 min, W  30 s | calm fires 1/11, agrees 1/1 | frenzy fires 0/0, agrees 0/0
+  L 30 min, W 120 s | calm fires 3/11, agrees 3/3 | frenzy fires 0/0, agrees 0/0
+  L 60 min, W  30 s | calm fires 1/11, agrees 1/1 | frenzy fires 0/0, agrees 0/0
+  L 60 min, W 120 s | calm fires 3/11, agrees 3/3 | frenzy fires 0/0, agrees 0/0
+
+AS A RULE (every 20 s, 2026, take the SMT side; +-X race, X = median 90-s move): win % by month half, n
+  GOLD   L  5 min W  30 s |  50.4% (37,253) /  49.8% (40,444)
+  GOLD   L  5 min W 120 s |  49.7% (50,559) /  49.8% (54,810)
+  GOLD   L 15 min W  30 s |  50.2% (23,845) /  50.3% (26,523)
+  GOLD   L 15 min W 120 s |  49.8% (38,567) /  49.8% (42,542)
+  GOLD   L 30 min W  30 s |  51.0% (16,930) /  50.5% (19,017)
+  GOLD   L 30 min W 120 s |  49.9% (29,234) /  50.4% (32,387)
+  GOLD   L 60 min W  30 s |  51.3% (11,543) /  51.0% (12,622)
+  GOLD   L 60 min W 120 s |  49.6% (20,938) /  50.6% (22,423)
+  SILVER L  5 min W  30 s |  52.6% (31,857) /  52.7% (35,122)
+  SILVER L  5 min W 120 s |  51.0% (45,202) /  50.7% (48,697)
+  SILVER L 15 min W  30 s |  53.2% (19,787) /  53.0% (22,269)
+  SILVER L 15 min W 120 s |  51.5% (33,317) /  51.4% (36,655)
+  SILVER L 30 min W  30 s |  53.4% (14,102) /  53.5% (15,459)
+  SILVER L 30 min W 120 s |  51.3% (25,291) /  51.9% (27,257)
+  SILVER L 60 min W  30 s |  54.3% (9,403) /  53.7% (10,415)
+  SILVER L 60 min W 120 s |  52.0% (17,764) /  52.3% (19,192)
+
+Break-even after the spread (s224): gold race needs about (X + spread) / 2X; silver's spread exceeds X -> >100%.
+
+PER CLICK (any of the 8 cells): SMT present at 6 of 11 calm clicks vs 33% of same-sitting moments (binomial p ~0.10);
+agrees with his side at 5, against at 1 (p ~0.11). The 2 Feb frenzy clicks sit outside the 04:00-16:20 NY grids (not scored).

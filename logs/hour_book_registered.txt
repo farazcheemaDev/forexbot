@@ -1,0 +1,22 @@
+backtest/hour_book_registered.py, 2026-12-05 00:07 UTC; RULES_SHA256 3ec74d012ffb4090babd5da3f61c2fb9dcd7d7ec5c88cbe838c8cb024c784cf2
+
+B. BACK IN TIME: trained on 3090 days 2014-01..2026-09 (56532 moments), threshold |p-0.5| >= 0.0505
+   tested on 770 days 2010-11-15 .. 2013-12-30: 463 trades (days with a call)
+   gross +0.67 bp, net -0.60 bp a trade, se 1.40, t -0.43, won 58%
+   1-minute-late fill (not judged): gross +0.93, net -0.34, t -0.25
+   by year: 2010 18 trades -1.3 bp gross, 2011 166 trades -2.1 bp gross, 2012 125 trades +2.5 bp gross, 2013 154 trades +2.5 bp gross
+   PASS B (net > 0 and t >= 2): NO
+
+A. FORWARD: parity 2026-01..09 on 3446 shared moments, feature correlation Exness vs training build: min 0.998 (SPX-NQ30) -> OK
+   NQ30 1.00, NQ60 1.00, NQday 1.00, SPX30 1.00, SPX60 1.00, SPX-NQ30 1.00, SPX-NQ60 1.00, DAX30 1.00, DAX60 1.00, DAX-NQ30 1.00, DAX-NQ60 1.00, JPY30 1.00, JPY60 1.00, EUR30 1.00, EUR60 1.00, AUD30 1.00, AUD60 1.00, GOLD30 1.00, GOLD60 1.00
+   trained on 3860 days (threshold 0.0482); tested on 42 Exness days 2026-10-01 .. 2026-12-03: 27 trades
+   gross -0.95 bp, net -2.22 bp, se 9.42, t -0.24, won 52%; 1-minute late: net -0.88
+   KILL line -16.13 bp -> alive, unconfirmed
+
+VERDICT: DEAD
+
+PREDICTIONS
+  H1 B passes: WRONG (registered 25%)
+  H2 B gross positive: RIGHT
+  H3 A not killed: RIGHT
+  H4 verdict CANDIDATE: WRONG

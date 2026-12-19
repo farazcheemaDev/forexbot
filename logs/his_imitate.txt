@@ -1,0 +1,15 @@
+backtest/his_imitate.py - 54 of his clicks in the CME data (2026-01 .. 2026-10-29), 36 sittings; he bought 48%; always guessing his more common side = 52%
+  the 2010-2023 network's own read at his clicks agrees with him 37%
+  copy 'logistic, strong ': guesses his side on unseen sittings 16/54 = 30%  (p vs 50% 0.00; yardstick 52%)
+  copy 'logistic, medium ': guesses his side on unseen sittings 21/54 = 39%  (p vs 50% 0.13; yardstick 52%)
+  copy 'nearest 5        ': guesses his side on unseen sittings 31/54 = 57%  (p vs 50% 0.34; yardstick 52%)
+  copy 'nearest 9        ': guesses his side on unseen sittings 29/54 = 54%  (p vs 50% 0.68; yardstick 52%)
+
+  ON ITS OWN, every 2026 decision (50,186; 'buy always' wins 42.7%):
+   all calls          n  50,186  wins 43.2%  (53% buys)  points a trade after the spread -3.11
+   most confident 5%  n   2,510  wins 40.7%  (39% buys)  points a trade after the spread -3.47
+   most confident 1%  n     502  wins 36.3%  (37% buys)  points a trade after the spread -4.08
+
+  PREDICTIONS
+   I1 best copy <= yardstick + 10 points -> RIGHT (best nearest 5 57% vs 52%)
+   I2 on its own 45-55% (top 1% included) -> WRONG (43.2%; top 1% 36.3%)

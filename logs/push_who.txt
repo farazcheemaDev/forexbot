@@ -1,0 +1,43 @@
+windows 30; his pushes 45; look-alikes 1041 (of which continued >= +5 in 90 s: 322)
+
+W1. continuation after the visible point (90 s), his way: his mean +7.16 (median +6.25), look-alikes -0.06 (median -0.22); his first 10 s moved +2.02, look-alikes +5.07
+
+   signed his-way contracts by trade size (mean): his | look-alikes | look-alikes that continued   rank of his vs all look-alikes (p)
+   NQ  START size  1+       +2.4 |     +8.9 |     +9.1     0.34 (p 0.000)
+   NQ  FOLLOW size  1+       +3.3 |     -3.5 |    +15.6     0.55 (p 0.237)
+   NQ  START size  2+       +3.0 |    +13.9 |    +16.3     0.32 (p 0.000)
+   NQ  FOLLOW size  2+      +25.1 |     +6.2 |    +80.4     0.57 (p 0.109)
+   NQ  START size  5+       +4.6 |     +5.3 |     +5.6     0.44 (p 0.195)
+   NQ  FOLLOW size  5+      +14.6 |     +5.1 |    +36.0     0.57 (p 0.122)
+   NQ  START size 10+       +0.2 |     +2.4 |     +4.0     0.47 (p 0.256)
+   NQ  FOLLOW size 10+       +9.8 |     +2.8 |    +22.8     0.52 (p 0.725)
+   MNQ START size  1+      +19.8 |    +39.6 |    +43.3     0.31 (p 0.000)
+   MNQ FOLLOW size  1+      +66.5 |    +11.5 |   +217.3     0.60 (p 0.023)
+   MNQ START size  3+      +20.3 |    +50.7 |    +54.1     0.34 (p 0.000)
+   MNQ FOLLOW size  3+     +125.1 |    +42.2 |   +331.4     0.60 (p 0.024)
+   MNQ START size 10+      +18.9 |    +24.0 |    +22.7     0.43 (p 0.136)
+   MNQ FOLLOW size 10+      +51.9 |    +33.2 |   +211.5     0.55 (p 0.229)
+   Holm-adjusted p: nqS_1:0.00  nqF_1:0.98  nqS_2:0.00  nqF_2:0.88  nqS_5:0.98  nqF_5:0.88  nqS_10:0.98  nqF_10:0.98  mqS_1:0.00  mqF_1:0.23  mqS_3:0.00  mqF_3:0.23  mqS_10:0.88  mqF_10:0.98
+
+W3. composition of the follow-through (sums): big-lot (10+) share of NQ his-way flow, retail-size MNQ share of all flow
+   his                          big-lot share  18.5%   MNQ share  31.6%   (n 45)
+   look-alikes                  big-lot share  26.7%   MNQ share  45.1%   (n 1041)
+   look-alikes that continued   big-lot share  14.7%   MNQ share  32.9%   (n 322)
+
+   can the START tape tell his pushes from look-alikes? leave-one-window-out AUC 0.538 (0.5 = no)
+
+PATH-MATCHED (his push vs ordinary moments with the same price path): mean rank of his (0.5 = ordinary), Wilcoxon p, matched pools
+   nqS_1    rank 0.451  p 0.297  (n 45)
+   nqF_1    rank 0.506  p 0.957  (n 41)
+   nqS_2    rank 0.433  p 0.234  (n 45)
+   nqF_2    rank 0.459  p 0.368  (n 41)
+   nqS_5    rank 0.513  p 0.849  (n 45)
+   nqF_5    rank 0.493  p 0.837  (n 41)
+   nqS_10   rank 0.493  p 0.068  (n 45)
+   nqF_10   rank 0.475  p 0.441  (n 41)
+   mqS_1    rank 0.429  p 0.137  (n 45)
+   mqF_1    rank 0.480  p 0.688  (n 41)
+   mqS_3    rank 0.462  p 0.474  (n 45)
+   mqF_3    rank 0.501  p 0.882  (n 41)
+   mqS_10   rank 0.504  p 0.893  (n 45)
+   mqF_10   rank 0.445  p 0.179  (n 41)

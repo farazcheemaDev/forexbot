@@ -1,0 +1,8 @@
+backtest/his_side_shortlist.py  registry 5ff5e564de3e
+REFERENCE - IN SAMPLE (the 46 clicks the rules came from; NOT a test)
+clicks scored: 46
+  S1 with 15-min move, away from y-low    fires  20  agrees  16 =   80%  p 0.006  Holm 0.030  recording
+  S2 re-join 30-59 s old extreme          fires   9  agrees   8 =   89%  p 0.020  Holm 0.078  recording
+  S3 with a completed sweep               fires   6  agrees   5 =   83%  p 0.109  Holm 0.227  recording
+  S4 against last 60 s, quiet 10 s        fires  24  agrees  16 =   67%  p 0.076  Holm 0.227  recording
+  S5 with the 15-min move                 fires  46  agrees  28 =   61%  p 0.092  Holm 0.227  recording

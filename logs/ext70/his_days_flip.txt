@@ -1,0 +1,16 @@
+A. WHICH DAYS: his sitting days 29, other weekdays 181 (2026-02..11; each read at his first-click clock time)
+   feature (relative to the 20-day average daily range)   his days median   other days median   rank   p
+   gap                                              0.40            0.28       0.60  0.084  Holm 0.50
+   yday_range                                       0.89            0.98       0.46  0.532  Holm 1.00
+   range_so_far                                     0.80            0.86       0.49  0.903  Holm 1.00
+   last60_range                                     0.26            0.27       0.49  0.919  Holm 1.00
+   last60_move                                      0.12            0.11       0.50  0.979  Holm 1.00
+   trend4h                                          0.42            0.50       0.47  0.621  Holm 1.00
+   AFTER rest_of_day_range                          0.43            0.47       0.50  0.986
+   AFTER cash_day_trendiness                        0.55            0.45       0.56  0.334
+
+B. PROBE AND FLIP as a rule: 41832 random entries (every 2 min, 09:30-16:00 NY, 227 tick days); race +-7 on the quote
+   flip after -2 in 10 s | hold: race won  43.4% of 41662, points a trade after spreads -1.91
+   flip after -2 in 10 s | flip: race won  51.9% of 41662, points a trade after spreads -2.98  (flipped 56% of entries)
+   flip after -3 in 10 s | hold: race won  43.4% of 41662, points a trade after spreads -1.91
+   flip after -3 in 10 s | flip: race won  52.6% of 41655, points a trade after spreads -2.78  (flipped 43% of entries)

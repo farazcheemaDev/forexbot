@@ -1,0 +1,18 @@
+his clicks with minute bars: 59 (59 with ticks); control moments 1180
+
+reading               his side agrees (of calls)     control agrees      p       | as a rule at control moments: +-7 race
+Q1 closed candle        28 of 58  =   48%            50% of 1168  0.794  | 50.3% of 950   Holm 1.00
+Q2 engulfing             4 of 8   =   50%            48% of 145   1.000  | 49.6% of 117   Holm 1.00
+Q3 failed break          8 of 21  =   38%            48% of 383   0.389  | 48.9% of 313   Holm 1.00
+Q4 forming break        17 of 30  =   57%            50% of 591   0.585  | 53.1% of 586   Holm 1.00
+Q5 pullback in leg       9 of 20  =   45%            52% of 427   0.513  | 50.0% of 324   Holm 1.00
+Q6 tick run 5s          20 of 45  =   44%            48% of 896   0.656  | 47.1% of 891   Holm 1.00
+
+split by his side (agreement of each reading with his side; calls only)
+reading               his BUYS             his SELLS          Fisher p
+Q1 closed candle       12 of 27 ( 44%)      16 of 31 ( 52%)      0.61
+Q2 engulfing            2 of 5  ( 40%)       2 of 3  ( 67%)      1.00
+Q3 failed break         3 of 8  ( 38%)       5 of 13 ( 38%)      1.00
+Q4 forming break        9 of 18 ( 50%)       8 of 12 ( 67%)      0.47
+Q5 pullback in leg      6 of 10 ( 60%)       3 of 10 ( 30%)      0.37
+Q6 tick run 5s          7 of 22 ( 32%)      13 of 23 ( 57%)      0.14

@@ -1,0 +1,17 @@
+  2026-01-02  moments 488
+  2026-02-06  moments 14,889
+  2026-03-13  moments 29,486
+  2026-04-17  moments 42,876
+  2026-05-22  moments 57,533
+  2026-06-26  moments 72,757
+  2026-07-31  moments 88,922
+  2026-09-04  moments 104,757
+  2026-10-09  moments 118,429
+  2026-11-13  moments 133,418
+backtest/nq_setup_read.py - 145,292 level-setup moments of 2026; the setup side wins 50.0%
+  learn Jan-Jun -> test Jul-Dec: all 50.8%  surest 10% 50.9%  surest 1% 51.2%  surest 0.1% 66.7%   (take only its top 1% 'setup pays': 50.1% of 713; val loss 0.6936)
+  learn Jul-Dec -> test Jan-Jun: all 51.1%  surest 10% 51.7%  surest 1% 51.7%  surest 0.1% 45.3%   (take only its top 1% 'setup pays': 52.1% of 741; val loss 0.6931)
+
+  PREDICTIONS
+   Z1 48-52% both ways -> RIGHT
+   Z2 surest 1% under 58% both ways -> RIGHT

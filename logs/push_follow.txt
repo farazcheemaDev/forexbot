@@ -1,0 +1,39 @@
+days 250; trigger trades 1,610,715; his clicks 69
+
+YARDSTICK - HIS OWN pushes joined late (enter b s after his click +1 s, exit +7 or 90 s, real spread)
+   delay   points/trade (net)   race won   his push already moved by then   n
+     0 s     +4.01               92.6%     +0.00                           69
+     2 s     +3.59               83.8%     +0.42                           69
+     5 s     +3.01               77.9%     +1.61                           69
+    10 s     +2.59               75.0%     +2.24                           69
+    15 s     +0.51               76.5%     +2.72                           69
+    20 s     +1.38               70.6%     +4.09                           69
+    30 s     +0.96               69.1%     +5.12                           69
+
+A. EVERY VISIBLE PUSH joined 1 s later (first trigger, 60 s apart): net points / race, H1 | H2
+   moved >= 2 pts in  5 s   H1 -2.83 pts, race 49.5% (n 79,650)   |   H2 -2.20, 49.4% (n 81,162)
+   moved >= 3 pts in  5 s   H1 -2.83 pts, race 49.7% (n 67,541)   |   H2 -2.20, 49.6% (n 71,579)
+   moved >= 4 pts in  5 s   H1 -2.98 pts, race 49.3% (n 55,070)   |   H2 -2.21, 49.6% (n 60,031)
+   moved >= 6 pts in  5 s   H1 -3.31 pts, race 48.6% (n 34,859)   |   H2 -2.55, 49.5% (n 39,054)
+   moved >= 2 pts in 10 s   H1 -2.80 pts, race 49.6% (n 83,490)   |   H2 -2.17, 49.7% (n 83,572)
+   moved >= 3 pts in 10 s   H1 -2.89 pts, race 49.5% (n 74,567)   |   H2 -2.18, 49.6% (n 76,990)
+   moved >= 4 pts in 10 s   H1 -2.91 pts, race 49.4% (n 64,397)   |   H2 -2.27, 49.4% (n 68,360)
+   moved >= 6 pts in 10 s   H1 -3.13 pts, race 49.3% (n 45,545)   |   H2 -2.42, 49.3% (n 50,215)
+   moved >= 2 pts in 15 s   H1 -2.78 pts, race 49.6% (n 85,156)   |   H2 -2.10, 49.7% (n 84,518)
+   moved >= 3 pts in 15 s   H1 -2.85 pts, race 49.5% (n 77,660)   |   H2 -2.16, 49.7% (n 79,156)
+   moved >= 4 pts in 15 s   H1 -2.98 pts, race 49.2% (n 68,843)   |   H2 -2.23, 49.4% (n 72,012)
+   moved >= 6 pts in 15 s   H1 -2.99 pts, race 49.4% (n 51,473)   |   H2 -2.27, 49.5% (n 55,815)
+
+B. LOOK-ALIKES OF HIS KIND (context known at the trigger), best cells must hold on both halves
+   cells tried 192; the 10 best by their WEAKER half:
+   >= 3 in 10 s, minute before quiet, mid wiggle, his hours: H1 -2.56 (50.6%, n 6,548) | H2 -2.04 (49.4%, n 7,093)
+   >= 2 in 15 s, minute before against, mid wiggle, any hour: H1 -2.56 (49.9%, n 19,465) | H2 -1.92 (50.5%, n 22,232)
+   >= 4 in  5 s, minute before against, mid wiggle, any hour: H1 -2.57 (50.3%, n 14,698) | H2 -1.88 (50.1%, n 16,677)
+   >= 3 in 10 s, minute before quiet, mid wiggle, any hour: H1 -2.58 (50.2%, n 7,739) | H2 -2.08 (49.3%, n 8,940)
+   >= 2 in 15 s, minute before against, mid wiggle, his hours: H1 -2.59 (49.8%, n 16,670) | H2 -1.97 (50.5%, n 17,961)
+   >= 3 in  5 s, minute before against, mid wiggle, his hours: H1 -2.59 (50.2%, n 14,702) | H2 -1.94 (49.9%, n 15,633)
+   >= 2 in  5 s, minute before quiet, any wiggle, any hour: H1 -2.60 (49.7%, n 18,235) | H2 -2.01 (49.1%, n 16,713)
+   >= 3 in 10 s, minute before quiet, any wiggle, his hours: H1 -2.60 (50.3%, n 13,195) | H2 -2.01 (48.6%, n 12,340)
+   >= 3 in 15 s, minute before against, mid wiggle, any hour: H1 -2.60 (50.4%, n 18,978) | H2 -2.00 (50.2%, n 21,566)
+   >= 3 in 15 s, minute before against, mid wiggle, his hours: H1 -2.61 (50.4%, n 16,354) | H2 -2.03 (50.3%, n 17,428)
+   cells positive after cost on BOTH halves: 0 of 192

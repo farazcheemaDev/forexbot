@@ -1,0 +1,17 @@
+backtest/his_blind_test.py --score: 80 pictures called (40 his, 40 skipped)
+
+  (1) my call = HIS side: 19 of 40 = 48%   p 0.875
+  (2) my calls won the +-7 race at his moments     : 18 of 39 = 46%   p 0.749
+  (2) my calls won the +-7 race at skipped moments : 27 of 40 = 68%   p 0.038
+  (2) my calls won the +-7 race at all             : 45 of 79 = 57%   p 0.260
+  (3) HIS side won the race at his moments: 35 of 39 = 90%
+
+  by my confidence:
+   confidence 1: 56 calls; = his side 11/27; race won 30/56
+   confidence 2: 24 calls; = his side 8/13; race won 15/23
+
+  PREDICTIONS
+   B1 my calls match his side 40-60% -> RIGHT (48%)
+   B2 my calls win 40-60% at skipped moments -> WRONG (68%)
+
+  VERDICT: NO FIND - reading the charts blind, I cannot call his side

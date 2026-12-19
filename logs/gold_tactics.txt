@@ -1,0 +1,47 @@
+gold_tactics.py - XAUUSD (HistData minutes), 62 conditions, 39,773 rules per horizon, 3bp a round trip
+
+=== SWING: 60-min decisions, up to 24 bars; 195,696 trade-sides 2010-01-19 .. 2026-09-30
+  baseline TRAIN 2010-18     every decision: long -0.083R  short -0.030R per trade
+  baseline VALIDATE 2019-21  every decision: long +0.005R  short -0.140R per trade
+  baseline TEST 2022-26      every decision: long +0.022R  short -0.112R per trade
+  TOP 10 by TRAIN excess t -> VALIDATE -> TEST (excess over the same side's baseline, R per trade; TEST net R)
+    eur1 high & comp low & hb high                             TR +0.080 t +5.3 n  7905 | VA +0.053 t +1.9 | TE +0.031 t +1.2 net -0.016
+    r4 high & emax mid & comp low                              TR +0.155 t +5.0 n  4865 | VA +0.043 t +0.8 | TE +0.086 t +2.0 net +0.041
+    r4 high & comp low                                         TR +0.102 t +5.0 n 11117 | VA +0.020 t +0.6 | TE +0.067 t +2.2 net +0.022
+    eur1 high & comp low                                       TR +0.067 t +4.9 n 11371 | VA +0.046 t +1.9 | TE +0.022 t +0.9 net -0.025
+    emax mid & comp low & hb high                              TR +0.068 t +4.8 n 11488 | VA +0.043 t +1.9 | TE +0.052 t +2.3 net +0.007
+    r1 high & emax mid & comp low                              TR +0.114 t +4.8 n  4946 | VA +0.062 t +1.7 | TE +0.054 t +1.6 net +0.009
+    r1 high & comp low                                         TR +0.074 t +4.7 n 11275 | VA +0.043 t +1.8 | TE +0.033 t +1.4 net -0.012
+    pl120 mid & comp low & hb high                             TR +0.068 t +4.7 n  9558 | VA +0.035 t +1.4 | TE +0.042 t +1.8 net -0.003
+    r4 high & dayr mid & comp low                              TR +0.133 t +4.7 n  3559 | VA +0.008 t +0.2 | TE -0.024 t -0.6 net -0.074
+    r1 high & comp low & hb high                               TR +0.079 t +4.7 n  7897 | VA +0.017 t +0.6 | TE +0.039 t +1.5 net -0.006
+  PICK: rsi56 mid & atrp high & comp low
+    TRAIN +0.071 t +3.9 | VALIDATE +0.107 t +3.9 | TEST excess +0.080 t +3.1 n 3724 (2022-23 +0.080, 2024-26 +0.080), net +0.035R -> PASS
+  top 200 passing on TEST: 19.5%  vs random rules 3.9%
+  shifted null best TRAIN t: median 3.80, max 4.52; real 5.31
+
+=== INTRADAY: 15-min decisions, up to 16 bars; 785,718 trade-sides 2010-01-06 .. 2026-09-30
+  baseline TRAIN 2010-18     every decision: long -0.160R  short -0.149R per trade
+  baseline VALIDATE 2019-21  every decision: long -0.143R  short -0.181R per trade
+  baseline TEST 2022-26      every decision: long -0.108R  short -0.159R per trade
+  TOP 10 by TRAIN excess t -> VALIDATE -> TEST (excess over the same side's baseline, R per trade; TEST net R)
+    r1 low & atrp high                                         TR +0.082 t+25.9 n 56908 | VA +0.088 t+16.9 | TE +0.057 t+14.0 net -0.077
+    atrp high                                                  TR +0.070 t+24.8 n141964 | VA +0.076 t+16.7 | TE +0.059 t+14.6 net -0.074
+    atrp high & hb high                                        TR +0.070 t+23.6 n 65682 | VA +0.068 t+10.9 | TE +0.072 t+14.4 net -0.061
+    r1 low & atrp high & hb high                               TR +0.082 t+20.1 n 25237 | VA +0.085 t+12.3 | TE +0.055 t +9.1 net -0.079
+    eur1 mid & atrp high                                       TR +0.071 t+19.9 n 35216 | VA +0.072 t+15.4 | TE +0.059 t+11.8 net -0.074
+    r4 low & atrp high                                         TR +0.089 t+19.6 n 57677 | VA +0.083 t+10.0 | TE +0.049 t +8.2 net -0.085
+    eur1 mid & atrp high & hb high                             TR +0.068 t+18.4 n 19932 | VA +0.065 t+10.6 | TE +0.068 t+10.9 net -0.065
+    emax mid & atrp high & hb high                             TR +0.084 t+18.0 n 20410 | VA +0.058 t +6.8 | TE +0.073 t +9.6 net -0.060
+    emax mid & atrp high                                       TR +0.076 t+18.0 n 50748 | VA +0.070 t+10.8 | TE +0.058 t +8.9 net -0.075
+    atrp high & hb mid                                         TR +0.077 t+17.5 n 47916 | VA +0.093 t+13.7 | TE +0.052 t +9.5 net -0.081
+  PICK: r1 low & atrp high
+    TRAIN +0.082 t +25.9 | VALIDATE +0.088 t +16.9 | TEST excess +0.057 t +14.0 n 41894 (2022-23 +0.035, 2024-26 +0.065), net -0.077R -> NO PASS
+  top 200 passing on TEST: 0.0%  vs random rules 0.2%
+  shifted null best TRAIN t: median 3.92, max 4.51; real 25.89
+
+  (598 s)
+  PREDICTIONS
+   GD1 neither pick passes -> WRONG
+   GD2 top-200 pass share within 2 points of random at both -> WRONG
+   GD3 intraday baselines lose on both sides in every split -> RIGHT

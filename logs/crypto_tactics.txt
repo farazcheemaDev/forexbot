@@ -1,0 +1,34 @@
+crypto_tactics.py - 359 coins (group A 182, B 177), 1,097,686 trade-sides (2020-02-01 .. 2026-09-20); 62 conditions; 39,773 rules
+  baseline TRAIN A  every decision: long -0.059R  short -0.025R per trade
+  baseline VAL A    every decision: long -0.101R  short +0.012R per trade
+  baseline TEST A   every decision: long -0.074R  short -0.026R per trade
+  baseline TEST B   every decision: long -0.107R  short -0.009R per trade
+
+TOP 15 BY TRAIN t (group A, 2020-2023)  -> VALIDATE 2024 (A) -> TEST 2025-26 (A / B), mean net R per trade and t
+  pl24 mid & btc24 low & atrp high                             TR +0.090 t +3.8 n 13692 | VA +0.076 t +1.5 | TE-A +0.017 t +0.5 n 4233 | TE-B -0.033 t -0.9
+  rsi14 high & btc24 low & vold low                            TR +0.178 t +3.7 n  3079 | VA +0.101 t +1.0 | TE-A +0.006 t +0.1 n 2282 | TE-B -0.006 t -0.1
+  r4 mid & rsi14 high & btc24 low                              TR +0.156 t +3.7 n  2682 | VA +0.037 t +0.5 | TE-A -0.071 t -1.3 n 1417 | TE-B -0.085 t -1.5
+  pl24 high & emax mid & btc24 low                             TR +0.137 t +3.7 n  4902 | VA +0.014 t +0.2 | TE-A +0.042 t +0.9 n 2329 | TE-B +0.061 t +1.0
+  r4 low & rsi14 mid & br24 low                                TR +0.095 t +3.6 n  6439 | VA +0.029 t +0.6 | TE-A -0.063 t -1.8 n 2378 | TE-B -0.069 t -1.5
+  r24 mid & rsi14 high & fund high                             TR +0.124 t +3.6 n  8941 | VA +0.046 t +0.7 | TE-A -0.002 t -0.0 n 1505 | TE-B -0.043 t -0.8
+  r4 low & emax high & br24 low                                TR +0.116 t +3.5 n  6655 | VA +0.025 t +0.4 | TE-A -0.035 t -0.7 n 2495 | TE-B -0.080 t -1.7
+  rsi14 mid & br24 low & atrp high                             TR +0.083 t +3.5 n 10201 | VA +0.069 t +1.5 | TE-A +0.032 t +1.1 n 3631 | TE-B -0.029 t -0.8
+  rsi14 high & br24 mid & atrp mid                             TR +0.073 t +3.5 n  9281 | VA +0.024 t +0.4 | TE-A +0.008 t +0.3 n 5049 | TE-B -0.026 t -0.7
+  r4 low & rsi56 high & br24 low                               TR +0.137 t +3.4 n  4239 | VA +0.027 t +0.4 | TE-A -0.024 t -0.5 n 1651 | TE-B -0.069 t -1.3
+  pl24 mid & br24 low & atrp high                              TR +0.079 t +3.3 n 11613 | VA +0.078 t +1.4 | TE-A +0.042 t +1.3 n 3984 | TE-B -0.023 t -0.7
+  r1 mid & rsi56 high & btc24 low                              TR +0.154 t +3.3 n  4833 | VA +0.138 t +1.5 | TE-A -0.015 t -0.3 n 2420 | TE-B -0.062 t -1.1
+  rsi14 mid & btc24 low & atrp high                            TR +0.086 t +3.3 n 12488 | VA +0.121 t +2.7 | TE-A +0.017 t +0.5 n 3956 | TE-B -0.044 t -1.1
+  r1 mid & rsi14 high & btc24 low                              TR +0.144 t +3.3 n  3179 | VA +0.014 t +0.2 | TE-A +0.012 t +0.2 n 1706 | TE-B -0.082 t -1.4
+  rsi14 high & btc24 low & br168 mid                           TR +0.146 t +3.2 n  4110 | VA -0.076 t -0.9 | TE-A -0.023 t -0.4 n 2387 | TE-B -0.026 t -0.4
+
+PICK (best VALIDATE t among the top 200): rsi14 mid & btc24 low & atrp high
+  TRAIN +0.086R t +3.3 n 12488 | VALIDATE +0.121R t +2.7 n 2576 | TEST A +0.017R t +0.5 n 3956 | TEST B -0.044R t -1.1 n 4045  -> NO PASS
+  share of the top 200 positive with t >= 2 on TEST in both groups: 0.0%; random eligible rules: 0.0%
+
+SHIFTED NULL (20 shifts of the outcomes): best TRAIN t median 2.43, max 3.35; real best 3.82
+
+  (898 s)
+  PREDICTIONS
+   K1 the pick does not pass -> RIGHT
+   K2 real best TRAIN t below the null max -> WRONG
+   K3 top-200 test pass share within 2 points of random -> RIGHT

@@ -1,0 +1,26 @@
+backtest/his_rule_check.py - POST HOC check of CORE = A7 & 4h ATR lowest fifth & BIG5 top fifth (edges from train)
+  4h ATR lowest fifth: <= 162.5 points;  BIG5 top fifth: >= 21828 s since the biggest 5-min move
+
+train: 99690 moments on 131 days; days with 4h ATR in the lowest fifth: 40
+  A7 alone                                  49.8% of 47957 races on 105 days (day t -3.27); without best 3 days  49.3%; one race a day/side  44.0% of 109
+  A7 & low 4h ATR                           52.4% of  9767 races on  33 days (day t -1.66); without best 3 days  50.6%; one race a day/side  47.1% of 34
+  A7 & calm (BIG5)                          52.5% of  9072 races on  74 days (day t -0.08); without best 3 days  51.8%; one race a day/side  48.6% of 74
+  CORE: A7 & low 4h ATR & calm              64.4% of  1507 races on  16 days (day t +1.61); without best 3 days  62.6%; one race a day/side  37.5% of 16
+
+val: 34745 moments on 45 days; days with 4h ATR in the lowest fifth: 18
+  A7 alone                                  50.5% of 16354 races on  35 days (day t -1.25); without best 3 days  49.9%; one race a day/side  42.9% of 35
+  A7 & low 4h ATR                           51.1% of  3494 races on  11 days (day t -1.65); without best 3 days  44.5%; one race a day/side  27.3% of 11
+  A7 & calm (BIG5)                          49.8% of  3604 races on  26 days (day t -0.17); without best 3 days  49.3%; one race a day/side  38.5% of 26
+  CORE: A7 & low 4h ATR & calm              59.1% of   467 races on   5 days (day t +0.91); without best 3 days  39.5%; one race a day/side  40.0% of 5
+
+test: 34040 moments on 45 days; days with 4h ATR in the lowest fifth: 8
+  A7 alone                                  51.2% of 18482 races on  34 days (day t -0.07); without best 3 days  50.2%; one race a day/side  44.1% of 34
+  A7 & low 4h ATR                           54.5% of  1426 races on   5 days (day t +0.43); without best 3 days  46.2%; one race a day/side  60.0% of 5
+  A7 & calm (BIG5)                          54.0% of  3437 races on  23 days (day t +0.24); without best 3 days  52.5%; one race a day/side  34.8% of 23
+  CORE: A7 & low 4h ATR & calm              57.7% of   284 races on   2 days (day t +nan); without best 3 days   0.0%; one race a day/side 100.0% of 2
+
+FRESH 11-23..12-04: 7107 moments on 10 days; days with 4h ATR in the lowest fifth: 0
+  A7 alone                                  48.1% of  3578 races on   8 days (day t -1.01); without best 3 days  45.5%; one race a day/side  62.5% of 8
+  A7 & low 4h ATR                          no firing
+  A7 & calm (BIG5)                          43.5% of   703 races on   6 days (day t -1.58); without best 3 days  38.9%; one race a day/side  50.0% of 6
+  CORE: A7 & low 4h ATR & calm             no firing

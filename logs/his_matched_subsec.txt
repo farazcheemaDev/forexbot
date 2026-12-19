@@ -1,0 +1,33 @@
+backtest/his_matched_subsec.py - 44 of his clicks with a CME setup reading, 769 matched controls (24 clicks with the 15-min move on his side, 20 against)
+
+PRE-CLICK (data before his click's second), each click ranked among its own matched controls; > 0.5 = more his way:
+  px_3s            mean rank 0.39  (n 44)  p 0.023  Holm 0.422
+  nq_flow_0.5s     mean rank 0.55  (n 44)  p 0.279  Holm 1.000
+  act_10s          mean rank 0.54  (n 44)  p 0.326  Holm 1.000
+  mnq_flow_10s     mean rank 0.54  (n 44)  p 0.381  Holm 1.000
+  act_1s           mean rank 0.54  (n 44)  p 0.385  Holm 1.000
+  dip_10s          mean rank 0.46  (n 44)  p 0.437  Holm 1.000
+  aggr_run         mean rank 0.54  (n 44)  p 0.461  Holm 1.000
+  since_ext_10s    mean rank 0.53  (n 44)  p 0.480  Holm 1.000
+  nq_big_10s       mean rank 0.47  (n 44)  p 0.492  Holm 1.000
+  mnq_flow_1s      mean rank 0.47  (n 44)  p 0.542  Holm 1.000
+  px_10s           mean rank 0.47  (n 44)  p 0.559  Holm 1.000
+  nq_flow_1s       mean rank 0.52  (n 44)  p 0.591  Holm 1.000
+  mnq_flow_0.5s    mean rank 0.47  (n 44)  p 0.649  Holm 1.000
+  nq_flow_3s       mean rank 0.47  (n 44)  p 0.686  Holm 1.000
+  px_1s            mean rank 0.48  (n 44)  p 0.748  Holm 1.000
+  px_0.5s          mean rank 0.48  (n 44)  p 0.815  Holm 1.000
+  nq_flow_10s      mean rank 0.51  (n 44)  p 0.817  Holm 1.000
+  mnq_flow_3s      mean rank 0.50  (n 44)  p 0.966  Holm 1.000
+
+INSIDE THE CLICK'S OWN SECOND [T, T+1) - possibly after his click:
+  IN_nq_flow       mean rank 0.56  (n 44)  p 0.165
+  IN_mnq_flow      mean rank 0.49  (n 44)  p 0.753
+  IN_px            mean rank 0.63  (n 44)  p 0.004
+
+100-MS PROFILE of aligned NQ flow, last 10 s: bins beyond 2 se 0 of 100 (about 5 by chance); largest |z| 1.98
+
+  PREDICTIONS
+   M1 no pre-click feature at Holm < 0.05 (ranks 0.40-0.60) -> WRONG
+   M2 100-ms profile within 2 se (<= ~5 bins out of 100, |z| < 3.5) -> RIGHT
+   M3 flow inside the click's second leans his way -> WRONG

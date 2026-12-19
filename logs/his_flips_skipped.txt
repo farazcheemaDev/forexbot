@@ -1,0 +1,50 @@
+backtest/his_flips_skipped.py - 17 sittings with 2+ clicks since 2026-01; his flips 13, repeats 16; skipped seconds 13,501 (each read both ways)
+
+== FLIPS: his 13 (race won 92% of 13) vs the flip side at 13,501 skipped seconds (race won 42.3%)
+   mv5        his median    +1.25  skipped    +0.00   mean rank 0.59   p 0.273  Holm 1.00
+   mv15       his median    +1.25  skipped    -0.25   mean rank 0.52   p 0.946  Holm 1.00
+   mv30       his median    -1.25  skipped    -0.50   mean rank 0.46   p 0.735  Holm 1.00
+   mv60       his median    -4.75  skipped    -1.23   mean rank 0.39   p 0.244  Holm 1.00
+   prev_mark  his median   +11.25  skipped    +3.74   mean rank 0.57   p 0.650  Holm 1.00
+   since      his median  +156.00  skipped  +253.00   mean rank 0.40   p 0.273  Holm 1.00
+   fade120    his median    +0.73  skipped    +0.58   mean rank 0.55   p 0.733  Holm 1.00
+   range120   his median   +21.99  skipped   +17.75   mean rank 0.61   p 0.216  Holm 1.00
+   churn60    his median   +66.13  skipped   +50.76   mean rank 0.69   p 0.021  Holm 0.19
+
+== REPEATS: his 16 (race won 94% of 16) vs the repeat side at 13,501 skipped seconds (race won 57.7%)
+   mv5        his median    +0.00  skipped    +0.00   mean rank 0.52   p 0.796  Holm 1.00
+   mv15       his median    +1.38  skipped    +0.25   mean rank 0.55   p 0.535  Holm 1.00
+   mv30       his median    +2.02  skipped    +0.50   mean rank 0.57   p 0.404  Holm 1.00
+   mv60       his median    +5.91  skipped    +1.23   mean rank 0.66   p 0.051  Holm 0.41
+   prev_mark  his median    +7.00  skipped    +3.74   mean rank 0.60   p 0.193  Holm 1.00
+   since      his median  +113.00  skipped  +253.00   mean rank 0.33   p 0.039  Holm 0.35
+   fade120    his median    +0.28  skipped    +0.42   mean rank 0.42   p 0.256  Holm 1.00
+   range120   his median   +19.12  skipped   +17.75   mean rank 0.56   p 0.518  Holm 1.00
+   churn60    his median   +47.48  skipped   +50.76   mean rank 0.51   p 0.940  Holm 1.00
+
+== THE 2026-12-14 SITTING, click by click (readings aligned to the side he took; rank among that sitting's skipped seconds)
+   13:48:31 UTC  flip   race WON   mv15 0.57 mv60 0.84 prev_mark 0.00 fade120 0.13 churn60 0.61
+   13:48:50 UTC  repeat race WON   mv15 0.94 mv60 0.82 prev_mark 0.45 fade120 0.00 churn60 0.25
+   13:51:45 UTC  flip   race WON   mv15 0.32 mv60 0.59 prev_mark 0.95 fade120 0.61 churn60 0.76
+   13:52:44 UTC  repeat race WON   mv15 0.74 mv60 0.95 prev_mark 0.80 fade120 0.11 churn60 0.46
+   13:53:28 UTC  flip   race LOST   mv15 0.64 mv60 0.35 prev_mark 0.24 fade120 0.73 churn60 0.05
+   13:56:02 UTC  repeat race WON   mv15 0.11 mv60 0.33 prev_mark 0.07 fade120 0.75 churn60 0.08
+   13:57:15 UTC  flip   race WON   mv15 0.05 mv60 0.04 prev_mark 0.67 fade120 0.85 churn60 0.70
+   13:58:30 UTC  repeat race WON   mv15 0.74 mv60 0.89 prev_mark 0.75 fade120 0.39 churn60 0.70
+   flipping at that sitting's 1117 skipped seconds would have won 46% of races
+
+== AS A RULE on the skipped seconds of his sittings (flip side): race won by third of each reading
+   mv5        low 45.8%  mid 37.3%  high 43.8%
+   mv15       low 47.3%  mid 35.1%  high 44.6%
+   mv30       low 45.0%  mid 37.4%  high 44.6%
+   mv60       low 47.7%  mid 34.7%  high 44.5%
+   prev_mark  low 41.7%  mid 36.7%  high 48.5%
+   since      low 47.1%  mid 37.0%  high 42.9%
+   fade120    low 41.4%  mid 38.5%  high 47.0%
+   range120   low 30.8%  mid 43.8%  high 52.3%
+   churn60    low 28.1%  mid 46.2%  high 52.6%
+
+  PREDICTIONS
+   F1 his flips >= 80%, skipped flip side 45-55% -> WRONG (92% / 42.3%)
+   F2 no reading survives Holm -> RIGHT (smallest Holm 0.19)
+   F3 fade120 rank > 0.5, not significant -> RIGHT (rank 0.55)

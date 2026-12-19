@@ -1,0 +1,45 @@
+backtest/his_rule_search.py - 34 calls x 2 x 322 conditions
+  train: 99690 market moments (96% resolved), 27 of his clicks
+  val: 34745 market moments (95% resolved), 4 of his clicks
+  test: 34040 market moments (97% resolved), 15 of his clicks
+
+=== OBJECTIVE MONEY (win on market days) ===
+  exhaustive 0-1 condition rules: 21964
+  rules evaluated in all (incl. 5 evolution runs): 77156
+   train best: A7 & vs_vwap in q2-q4 & 4h_atr in q1-q1 & BIG5 in q5-q5  | market 748/1095 = 68.3% | his 0 of 0
+   train best: A7 & d_1m_res in q1-q4 & 4h_atr in q1-q1 & BIG5 in q5-q5  | market 856/1282 = 66.8% | his 0 of 0
+   train best: A7 & vs_vwap in q3-q4 & 4h_atr in q1-q1 & BIG5 in q5-q5  | market 685/995 = 68.8% | his 0 of 0
+   train best: A7 & 1m_mom15 in q1-q4 & 4h_atr in q1-q1 & BIG5 in q5-q5  | market 906/1376 = 65.8% | his 0 of 0
+   train best: A7 & vs_vwap in q1-q4 & 4h_atr in q1-q1 & BIG5 in q5-q5  | market 787/1172 = 67.2% | his 0 of 0
+  chosen on VALIDATION: market 685/1165 = 58.8%, his 0 of 0
+  SELECTED: D2 & 4h_atr in q1-q1 & BIG5 in q5-q5 & tod in q5-q5
+     TEST market: 274/530 = 51.7% (day-clustered t +0.43)   his test clicks: 0 of 0 agree   -> no pass
+  the top 100 (by train) on TEST: median win 55.7%, best 60.6%, share above 57%: 36%
+
+=== OBJECTIVE HIM + MONEY ===
+  exhaustive 0-1 condition rules: 21964
+  rules evaluated in all (incl. 5 evolution runs): 74926
+   train best: B6 FLIPPED & d_4h_res in q2-q5 & vs_vwap in q3-q5 & BIG5 in q3-q5  | market 10040/18642 = 53.9% | his 3 of 5
+   train best: B6 FLIPPED & d_4h_res in q2-q4 & d_4h_sup in q1-q2 & BIG5 in q3-q5  | market 7419/13741 = 54.0% | his 4 of 5
+   train best: B6 FLIPPED & d_4h_res in q2-q5 & d_4h_sup in q1-q2 & BIG5 in q3-q5  | market 9520/17815 = 53.4% | his 4 of 5
+   train best: B6 FLIPPED & d_4h_res in q2-q5 & BIG5 in q3-q5 & AGE in q3-q5  | market 9973/18806 = 53.0% | his 4 of 4
+   train best: B6 FLIPPED & d_4h_res in q2-q5 & 1m_mom15 in q3-q5 & BIG5 in q3-q5  | market 11182/20944 = 53.4% | his 3 of 5
+  chosen on VALIDATION: market 8364/16184 = 51.7%, his 2 of 3
+  SELECTED: D2 & d_y_high in q2-q5 & abs_m60 in q1-q4 & BIG5 in q3-q5
+     TEST market: 6454/12546 = 51.4% (day-clustered t +1.54)   his test clicks: 4 of 9 agree   -> no pass
+  the top 100 (by train) on TEST: median win 49.7%, best 52.9%, share above 57%: 0%
+
+=== OBJECTIVE IMITATE HIM ===
+  exhaustive 0-1 condition rules: 21964
+  rules evaluated in all (incl. 5 evolution runs): 75629
+   train best: B1 & d_y_low in q3-q5 & 1m_mom15 in q1-q4  | market 22176/44829 = 49.5% | his 12 of 12
+   train best: B1 & d_y_low in q2-q5 & d_y_low in q3-q5 & 1m_mom15 in q1-q4  | market 22176/44829 = 49.5% | his 12 of 12
+   train best: B1 & d_y_high in q1-q4 & d_y_low in q3-q5 & 1m_mom15 in q1-q4  | market 21194/42885 = 49.4% | his 12 of 12
+   train best: B1 & d_y_low in q3-q5 & vs_vwap in q2-q5 & 1m_mom15 in q1-q4  | market 20916/42316 = 49.4% | his 12 of 12
+   train best: B1 & d_y_low in q3-q5 & 1m_mom15 in q1-q4 & tod in q1-q4  | market 17866/36199 = 49.4% | his 12 of 12
+  chosen on VALIDATION: market 6066/12243 = 49.5%, his 2 of 2
+  SELECTED: B1 & d_y_low in q3-q5 & 1m_mom15 in q1-q4
+     TEST market: 7506/14719 = 51.0% (day-clustered t +1.17)   his test clicks: 1 of 4 agree   -> no pass
+  the top 100 (by train) on TEST: median win 50.6%, best 51.8%, share above 57%: 0%
+
+base rate: a random side wins 50% of resolved races on the mid; the spread makes ~57% the break-even

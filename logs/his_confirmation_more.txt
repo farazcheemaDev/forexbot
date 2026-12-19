@@ -1,0 +1,45 @@
+backtest/his_confirmation_more.py - 146,030 setup moments of 2026 (Jan-Jun 49.7%, Jul-Dec 50.2%); his setup clicks 16
+  confirmation / cell                                      Jan-Jun           Jul-Dec   his
+  V1 volume beyond / in front (thirds cut at 0.52 / 0.88; n with data 73,752 / 52,613)
+     low                                           50.1% of 24,584    50.7% of 15,542   5
+     mid                                           49.4% of 24,584    49.6% of 18,046   3
+     high                                          49.9% of 24,584    49.6% of 19,025   2
+  V2 mega-caps at their own level (thirds cut at 0.25 / 0.50; n with data 57,332 / 56,158)
+     low                                           50.6% of 15,742    50.9% of 17,287   2
+     mid                                           49.2% of 15,806    50.5% of 17,573   6
+     high                                          49.4% of 25,784    49.9% of 21,298   7
+  V4 bounce of latest touch / first (thirds cut at 0.62 / 1.17; n with data 27,157 / 24,589)
+     low                                           49.5% of 9,052     50.3% of 8,173    2
+     mid                                           50.9% of 9,044     50.2% of 8,435    2
+     high                                          50.1% of 9,061     50.7% of 7,981    0
+  V8 move away 5-15 s after contact (thirds cut at -1.64 / 0.50; n with data 31,789 / 31,555)
+     low                                           48.6% of 10,592    49.2% of 11,060   4
+     mid                                           48.1% of 10,564    50.3% of 8,843    2
+     high                                          49.9% of 10,633    50.5% of 11,652   4
+  V4 touches of the level in the hour before
+     none                                          44.3% of 470       48.5% of 468      0
+     one                                           49.6% of 46,820    50.1% of 46,526  12
+     two-three                                     49.8% of 23,762    50.4% of 21,814   3
+     four+                                         52.7% of 3,395     50.0% of 2,775    1
+  V5 shape of the level
+     equal highs / lows (2+ visits 5 min apart)    50.3% of 5,836     50.9% of 5,582    3
+     single visit (spike)                          49.7% of 68,611    50.1% of 66,001  13
+  V6 stretched push at the 4-hour extreme
+     with a volume climax                          49.4% of 1,676     47.9% of 1,137    0
+     quiet (no climax)                             49.5% of 14,179    49.3% of 9,730    3
+  V7 the S&P at its own 60-minute level
+     S&P already through its level                 49.2% of 2,965     48.6% of 2,123    1
+     S&P on its level                              49.5% of 29,382    49.6% of 28,932   6
+     S&P lagging (> 4 points of room)              50.3% of 17,804    51.5% of 17,046   5
+  the same cells on BREAK setups only, best three by Jan-Jun:
+   bounce_decay mid                                50.0% of 3,608     50.5% of 3,431 
+   bounce_decay high                               49.1% of 3,386     49.4% of 3,088 
+   vol_beyond mid                                  49.0% of 11,687    48.3% of 8,618 
+  the same cells on HOLD setups only, best three by Jan-Jun:
+   bounce_decay mid                                51.5% of 5,436     50.0% of 5,004 
+   mega_part low                                   51.2% of 12,739    50.6% of 13,303
+   vol_beyond high                                 51.1% of 13,064    50.5% of 10,308
+
+  PREDICTIONS
+   M1 no cell >= 58% on both halves -> RIGHT (0)
+   M2 every cell 46-54% -> WRONG (range 44.3% .. 52.7%, cells with >= 300 both halves)

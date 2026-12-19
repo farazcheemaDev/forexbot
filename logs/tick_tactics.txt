@@ -1,0 +1,22 @@
+backtest/tick_tactics.py - moments: train 93141, val 32512, test 31801, nq 86712; 34 calls x 2 x 368 filters x 6 exits
+  rules evaluated: 523819 in 125 s
+
+TRAIN best five (points a trade after costs; clustered t):
+  +7.77 pts x 40 (t +102.90)  A1 & vs_open in q1-q3 & 4h_atr in q4-q4 & BIG5 in q1-q1 & AGE in q3-q3 | E4 +10 / 300 s
+  +7.66 pts x 41 (t +43.53)  A2 & 4h_atr in q4-q4 & AGE in q3-q4 & N30 in q2-q5 & tod <= p10 | E4 +10 / 300 s
+  +7.60 pts x 42 (t +41.74)  A2 & 4h_atr in q4-q4 & AGE in q3-q4 & tod in q1-q4 & tod <= p10 | E4 +10 / 300 s
+  +7.60 pts x 42 (t +41.74)  A2 & 4h_atr in q4-q4 & AGE in q3-q4 & RETRACE in q2-q5 & tod <= p10 | E4 +10 / 300 s
+  +7.60 pts x 42 (t +41.74)  A2 & 4h_atr in q2-q5 & 4h_atr in q4-q4 & AGE in q3-q4 & tod <= p10 | E4 +10 / 300 s
+
+THE PICK: D2 & vs_open <= p10 & 1m_mom60 in q1-q2 & 4h_atr in q2-q4 & V10 in q5-q5 | E4 +10 / 300 s
+  train: +6.48 points a trade after costs on 52 trades (clustered t +10.21)
+  val  : +4.76 points a trade after costs on 22 trades (clustered t +2.84)
+  test : -3.05 points a trade after costs on 23 trades (clustered t -0.53)
+  nq   : -0.11 points a trade after costs on 46 trades (clustered t -0.04)
+  -> no pass
+
+  top 200 passing BOTH: 0 of 87 with >= 20 trades on both   |   random rules: 0 of 4573
+
+LUCK CHECK (outcomes moved away from their features), identical search:
+  null 1: best train t +10.02 (real +102.90); its pick: test -2.63 pts, NQ -5.61 pts; top 200 passing both 0
+  null 2: best train t +10.13 (real +102.90); its pick: test -4.53 pts, NQ +0.60 pts; top 200 passing both 0

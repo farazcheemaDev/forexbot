@@ -1,0 +1,33 @@
+backtest/his_first_glance.py - sittings 37 (single-trade 22); first clicks with a glance picture 34; they won 88% of the races; median delay after the minute close 30 s
+
+A  GLANCE PICTURE vs the same New York clock minute on other days (his side; > 0.5 = more his way at his first glance)
+  ema_15m    rank 0.61 (n 23)  p 0.117  Holm 1.000
+  day        rank 0.60 (n 23)  p 0.128  Holm 1.000
+  ema50_15m  rank 0.60 (n 23)  p 0.158  Holm 1.000
+  place      rank 0.59 (n 23)  p 0.201  Holm 1.000
+  room       rank 0.42 (n 23)  p 0.201  Holm 1.000
+  ema50_5m   rank 0.58 (n 23)  p 0.263  Holm 1.000
+  rsi14_15m  rank 0.58 (n 23)  p 0.273  Holm 1.000
+  stoch_15m  rank 0.54 (n 23)  p 0.287  Holm 1.000
+  roc_15m    rank 0.56 (n 23)  p 0.354  Holm 1.000
+  rsi2_15m   rank 0.56 (n 23)  p 0.360  Holm 1.000
+  closed-candle patterns (share at his first glances vs the same minute on other days), 5 smallest p of 33:
+    outside_5m   11.8% vs   4.9%  p 0.082
+    mstar_5m      5.9% vs   2.0%  p 0.151
+    three_1m     20.6% vs  12.5%  p 0.187
+    maru_1m       2.9% vs   9.5%  p 0.252
+    outside_1m    0.0% vs   5.3%  p 0.261
+
+B  HIS SIDE FROM THE GLANCE (6 plain readings, leave-one-sitting-out logistic, 34 first clicks): 62% right; shuffled sides median 65%, 95th pct 74%; p 0.842 (always-the-majority-side 71%)
+
+C  SINGLE-TRADE sittings' clicks: 19, won 94% | MULTI-TRADE sittings' first clicks: 15, won 80%
+  room     rank 0.31 p 0.061 Holm 0.61  median single +96.66  multi +184.86
+  rng1     rank 0.32 p 0.086 Holm 0.77  median single +12.40  multi +17.11
+  place    rank 0.67 p 0.096 Holm 0.77  median single +0.28  multi +0.18
+  m15      rank 0.64 p 0.165 Holm 1.00  median single +13.36  multi -6.66
+  day      rank 0.63 p 0.199 Holm 1.00  median single +0.34  multi +0.14
+
+  PREDICTIONS
+   FG1 no glance reading at Holm < 0.05 -> RIGHT
+   FG2 side accuracy inside the shuffled 95% range -> RIGHT
+   FG3 single and multi first clicks both >= 80% -> RIGHT

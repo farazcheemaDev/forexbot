@@ -1,0 +1,28 @@
+backtest/nq_tactics16.py - 703245 decisions (train 364511, val 129923, test 208811), 18 calls x 2 x 304 filters x 6 exits; R26 = 13.62 points
+  rules evaluated: 207469 in 152 s
+
+TRAIN best five (net, '2026 points' a trade):
+  +5.04 pts x 2016 (day t +8.90)  VWAP & day_rng q4-q4 & pos15 q3-q5 & wday q1-q4 | E6 hold 15m
+  +1.51 pts x 3005 (day t +8.58)  M60 & rng240 q1-q4 & vol5 q2-q5 & day_rng q1-q3 & day_rng q3-q3 | E6 hold 15m
+  +1.51 pts x 3005 (day t +8.58)  M60 & rng240 q1-q4 & vol5 q2-q5 & day_rng q3-q3 | E6 hold 15m
+  +1.51 pts x 3005 (day t +8.58)  M60 & rng240 q1-q4 & vol5 q2-q5 & day_rng q2-q4 & day_rng q3-q3 | E6 hold 15m
+  +1.67 pts x 3167 (day t +8.56)  M60 & day_rng q3-q3 | E6 hold 15m
+
+THE PICK: FADE60LVL FLIPPED & day_rng q3-q3 | E6 hold 15m
+  train: +1.054 pts a trade on 3167 (day t +8.12)
+  val  : +1.753 pts a trade on 981 (day t +5.02)
+  test : -0.906 pts a trade on 1860 (day t +3.70)  by year 2022 -1.18 2023 -4.65 2024 -0.29 2025 -0.21 2026 +2.82
+         with the REAL 0.5-point cost of each test day: -1.094 pts (day t +3.59)
+  -> no pass
+
+  top 200 passing TEST (>= 200 trades, net > 0, day t >= 2): 4 = 2.0%   |   random rules: 29 of 4595 with >= 200 trades = 0.6%
+   VWAP & rng240 q3-q4 & ext_age q1-q2 & day_rng q1-q3 | E6 hold 15m: test +0.410 pts x 2059 (t +3.83), years + 4/5
+   M60 & rng240 q2-q5 & abs_m1 q3-q5 & vol5 q2-q3 & day_rng q3-q3 | E6 hold 15m: test +1.358 pts x 1537 (t +5.41), years + 4/5
+   M60 & abs_m1 q3-q5 & abs_m1 q4-q5 & vol5 q2-q3 & day_rng q3-q3 | E6 hold 15m: test +2.184 pts x 1466 (t +6.03), years + 4/5
+   M60 & abs_m1 q4-q5 & vol5 q2-q3 & day_rng q3-q3 | E6 hold 15m: test +2.184 pts x 1466 (t +6.03), years + 4/5
+
+NULL (outcomes moved ~37 sessions from their features), identical search:
+  null 1: best train day t +5.78 (real +8.90); its pick on test -0.035 pts x 560 (t +0.15); top 200 passing test 1
+  null 2: best train day t +6.16 (real +8.90); its pick on test -0.023 pts x 428 (t -0.51); top 200 passing test 0
+
+[exited with code 0]

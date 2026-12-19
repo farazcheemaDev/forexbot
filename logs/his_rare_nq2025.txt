@@ -1,0 +1,18 @@
+backtest/his_rare_nq2025.py - NQ 1-second bars 2025-07-14..12-31: 86712 moments on 120 days
+rule (frozen, in rank terms): C2 & d_y_high in q2-q3 & V10 in q1-q3 & BIG5 in q1-q2 & pace in q5-q5
+
+RULE: 83/165 = 50.3% of resolved +-7 races (one-sided p 0.500) on 69 days
+   bracket 7/7, cost 0.5 pts: mean -0.46 points a trade, total -76
+   bracket 7/7, cost 2.16 pts: mean -2.12 points a trade, total -349
+   bracket 10/10, cost 0.5 pts: mean -0.11 points a trade, total -18
+   bracket 10/10, cost 2.16 pts: mean -1.77 points a trade, total -292
+   bracket 15/10, cost 0.5 pts: mean -0.39 points a trade, total -65
+   bracket 15/10, cost 2.16 pts: mean -2.05 points a trade, total -339
+   by month: 2025-07 44%/25, 2025-08 53%/36, 2025-09 50%/34, 2025-10 58%/31, 2025-11 36%/11, 2025-12 50%/28
+   by side: sell 48% of 29, buy 51% of 136
+   trades on Databento's degraded days: 3
+   -> no pass
+
+mirror: 82/165 = 49.7% of resolved +-7 races (one-sided p 0.562) on 69 days
+
+C2 alone: 180/360 = 50.0% of resolved +-7 races (one-sided p 0.521) on 120 days

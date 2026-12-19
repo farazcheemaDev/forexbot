@@ -1,0 +1,55 @@
+backtest/his_goldmine45.py - 4332 candidates, 58 sittings (picks LEARN 34, CHECK 24); 186 conditions, combinations up to 5; rules with >= 5 LEARN picks scored: 441,126 (6 s)
+
+TOP 20 (picked on LEARN)
+  rule                                                                                                                  LEARN        CHECK
+  trend4h low & mom3 mid & ema50_5m mid & sh-900 mid & sh-3 high                                                   5/9     56%   0/14     0%
+  trend4h low & mom3 mid & rsi14_5m mid & sh-900 mid & sh-3 high                                                   5/9     56%   0/14     0%
+  trend4h low & mom3 mid & ema50_5m mid & sh-3600 mid & sh-3 high                                                  5/10    50%   0/18     0%
+  trend4h low & tod mid & rsi2_5m mid & sh-3600 mid & sh-3 high                                                    6/13    46%   0/14     0%
+  trend4h low & mom3 mid & rsi14_5m mid & sh-3 high & f_ag_1m yes                                                  5/11    45%   0/23     0%
+  trend4h low & mom3 mid & ema50_5m mid & sh-900 mid & f_ag_1m yes                                                 5/11    45%   0/23     0%
+  trend4h low & mom3 mid & rsi2_5m mid & macd_15m mid & sh-3 high                                                  5/11    45%   0/6      0%
+  trend4h low & rng1 mid & sh-3600 mid & sh-900 mid & sh-3 high                                                    5/11    45%   1/8     12%
+  trend4h low & rng1 mid & last3 low & sh-3600 mid & sh-900 mid                                                    5/11    45%   1/8     12%
+  trend4h low & last3 low & tod mid & rsi2_5m mid & sh-3600 mid                                                    5/12    42%   0/14     0%
+  trend4h low & mom3 mid & ema50_5m mid & sh-3 high & f_ag_1m yes                                                  5/12    42%   0/24     0%
+  trend4h low & mom3 mid & rsi14_5m mid & sh-900 mid & f_ag_1m yes                                                 5/12    42%   0/23     0%
+  trend4h low & ema50_5m mid & sh-3600 mid & sh-900 mid & sh-3 high                                                5/12    42%   1/17     6%
+  tod mid & rsi2_5m mid & sh-3600 mid & f_ag_1m yes & f_up_15m yes                                                 5/13    38%   0/6      0%
+  trend4h low & mom3 mid & ema50_5m mid & sh-3600 mid & sh-900 mid                                                 5/13    38%   0/22     0%
+  trend4h low & mom3 mid & rsi14_5m mid & sh-3600 mid & sh-3 high                                                  5/13    38%   0/18     0%
+  trend4h low & mom3 mid & rsi14_5m mid & sh-3600 mid & sh-900 mid                                                 5/13    38%   0/22     0%
+  trend4h low & mom3 mid & ema50_1m mid & rsi2_5m mid & sh-3 high                                                  5/13    38%   0/18     0%
+  trend4h low & tod mid & rsi2_5m mid & sh-3 high & f_ag_1m yes                                                    5/14    36%   0/21     0%
+  trend4h low & mom3 mid & rsi14_1m mid & sh-3 high & f_ag_1m yes                                                  5/14    36%   0/27     0%
+  top-20 pooled CHECK pick share 0.9% (base 1.41%)
+
+NULL (100 searches with a random 'pick' per sitting): top-20 CHECK share median 0.4%, 95th pct 6.1%; real 0.9% -> p 0.41
+
+GOLD CHECK - the top 20 as market rules on 221 days (his sittings out): +-7 race of their firings, first / second half
+  trend4h low & mom3 mid & ema50_5m mid & sh-900 mid & sh-3 high                                                 n   424/475    49.1% /  48.6%
+  trend4h low & mom3 mid & rsi14_5m mid & sh-900 mid & sh-3 high                                                 n   461/484    48.8% /  47.3%
+  trend4h low & mom3 mid & ema50_5m mid & sh-3600 mid & sh-3 high                                                n   556/686    44.2% /  51.3%
+  trend4h low & tod mid & rsi2_5m mid & sh-3600 mid & sh-3 high                                                  n   393/395    48.3% /  48.1%
+  trend4h low & mom3 mid & rsi14_5m mid & sh-3 high & f_ag_1m yes                                                n   779/869    46.2% /  51.3%
+  trend4h low & mom3 mid & ema50_5m mid & sh-900 mid & f_ag_1m yes                                               n   678/707    52.4% /  47.7%
+  trend4h low & mom3 mid & rsi2_5m mid & macd_15m mid & sh-3 high                                                n   410/463    51.2% /  50.1%
+  trend4h low & rng1 mid & sh-3600 mid & sh-900 mid & sh-3 high                                                  n   290/291    44.1% /  51.2%
+  trend4h low & rng1 mid & last3 low & sh-3600 mid & sh-900 mid                                                  n   259/271    42.5% /  47.6%
+  trend4h low & last3 low & tod mid & rsi2_5m mid & sh-3600 mid                                                  n   349/381    48.4% /  47.8%
+  trend4h low & mom3 mid & ema50_5m mid & sh-3 high & f_ag_1m yes                                                n   735/837    46.9% /  52.6%
+  trend4h low & mom3 mid & rsi14_5m mid & sh-900 mid & f_ag_1m yes                                               n   728/714    50.0% /  48.9%
+  trend4h low & ema50_5m mid & sh-3600 mid & sh-900 mid & sh-3 high                                              n   489/541    47.0% /  45.5%
+  tod mid & rsi2_5m mid & sh-3600 mid & f_ag_1m yes & f_up_15m yes                                               n   214/161    49.5% /  52.8%
+  trend4h low & mom3 mid & ema50_5m mid & sh-3600 mid & sh-900 mid                                               n   617/733    48.6% /  45.3%
+  trend4h low & mom3 mid & rsi14_5m mid & sh-3600 mid & sh-3 high                                                n   711/793    46.1% /  52.0%
+  trend4h low & mom3 mid & rsi14_5m mid & sh-3600 mid & sh-900 mid                                               n   803/840    49.2% /  47.6%
+  trend4h low & mom3 mid & ema50_1m mid & rsi2_5m mid & sh-3 high                                                n   662/703    50.2% /  48.4%
+  trend4h low & tod mid & rsi2_5m mid & sh-3 high & f_ag_1m yes                                                  n   615/625    46.8% /  48.6%
+  trend4h low & mom3 mid & rsi14_1m mid & sh-3 high & f_ag_1m yes                                                n   778/763    47.2% /  51.8%
+
+  (42 s)
+  PREDICTIONS
+   F1 CHECK inside the null's 95% range -> RIGHT
+   F2 none of the top 20 >= 55% on both halves -> RIGHT
+   F3 no gold mine -> RIGHT

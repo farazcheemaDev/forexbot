@@ -1,0 +1,9 @@
+backtest/his_shortlist.py  registry 0411c4669aba (pinned)
+REFERENCE - IN SAMPLE (the trades the leads came from; NOT a test)
+trades scored: 59
+  L1 edge                 50 of 58 = 86% vs 55%                        p 0.000  Holm 0.000  in sample
+  L2 push after           +90 s +8.1 (t +3.5), before +1.9             p 0.001  Holm 0.003  in sample
+  L3 turn after exit      +120 s after close -6.5 (t -2.4)             p 0.010  Holm 0.041  in sample
+  L4 click delay 5-24 s   27 of 59 (base 33%)                          p 0.032  Holm 0.095  in sample
+  L5 re-join 30-59 s      10 of 12 with the move                       p 0.042  Holm 0.095  in sample
+  L6 busy last 10 s       log ratio -0.02 (t -0.6)                     p 0.711  Holm 0.711  in sample

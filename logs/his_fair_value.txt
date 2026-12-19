@@ -1,0 +1,13 @@
+backtest/his_fair_value.py, 2026-11-26 23:22 UTC; 30 windows with NQ and QQQ
+
+A. HIS SIDE vs THE SCREEN (the second before his click, |signal| >= 1 NQ point)
+   B basis              calls  11  his side agrees   6 ( 54.5%)  p 1.000  Holm 1.000
+   C components ahead   calls  36  his side agrees  23 ( 63.9%)  p 0.132  Holm 0.265
+
+B. THE SCREEN AS A RULE at every 15th second of the windows (>= 60 s from his clicks), +-7 race on NQ, 10 min
+   B basis              n   924  won  50.8%
+   C components ahead   n  2996  won  51.9%
+
+PREDICTIONS
+  F1 his side 35-65%, none Holm < 0.05 -> RIGHT
+  F2 each rule 45-56% of races -> RIGHT

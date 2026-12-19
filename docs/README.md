@@ -7,6 +7,15 @@ verified. Everything else here is either a rule, a research note, or a dated sna
 **New session? [`CLAUDE.md`](../CLAUDE.md) first** - the short version of the rules and the traps, and the only file you
 must not skip - then STATUS, then the rest in the order below.
 
+## 0. The three areas (start from the one you need)
+
+| area | map | the detail |
+|---|---|---|
+| **Crypto bots and research** (Bitget / Binance perps) | [29 - Crypto](29-crypto.md) | STATUS, docs 01, 10-17, 20-22, 24-27, doc 02 |
+| **Forex, indices and gold research** (Exness / MT5, HistData, Databento) | [28 - Forex and indices](28-forex-and-indices.md) | doc 18, doc 02, `backtest/fx_*`, `ndx_*`, `nq_*`, `gold_*` |
+| **The NASDAQ trader case** (reverse-engineering one discretionary scalper) | [23 - The NASDAQ trader](23-his-strategy.md) | lab notebook [`strategy_analysis/his_strategy.md`](../strategy_analysis/his_strategy.md) s1-s232, `backtest/his_*` |
+| Outside research | [`reports/`](../reports/) | web research reports (e.g. NQ scalping and trader cloning, 2026-12-19) |
+
 ## 1. Start here, in this order
 
 | # | Document | What's in it |

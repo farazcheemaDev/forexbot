@@ -1,0 +1,445 @@
+backtest/his_chart_link.py - 57 of 59 trades with both charts; 1140 same-sitting control moments
+
+A. EACH READING vs HIS SIDE (calls only; control = the same side at nearby moments of the same sitting)
+   reading                                his side agrees  controls      p  Holm  | rule at controls: +-7 race
+   A1 4h trend (close vs EMA20)           26 of 57 =  46%      46%   1.000  1.00  |  48.4% of 920
+   A2 4h EMA20 slope                      27 of 57 =  47%      47%   1.000  1.00  |  53.2% of 920
+   A3 4h last candle colour               24 of 57 =  42%      41%   0.894  1.00  |  51.1% of 920
+   A4 4h forming candle so far            25 of 57 =  44%      47%   0.692  1.00  |  51.5% of 916
+   A5 4h RSI vs 50                        26 of 57 =  46%      45%   1.000  1.00  |  47.8% of 920
+   A6 4h nearest swing level (fade)       24 of 49 =  49%      51%   0.887  1.00  |  50.6% of 820
+   A7 4h structure break                  13 of 26 =  50%      52%   1.000  1.00  |  57.3% of 415
+   D1 vs yesterday's close                33 of 57 =  58%      59%   0.894  1.00  |  57.0% of 920
+   D2 yesterday's candle colour           25 of 57 =  44%      44%   1.000  1.00  |  46.4% of 920
+   D3 yesterday's high/low (fade)         16 of 30 =  53%      47%   0.584  1.00  |  52.5% of 484
+   D4 beyond yesterday's high/low         14 of 27 =  52%      54%   0.850  1.00  |  56.0% of 436
+   D5 today so far                        27 of 57 =  47%      48%   1.000  1.00  |  50.8% of 920
+   B1 1m 15-min momentum                  32 of 57 =  56%      53%   0.693  1.00  |  52.8% of 917
+   B2 1m 60-min momentum                  29 of 57 =  51%      55%   0.596  1.00  |  49.6% of 920
+   B3 1m EMA9 vs EMA21                    30 of 57 =  53%      55%   0.791  1.00  |  51.5% of 920
+   B4 1m RSI vs 50                        33 of 57 =  58%      55%   0.691  1.00  |  54.6% of 920
+   B5 1m RSI extreme (fade)                3 of 5  =  60%      43%   0.657  1.00  |  38.9% of 108
+   B6 1m vs VWAP                          27 of 57 =  47%      45%   0.791  1.00  |  50.2% of 920
+   B7 1m nearest swing level (fade)       17 of 46 =  37%      47%   0.187  1.00  |  48.6% of 769
+   B8 1m structure break                  12 of 25 =  48%      54%   0.552  1.00  |  56.5% of 370
+   C1 4h trend + 1m pullback -> 4h way    13 of 32 =  41%      42%   1.000  1.00  |  45.2% of 436
+   C2 4h trend + 1m with it               13 of 25 =  52%      49%   0.843  1.00  |  50.9% of 481
+   C3 at a 4h level, 1m into it -> fade    3 of 10 =  30%      45%   0.528  1.00  |  49.0% of 247
+   C4 1m broke a 4h level -> follow        7 of 11 =  64%      51%   0.550  1.00  |  56.8% of 169
+   C5 forming 4h + 1m agree               18 of 36 =  50%      50%   1.000  1.00  |  53.1% of 610
+   C6 forming 4h vs 1m -> 4h way           7 of 21 =  33%      40%   0.658  1.00  |  48.2% of 303
+
+B. THE TWO CHARTS TOGETHER: 4h trend x 1m 15-min momentum
+   cell                         his trades  buys sells  his race won  controls here  buy race at controls  his side at controls
+   4h UP, 1m up                         13     7     6         7.0/9            25%                 48.5%                 55.3%
+   4h UP, 1m down                       17     6    11       15.0/15            27%                 40.6%                 59.1%
+   4h DOWN, 1m up                       15     8     7       12.0/14            21%                 48.4%                 52.7%
+   4h DOWN, 1m down                     12     6     6         5.0/8            27%                 46.7%                 47.2%
+   charts AGREE: his race 12/17; charts DISAGREE: 27/29; Fisher p 0.083
+   his side at control moments: AGREE 51.1% of 481, DISAGREE 56.4% of 436
+
+C. HIS SIDE vs THE TWO CHARTS (does he go with the 4h, with the 1m, or against?)
+   4h trend vs 1m 15-min      both agree, he AGAINST: 12  both agree, he WITH: 13  split, he with 1m: 19  split, he with 4h: 13
+   forming 4h vs 1m 15-min    both agree, he AGAINST: 18  both agree, he WITH: 18  split, he with 1m: 14  split, he with 4h: 7
+   4h trend vs 1m EMAs        both agree, he AGAINST: 13  both agree, he WITH: 12  split, he with 1m: 18  split, he with 4h: 14
+
+D. ONE SHEET PER TRADE (points; + distance = room; levels: 4h swing, yesterday, 1m swing in the last 2 h)
+
+   2026-01-16 15:45:05 UTC SELL price 25486.7  race WON  banked +7.00  (main)
+     4h : trend UP (close 25695 vs EMA20 25644), slope +, last candle green, forming down from 25695, RSI 53, ATR 134
+          resistance 25544 (+57), support 25461 (+26), last swing high/low 25812 / 25540
+     day: yesterday O 25458 H 25812 L 25422 C 25567 (green); price vs y-close -80, to y-high +325, from y-low +65; today so far -97
+     1m : 15-min -44.4, 60-min -197.4, EMA9<EMA21, RSI 37, vs VWAP -167.8, 1m res 25591 / sup nan
+     link: 4h trend + 1m pullback, at a 4h level, 1m into it
+
+   2026-01-19 14:54:21 UTC BUY  price 25147.4  race WON  banked +48.00  (main)
+     4h : trend DOWN (close 25199 vs EMA20 25498), slope -, last candle red, forming down from 25199, RSI 33, ATR 138
+          resistance 25664 (+516), support nan (+nan), last swing high/low 25754 / 25456
+     day: yesterday O 25583 H 25754 L 25456 C 25547 (red); price vs y-close -400, to y-high +607, from y-low -309; today so far -186
+     1m : 15-min +22.1, 60-min -50.2, EMA9>EMA21, RSI 57, vs VWAP -87.9, 1m res 25167 / sup 25119
+     link: 4h trend + 1m pullback
+
+   2026-01-21 14:52:45 UTC BUY  price 25134.4  race WON  banked +13.75  (main)
+     4h : trend DOWN (close 24964 vs EMA20 25228), slope -, last candle red, forming up from 24965, RSI 34, ATR 143
+          resistance 25305 (+170), support 25108 (+27), last swing high/low 25305 / 24968
+     day: yesterday O 25265 H 25311 L 24968 C 25018 (red); price vs y-close +116, to y-high +177, from y-low +166; today so far +114
+     1m : 15-min +97.6, 60-min +181.9, EMA9>EMA21, RSI 64, vs VWAP +92.2, 1m res nan / sup 25059
+     link: 4h trend + 1m pullback, 1m broke a 4h level
+
+   2026-01-26 15:19:54 UTC BUY  price 25746.2  race WON  banked +5.00  (main)
+     4h : trend UP (close 25578 vs EMA20 25495), slope +, last candle red, forming up from 25578, RSI 56, ATR 155
+          resistance 25754 (+8), support 25706 (+40), last swing high/low 25728 / 25270
+     day: yesterday O 25498 H 25728 L 25423 C 25566 (green); price vs y-close +180, to y-high -18, from y-low +323; today so far +360
+     1m : 15-min +20.3, 60-min +133.2, EMA9>EMA21, RSI 64, vs VWAP +191.1, 1m res nan / sup 25719
+     link: 4h trend + 1m with it, at a 4h level, 1m into it, 1m broke a 4h level
+
+   2026-02-04 13:54:41 UTC BUY  price 25276.3  race ?  banked -7.50  (main)
+     4h : trend DOWN (close 25317 vs EMA20 25558), slope -, last candle red, forming down from 25317, RSI 39, ATR 191
+          resistance 25528 (+251), support 25270 (+6), last swing high/low 25935 / 25127
+     day: yesterday O 25790 H 25935 L 25127 C 25329 (red); price vs y-close -53, to y-high +659, from y-low +149; today so far -22
+     1m : 15-min -19.2, 60-min -34.9, EMA9<EMA21, RSI 42, vs VWAP -62.6, 1m res 25307 / sup nan
+     link: 4h trend + 1m with it, at a 4h level, 1m into it
+
+   2026-02-11 15:14:14 UTC BUY  price 25082.6  race WON  banked +14.00  (main)
+     4h : trend UP (close 25177 vs EMA20 25159), slope +, last candle red, forming down from 25178, RSI 51, ATR 171
+          resistance 25274 (+192), support 24884 (+199), last swing high/low 25375 / 25127
+     day: yesterday O 25297 H 25375 L 25127 C 25185 (red); price vs y-close -103, to y-high +293, from y-low -44; today so far -105
+     1m : 15-min -144.1, 60-min -267.9, EMA9<EMA21, RSI 19, vs VWAP -156.7, 1m res 25191 / sup nan
+     link: 4h trend + 1m pullback, 1m broke a 4h level
+
+   2026-02-17 18:58:50 UTC SELL price 24800.4  race WON  banked +7.25  (main)
+     4h : trend DOWN (close 24703 vs EMA20 24754), slope -, last candle green, forming up from 24702, RSI 45, ATR 174
+          resistance 24862 (+62), support 24696 (+105), last swing high/low 24862 / 24612
+     day: yesterday O 24734 H 24862 L 24612 C 24687 (red); price vs y-close +114, to y-high +62, from y-low +188; today so far +99
+     1m : 15-min +31.3, 60-min +183.0, EMA9>EMA21, RSI 64, vs VWAP +206.2, 1m res nan / sup 24755
+     link: 4h trend + 1m pullback
+
+   2026-02-17 18:59:11 UTC SELL price 24783.9  race WON  banked +4.50  (main)
+     4h : trend DOWN (close 24703 vs EMA20 24754), slope -, last candle green, forming up from 24702, RSI 45, ATR 174
+          resistance 24862 (+78), support 24696 (+88), last swing high/low 24862 / 24612
+     day: yesterday O 24734 H 24862 L 24612 C 24687 (red); price vs y-close +97, to y-high +78, from y-low +172; today so far +83
+     1m : 15-min +6.6, 60-min +166.0, EMA9>EMA21, RSI 57, vs VWAP +189.5, 1m res 24795 / sup 24755
+     link: 4h trend + 1m pullback
+
+   2026-02-20 15:01:48 UTC BUY  price 24874.6  race LOST  banked +1.25  (main)
+     4h : trend DOWN (close 24778 vs EMA20 24823), slope +, last candle red, forming up from 24777, RSI 47, ATR 150
+          resistance 24928 (+54), support 24697 (+177), last swing high/low 24994 / 24690
+     day: yesterday O 24888 H 24994 L 24690 C 24781 (red); price vs y-close +93, to y-high +119, from y-low +185; today so far +87
+     1m : 15-min -6.7, 60-min +161.6, EMA9>EMA21, RSI 67, vs VWAP +64.3, 1m res 24896 / sup 24802
+     link: 4h trend + 1m with it
+
+   2026-02-20 15:02:15 UTC SELL price 25009.4  race WON  banked +19.50  (main)
+     4h : trend DOWN (close 24778 vs EMA20 24823), slope +, last candle red, forming up from 24777, RSI 47, ATR 150
+          resistance 25073 (+63), support 24989 (+20), last swing high/low 24994 / 24690
+     day: yesterday O 24888 H 24994 L 24690 C 24781 (red); price vs y-close +228, to y-high -16, from y-low +320; today so far +222
+     1m : 15-min +110.4, 60-min +293.4, EMA9>EMA21, RSI 81, vs VWAP +197.2, 1m res nan / sup 24802
+     link: 4h trend + 1m pullback, 1m broke a 4h level
+
+   2026-02-24 13:32:10 UTC SELL price 24825.7  race ?  banked +7.00  (main)
+     4h : trend DOWN (close 24778 vs EMA20 24820), slope -, last candle green, forming up from 24779, RSI 47, ATR 153
+          resistance 24831 (+6), support 24697 (+128), last swing high/low 24997 / 24626
+     day: yesterday O 25001 H 25016 L 24626 C 24744 (red); price vs y-close +82, to y-high +190, from y-low +200; today so far +71
+     1m : 15-min +34.8, 60-min +23.8, EMA9>EMA21, RSI 69, vs VWAP +36.6, 1m res 24844 / sup 24822
+     link: 4h trend + 1m pullback, at a 4h level, 1m into it
+
+   2026-02-25 18:51:18 UTC BUY  price 25315.2  race ?  banked +3.00  (main)
+     4h : trend UP (close 25280 vs EMA20 24951), slope +, last candle green, forming up from 25281, RSI 69, ATR 150
+          resistance 25353 (+38), support 24697 (+618), last swing high/low 24997 / 24656
+     day: yesterday O 24755 H 25040 L 24656 C 24977 (green); price vs y-close +338, to y-high -276, from y-low +659; today so far +335
+     1m : 15-min +13.4, 60-min +7.3, EMA9>EMA21, RSI 63, vs VWAP +182.6, 1m res 25318 / sup 25306
+     link: 4h trend + 1m with it
+
+   2026-02-27 19:15:09 UTC BUY  price 24878.6  race WON  banked +3.50  (main)
+     4h : trend DOWN (close 24937 vs EMA20 25029), slope -, last candle green, forming down from 24937, RSI 47, ATR 163
+          resistance 24994 (+115), support 24829 (+49), last swing high/low 25382 / 24829
+     day: yesterday O 25352 H 25385 L 24829 C 24996 (red); price vs y-close -117, to y-high +506, from y-low +49; today so far -105
+     1m : 15-min +7.0, 60-min -3.8, EMA9<EMA21, RSI 47, vs VWAP -37.7, 1m res 24883 / sup 24870
+     link: 4h trend + 1m pullback
+
+   2026-03-02 19:02:40 UTC BUY  price 24954.7  race WON  banked +5.25  (main)
+     4h : trend UP (close 25009 vs EMA20 24905), slope -, last candle green, forming down from 25009, RSI 53, ATR 193
+          resistance 24994 (+39), support 24829 (+125), last swing high/low 25065 / 24455
+     day: yesterday O 24984 H 25065 L 24750 C 24914 (red); price vs y-close +41, to y-high +111, from y-low +205; today so far +317
+     1m : 15-min -22.4, 60-min -89.0, EMA9<EMA21, RSI 37, vs VWAP +194.6, 1m res 25003 / sup nan
+     link: 4h trend + 1m pullback
+
+   2026-03-03 21:02:10 UTC SELL price 24729.6  race WON  banked +8.00  (main)
+     4h : trend DOWN (close 24740 vs EMA20 24810), slope -, last candle green, forming down from 24739, RSI 46, ATR 211
+          resistance 24994 (+264), support 24697 (+32), last swing high/low 25078 / 24455
+     day: yesterday O 24638 H 25078 L 24455 C 24976 (green); price vs y-close -246, to y-high +349, from y-low +275; today so far -254
+     1m : 15-min -18.1, 60-min -71.9, EMA9<EMA21, RSI 45, vs VWAP +119.7, 1m res 24746 / sup 24728
+     link: 4h trend + 1m with it, at a 4h level, 1m into it
+
+   2026-03-06 11:54:33 UTC SELL price 24857.0  race ?  banked +15.50  (main)
+     4h : trend UP (close 25059 vs EMA20 24972), slope +, last candle red, forming down from 25059, RSI 55, ATR 194
+          resistance 24997 (+140), support 24829 (+28), last swing high/low 25196 / 24760
+     day: yesterday O 25152 H 25230 L 24760 C 24999 (red); price vs y-close -142, to y-high +373, from y-low +97; today so far -147
+     1m : 15-min -40.6, 60-min -72.5, EMA9<EMA21, RSI 35, vs VWAP -162.3, 1m res 24880 / sup 24845
+     link: 4h trend + 1m pullback, at a 4h level, 1m into it
+
+   2026-03-16 17:04:28 UTC BUY  price 24707.5  race WON  banked +16.25  (main)
+     4h : trend UP (close 24687 vs EMA20 24650), slope -, last candle green, forming up from 24687, RSI 50, ATR 192
+          resistance 24806 (+98), support 24698 (+9), last swing high/low 24806 / 24289
+     day: yesterday O 24568 H 24806 L 24344 C 24354 (red); price vs y-close +354, to y-high +98, from y-low +364; today so far +417
+     1m : 15-min +26.0, 60-min +13.0, EMA9>EMA21, RSI 56, vs VWAP +107.7, 1m res 24710 / sup 24681
+     link: 4h trend + 1m with it, 1m broke a 4h level
+
+   2026-03-31 19:58:14 UTC BUY  price 23746.6  race LOST  banked +9.00  (main)
+     4h : trend UP (close 23613 vs EMA20 23399), slope -, last candle green, forming up from 23614, RSI 53, ATR 236
+          resistance 23799 (+53), support 23590 (+157), last swing high/low 23406 / 22802
+     day: yesterday O 23011 H 23406 L 22861 C 22942 (red); price vs y-close +804, to y-high -341, from y-low +886; today so far +787
+     1m : 15-min +9.0, 60-min +53.2, EMA9<EMA21, RSI 51, vs VWAP +431.4, 1m res 23747 / sup 23729
+     link: 4h trend + 1m with it, at a 4h level, 1m into it
+
+   2026-04-02 15:10:35 UTC BUY  price 24002.7  race WON  banked +14.50  (main)
+     4h : trend DOWN (close 23566 vs EMA20 23690), slope -, last candle red, forming up from 23567, RSI 46, ATR 221
+          resistance 24188 (+185), support 23951 (+52), last swing high/low 24188 / 22802
+     day: yesterday O 23731 H 24188 L 23722 C 24027 (green); price vs y-close -24, to y-high +185, from y-low +281; today so far -22
+     1m : 15-min +23.6, 60-min +232.5, EMA9>EMA21, RSI 56, vs VWAP +242.7, 1m res 24014 / sup 23962
+     link: 4h trend + 1m pullback
+
+   2026-04-02 15:11:16 UTC BUY  price 24024.8  race LOST  banked +6.25  (main)
+     4h : trend DOWN (close 23566 vs EMA20 23690), slope -, last candle red, forming up from 23567, RSI 46, ATR 221
+          resistance 24188 (+163), support 23951 (+74), last swing high/low 24188 / 22802
+     day: yesterday O 23731 H 24188 L 23722 C 24027 (green); price vs y-close -2, to y-high +163, from y-low +303; today so far -0
+     1m : 15-min +14.6, 60-min +258.7, EMA9>EMA21, RSI 59, vs VWAP +264.1, 1m res 24041 / sup 23962
+     link: 4h trend + 1m pullback
+
+   2026-04-06 15:38:36 UTC BUY  price 24118.4  race WON  banked +12.50  (main)
+     4h : trend UP (close 24156 vs EMA20 23943), slope +, last candle red, forming down from 24156, RSI 60, ATR 189
+          resistance 24188 (+69), support 23951 (+168), last swing high/low 24084 / 23833
+     day: yesterday O 24048 H 24097 L 23950 C 23974 (red); price vs y-close +144, to y-high -21, from y-low +169; today so far +186
+     1m : 15-min -38.6, 60-min -80.3, EMA9<EMA21, RSI 40, vs VWAP +3.4, 1m res 24146 / sup 24117
+     link: 4h trend + 1m pullback, at a 4h level, 1m into it
+
+   2026-04-06 15:44:39 UTC SELL price 24136.0  race WON  banked +7.00  (main)
+     4h : trend UP (close 24156 vs EMA20 23943), slope +, last candle red, forming down from 24156, RSI 60, ATR 189
+          resistance 24188 (+52), support 23951 (+185), last swing high/low 24084 / 23833
+     day: yesterday O 24048 H 24097 L 23950 C 23974 (red); price vs y-close +162, to y-high -39, from y-low +186; today so far +203
+     1m : 15-min +0.5, 60-min -37.8, EMA9<EMA21, RSI 50, vs VWAP +20.8, 1m res 24146 / sup 24129
+     link: 4h trend + 1m with it
+
+   2026-04-28 16:16:15 UTC BUY  price 26947.7  race WON  banked +6.25  (main)
+     4h : trend DOWN (close 27038 vs EMA20 27140), slope +, last candle red, forming down from 27038, RSI 49, ATR 155
+          resistance 27019 (+71), support 26559 (+389), last swing high/low 27400 / 27184
+     day: yesterday O 27285 H 27427 L 27184 C 27305 (green); price vs y-close -357, to y-high +480, from y-low -236; today so far -364
+     1m : 15-min +8.4, 60-min -14.9, EMA9>EMA21, RSI 51, vs VWAP -157.2, 1m res 26966 / sup 26945
+     link: 4h trend + 1m pullback
+
+   2026-05-05 15:03:41 UTC BUY  price 28003.3  race WON  banked +24.50  (main)
+     4h : trend UP (close 27876 vs EMA20 27620), slope +, last candle green, forming up from 27876, RSI 65, ATR 161
+          resistance nan (+nan), support 27518 (+485), last swing high/low 27867 / 27518
+     day: yesterday O 27794 H 27867 L 27518 C 27645 (red); price vs y-close +359, to y-high -136, from y-low +485; today so far +336
+     1m : 15-min +18.6, 60-min +12.7, EMA9<EMA21, RSI 51, vs VWAP +163.7, 1m res 28005 / sup 27990
+     link: 4h trend + 1m with it
+
+   2026-05-07 15:07:11 UTC SELL price 28761.8  race WON  banked +1.00  (main)
+     4h : trend UP (close 28663 vs EMA20 28217), slope +, last candle green, forming up from 28663, RSI 79, ATR 156
+          resistance nan (+nan), support 27518 (+1244), last swing high/low 28704 / 27518
+     day: yesterday O 28162 H 28704 L 28151 C 28619 (green); price vs y-close +143, to y-high -57, from y-low +611; today so far +195
+     1m : 15-min -47.9, 60-min +29.2, EMA9<EMA21, RSI 33, vs VWAP +109.7, 1m res 28765 / sup 28732
+     link: 4h trend + 1m pullback
+
+   2026-05-07 15:13:06 UTC SELL price 28776.3  race WON  banked +4.50  (main)
+     4h : trend UP (close 28663 vs EMA20 28217), slope +, last candle green, forming up from 28663, RSI 79, ATR 156
+          resistance nan (+nan), support 27518 (+1258), last swing high/low 28704 / 27518
+     day: yesterday O 28162 H 28704 L 28151 C 28619 (green); price vs y-close +158, to y-high -72, from y-low +626; today so far +210
+     1m : 15-min -59.6, 60-min +30.8, EMA9<EMA21, RSI 41, vs VWAP +122.4, 1m res 28803 / sup 28768
+     link: 4h trend + 1m pullback
+
+   2026-06-05 15:02:16 UTC BUY  price 29803.0  race WON  banked +8.00  (main)
+     4h : trend DOWN (close 30048 vs EMA20 30358), slope -, last candle red, forming down from 30048, RSI 37, ATR 194
+          resistance 29948 (+145), support 29727 (+76), last swing high/low 30595 / 30408
+     day: yesterday O 30447 H 30595 L 30145 C 30394 (red); price vs y-close -591, to y-high +792, from y-low -342; today so far -592
+     1m : 15-min -30.7, 60-min +25.6, EMA9<EMA21, RSI 40, vs VWAP -257.6, 1m res 29823 / sup 29800
+     link: 4h trend + 1m with it
+
+   2026-06-05 15:04:00 UTC BUY  price 29795.5  race WON  banked +8.25  (main)
+     4h : trend DOWN (close 30048 vs EMA20 30358), slope -, last candle red, forming down from 30048, RSI 37, ATR 194
+          resistance 29948 (+152), support 29727 (+68), last swing high/low 30595 / 30408
+     day: yesterday O 30447 H 30595 L 30145 C 30394 (red); price vs y-close -598, to y-high +800, from y-low -349; today so far -599
+     1m : 15-min -15.8, 60-min -7.1, EMA9<EMA21, RSI 39, vs VWAP -263.8, 1m res 29823 / sup 29795
+     link: 4h trend + 1m with it
+
+   2026-06-05 15:04:39 UTC SELL price 29795.5  race LOST  banked +14.50  (main)
+     4h : trend DOWN (close 30048 vs EMA20 30358), slope -, last candle red, forming down from 30048, RSI 37, ATR 194
+          resistance 29948 (+152), support 29727 (+68), last swing high/low 30595 / 30408
+     day: yesterday O 30447 H 30595 L 30145 C 30394 (red); price vs y-close -598, to y-high +800, from y-low -349; today so far -599
+     1m : 15-min -15.8, 60-min -7.1, EMA9<EMA21, RSI 39, vs VWAP -263.8, 1m res 29823 / sup 29795
+     link: 4h trend + 1m with it
+
+   2026-07-01 15:39:33 UTC SELL price 30085.7  race WON  banked +6.50  (main)
+     4h : trend UP (close 30049 vs EMA20 29890), slope +, last candle red, forming up from 30049, RSI 56, ATR 258
+          resistance 30325 (+239), support 29777 (+308), last swing high/low 30380 / 29777
+     day: yesterday O 29787 H 30380 L 29720 C 30281 (green); price vs y-close -195, to y-high +294, from y-low +366; today so far -205
+     1m : 15-min -20.0, 60-min +54.0, EMA9>EMA21, RSI 51, vs VWAP -3.9, 1m res 30087 / sup 30077
+     link: 4h trend + 1m pullback
+
+   2026-07-01 15:40:20 UTC SELL price 30080.1  race WON  banked +15.25  (main)
+     4h : trend UP (close 30049 vs EMA20 29890), slope +, last candle red, forming up from 30049, RSI 56, ATR 258
+          resistance 30325 (+245), support 29777 (+303), last swing high/low 30380 / 29777
+     day: yesterday O 29787 H 30380 L 29720 C 30281 (green); price vs y-close -201, to y-high +299, from y-low +360; today so far -210
+     1m : 15-min -4.6, 60-min +34.8, EMA9>EMA21, RSI 49, vs VWAP -9.5, 1m res 30087 / sup 30077
+     link: 4h trend + 1m pullback
+
+   2026-07-10 09:11:46 UTC BUY  price 29585.7  race ?  banked +4.25  (main)
+     4h : trend UP (close 29582 vs EMA20 29498), slope +, last candle red, forming up from 29582, RSI 53, ATR 225
+          resistance 29798 (+212), support 29479 (+106), last swing high/low 29798 / 28710
+     day: yesterday O 29222 H 29798 L 29201 C 29735 (green); price vs y-close -149, to y-high +212, from y-low +385; today so far -161
+     1m : 15-min -3.7, 60-min -14.0, EMA9<EMA21, RSI 53, vs VWAP -85.2, 1m res 29586 / sup 29572
+     link: 4h trend + 1m pullback
+
+   2026-07-10 16:18:29 UTC BUY  price 29820.3  race WON  banked +7.00  (main)
+     4h : trend UP (close 29609 vs EMA20 29508), slope +, last candle green, forming up from 29608, RSI 54, ATR 221
+          resistance 29890 (+70), support 29777 (+43), last swing high/low 29798 / 28710
+     day: yesterday O 29222 H 29798 L 29201 C 29735 (green); price vs y-close +85, to y-high -22, from y-low +619; today so far +74
+     1m : 15-min +40.2, 60-min +77.9, EMA9>EMA21, RSI 73, vs VWAP +140.3, 1m res nan / sup 29772
+     link: 4h trend + 1m with it, 1m broke a 4h level
+
+   2026-07-24 18:57:02 UTC SELL price 28181.9  race WON  banked +6.25  (main)
+     4h : trend DOWN (close 28357 vs EMA20 28719), slope -, last candle red, forming down from 28358, RSI 35, ATR 242
+          resistance 28877 (+695), support nan (+nan), last swing high/low 29201 / 28330
+     day: yesterday O 28983 H 29143 L 28294 C 28602 (red); price vs y-close -420, to y-high +961, from y-low -112; today so far -385
+     1m : 15-min +50.8, 60-min -166.0, EMA9<EMA21, RSI 51, vs VWAP -194.0, 1m res 28188 / sup 28150
+     link: 4h trend + 1m pullback
+
+   2026-08-07 16:59:59 UTC BUY  price 29648.9  race LOST  banked +8.75  (main)
+     4h : trend UP (close 29746 vs EMA20 29370), slope +, last candle green, forming down from 29747, RSI 66, ATR 219
+          resistance 29852 (+203), support 29360 (+289), last swing high/low 29587 / 29360
+     day: yesterday O 29467 H 29587 L 29142 C 29406 (red); price vs y-close +243, to y-high -62, from y-low +507; today so far +225
+     1m : 15-min +0.8, 60-min -60.5, EMA9<EMA21, RSI 47, vs VWAP +73.0, 1m res 29664 / sup 29643
+     link: 4h trend + 1m with it
+
+   2026-08-07 17:03:15 UTC SELL price 29651.0  race WON  banked +7.00  (main)
+     4h : trend UP (close 29643 vs EMA20 29396), slope +, last candle red, forming up from 29643, RSI 62, ATR 224
+          resistance 29852 (+201), support 29360 (+291), last swing high/low 29587 / 29360
+     day: yesterday O 29467 H 29587 L 29142 C 29406 (red); price vs y-close +245, to y-high -64, from y-low +509; today so far +228
+     1m : 15-min -13.5, 60-min -57.2, EMA9<EMA21, RSI 49, vs VWAP +74.6, 1m res 29664 / sup 29650
+     link: 4h trend + 1m pullback
+
+   2026-08-10 22:30:21 UTC SELL price 29659.2  race WON  banked +18.75  (main)
+     4h : trend UP (close 29675 vs EMA20 29565), slope +, last candle red, forming down from 29692, RSI 58, ATR 191
+          resistance 29770 (+111), support 29360 (+299), last swing high/low 29894 / 29360
+     day: yesterday O 29799 H 29894 L 29629 C 29675 (red); price vs y-close -16, to y-high +235, from y-low +30; today so far -32
+     1m : 15-min -14.8, 60-min -2.8, EMA9<EMA21, RSI 43, vs VWAP -15.3, 1m res 29663 / sup 29658
+     link: 4h trend + 1m pullback, at a 4h level, 1m into it
+
+   2026-09-14 18:14:37 UTC BUY  price 29298.2  race WON  banked -31.75  (main)
+     4h : trend UP (close 29280 vs EMA20 29240), slope -, last candle green, forming up from 29279, RSI 50, ATR 190
+          resistance 29507 (+209), support 29053 (+245), last swing high/low 29507 / 29045
+     day: yesterday O 29148 H 29507 L 29045 C 29401 (green); price vs y-close -103, to y-high +209, from y-low +254; today so far +180
+     1m : 15-min -11.5, 60-min +21.8, EMA9<EMA21, RSI 45, vs VWAP +271.8, 1m res 29306 / sup 29294
+     link: 4h trend + 1m pullback
+
+   2026-09-14 18:30:13 UTC BUY  price 29282.8  race WON  banked +5.25  (main)
+     4h : trend UP (close 29280 vs EMA20 29240), slope -, last candle green, forming up from 29279, RSI 50, ATR 190
+          resistance 29507 (+224), support 29053 (+230), last swing high/low 29507 / 29045
+     day: yesterday O 29148 H 29507 L 29045 C 29401 (green); price vs y-close -118, to y-high +224, from y-low +238; today so far +164
+     1m : 15-min -21.8, 60-min -18.0, EMA9<EMA21, RSI 36, vs VWAP +254.3, 1m res 29286 / sup 29263
+     link: 4h trend + 1m pullback
+
+   2026-09-14 18:38:07 UTC SELL price 29299.6  race WON  banked +2.50  (main)
+     4h : trend UP (close 29280 vs EMA20 29240), slope -, last candle green, forming up from 29279, RSI 50, ATR 190
+          resistance 29507 (+208), support 29053 (+247), last swing high/low 29507 / 29045
+     day: yesterday O 29148 H 29507 L 29045 C 29401 (green); price vs y-close -102, to y-high +208, from y-low +255; today so far +181
+     1m : 15-min +15.4, 60-min +2.0, EMA9>EMA21, RSI 59, vs VWAP +270.1, 1m res 29306 / sup 29294
+     link: 4h trend + 1m with it
+
+   2026-09-14 18:46:11 UTC SELL price 29291.2  race WON  banked +8.75  (main)
+     4h : trend UP (close 29280 vs EMA20 29240), slope -, last candle green, forming up from 29279, RSI 50, ATR 190
+          resistance 29507 (+216), support 29053 (+238), last swing high/low 29507 / 29045
+     day: yesterday O 29148 H 29507 L 29045 C 29401 (green); price vs y-close -110, to y-high +216, from y-low +246; today so far +173
+     1m : 15-min +4.8, 60-min -13.8, EMA9>EMA21, RSI 46, vs VWAP +260.9, 1m res 29297 / sup 29289
+     link: 4h trend + 1m with it
+
+   2026-09-14 18:49:02 UTC SELL price 29289.2  race WON  banked +6.75  (main)
+     4h : trend UP (close 29280 vs EMA20 29240), slope -, last candle green, forming up from 29279, RSI 50, ATR 190
+          resistance 29507 (+218), support 29053 (+236), last swing high/low 29507 / 29045
+     day: yesterday O 29148 H 29507 L 29045 C 29401 (green); price vs y-close -112, to y-high +218, from y-low +244; today so far +171
+     1m : 15-min -3.5, 60-min -23.5, EMA9<EMA21, RSI 47, vs VWAP +258.5, 1m res 29297 / sup 29289
+     link: 4h trend + 1m pullback
+
+   2026-09-14 19:00:16 UTC SELL price 29278.2  race WON  banked +8.75  (main)
+     4h : trend UP (close 29280 vs EMA20 29240), slope -, last candle green, forming down from 29279, RSI 50, ATR 190
+          resistance 29507 (+229), support 29053 (+225), last swing high/low 29507 / 29045
+     day: yesterday O 29148 H 29507 L 29045 C 29401 (green); price vs y-close -123, to y-high +229, from y-low +234; today so far +160
+     1m : 15-min -13.2, 60-min -24.5, EMA9<EMA21, RSI 38, vs VWAP +246.4, 1m res 29296 / sup 29278
+     link: 4h trend + 1m pullback
+
+   2026-09-14 19:02:30 UTC SELL price 29270.0  race WON  banked +17.25  (main)
+     4h : trend UP (close 29280 vs EMA20 29240), slope -, last candle green, forming down from 29279, RSI 50, ATR 190
+          resistance 29507 (+237), support 29053 (+217), last swing high/low 29507 / 29045
+     day: yesterday O 29148 H 29507 L 29045 C 29401 (green); price vs y-close -131, to y-high +237, from y-low +225; today so far +151
+     1m : 15-min -9.8, 60-min -34.2, EMA9<EMA21, RSI 31, vs VWAP +237.9, 1m res 29296 / sup 29260
+     link: 4h trend + 1m pullback
+
+   2026-10-08 17:08:12 UTC BUY  price 30731.2  race LOST  banked +2.75  (second)
+     4h : trend DOWN (close 30794 vs EMA20 31049), slope -, last candle red, forming down from 30793, RSI 40, ATR 167
+          resistance 30753 (+21), support 30440 (+291), last swing high/low 31260 / 30935
+     day: yesterday O 31300 H 31312 L 30935 C 31196 (red); price vs y-close -465, to y-high +581, from y-low -204; today so far -475
+     1m : 15-min -74.2, 60-min -240.5, EMA9<EMA21, RSI 33, vs VWAP -302.0, 1m res 30990 / sup nan
+     link: 4h trend + 1m with it, 1m broke a 4h level
+
+   2026-10-08 17:10:48 UTC SELL price 30738.7  race WON  banked +15.50  (main)
+     4h : trend DOWN (close 30794 vs EMA20 31049), slope -, last candle red, forming down from 30793, RSI 40, ATR 167
+          resistance 30753 (+14), support 30440 (+298), last swing high/low 31260 / 30935
+     day: yesterday O 31300 H 31312 L 30935 C 31196 (red); price vs y-close -458, to y-high +573, from y-low -196; today so far -467
+     1m : 15-min -64.8, 60-min -251.5, EMA9<EMA21, RSI 35, vs VWAP -292.1, 1m res 30990 / sup 30700
+     link: 4h trend + 1m with it, 1m broke a 4h level
+
+   2026-10-08 17:17:55 UTC BUY  price 30744.2  race WON  banked +5.50  (main)
+     4h : trend DOWN (close 30794 vs EMA20 31049), slope -, last candle red, forming down from 30793, RSI 40, ATR 167
+          resistance 30753 (+8), support 30440 (+304), last swing high/low 31260 / 30935
+     day: yesterday O 31300 H 31312 L 30935 C 31196 (red); price vs y-close -452, to y-high +568, from y-low -191; today so far -462
+     1m : 15-min +16.5, 60-min -239.0, EMA9<EMA21, RSI 40, vs VWAP -280.1, 1m res 30990 / sup 30703
+     link: 4h trend + 1m pullback, at a 4h level, 1m into it
+
+   2026-10-13 15:24:30 UTC SELL price 30517.8  race WON  banked +12.00  (main)
+     4h : trend DOWN (close 30471 vs EMA20 30784), slope -, last candle red, forming up from 30472, RSI 35, ATR 156
+          resistance 30679 (+161), support 30420 (+98), last swing high/low 31100 / 30420
+     day: yesterday O 30939 H 31100 L 30654 C 30687 (red); price vs y-close -169, to y-high +582, from y-low -136; today so far -175
+     1m : 15-min +4.0, 60-min -74.1, EMA9<EMA21, RSI 44, vs VWAP -6.4, 1m res 30531 / sup 30511
+     link: 4h trend + 1m pullback
+
+   2026-10-13 15:27:06 UTC SELL price 30487.8  race WON  banked +6.75  (main)
+     4h : trend DOWN (close 30471 vs EMA20 30784), slope -, last candle red, forming up from 30472, RSI 35, ATR 156
+          resistance 30511 (+24), support 30420 (+68), last swing high/low 31100 / 30420
+     day: yesterday O 30939 H 31100 L 30654 C 30687 (red); price vs y-close -199, to y-high +612, from y-low -166; today so far -205
+     1m : 15-min -28.5, 60-min -103.8, EMA9<EMA21, RSI 32, vs VWAP -36.3, 1m res 30531 / sup 30405
+     link: 4h trend + 1m with it, 1m broke a 4h level
+
+   2026-10-15 18:01:44 UTC BUY  price 29869.7  race ?  banked +5.75  (second)
+     4h : trend DOWN (close 29785 vs EMA20 30234), slope -, last candle green, forming up from 29785, RSI 30, ATR 211
+          resistance 30708 (+839), support nan (+nan), last swing high/low 30708 / 30405
+     day: yesterday O 30614 H 30708 L 29896 C 29958 (red); price vs y-close -88, to y-high +839, from y-low -26; today so far -98
+     1m : 15-min -26.7, 60-min +93.8, EMA9>EMA21, RSI 46, vs VWAP +173.4, 1m res 29894 / sup 29811
+     link: 4h trend + 1m with it, 1m broke a 4h level
+
+   2026-10-15 18:02:41 UTC SELL price 29855.9  race ?  banked +4.75  (second)
+     4h : trend DOWN (close 29785 vs EMA20 30234), slope -, last candle green, forming up from 29785, RSI 30, ATR 211
+          resistance 30708 (+853), support nan (+nan), last swing high/low 30708 / 30405
+     day: yesterday O 30614 H 30708 L 29896 C 29958 (red); price vs y-close -102, to y-high +853, from y-low -40; today so far -112
+     1m : 15-min -44.8, 60-min +76.8, EMA9<EMA21, RSI 39, vs VWAP +159.5, 1m res 29894 / sup 29811
+     link: 4h trend + 1m with it, 1m broke a 4h level
+
+   2026-10-15 18:04:06 UTC SELL price 29822.4  race ?  banked +6.75  (second)
+     4h : trend DOWN (close 29785 vs EMA20 30234), slope -, last candle green, forming up from 29785, RSI 30, ATR 211
+          resistance 30708 (+886), support nan (+nan), last swing high/low 30708 / 30405
+     day: yesterday O 30614 H 30708 L 29896 C 29958 (red); price vs y-close -135, to y-high +886, from y-low -73; today so far -145
+     1m : 15-min -71.2, 60-min +48.8, EMA9<EMA21, RSI 29, vs VWAP +125.8, 1m res 29824 / sup 29811
+     link: 4h trend + 1m with it
+
+   2026-11-03 14:38:26 UTC BUY  price 28197.3  race LOST  banked -2.00  (second)
+     4h : trend DOWN (close 28117 vs EMA20 28572), slope -, last candle green, forming up from 28116, RSI 29, ATR 224
+          resistance 28777 (+579), support 28108 (+89), last swing high/low 28777 / 27987
+     day: yesterday O 28533 H 28777 L 27987 C 28111 (red); price vs y-close +86, to y-high +579, from y-low +210; today so far +120
+     1m : 15-min +16.8, 60-min -42.2, EMA9>EMA21, RSI 54, vs VWAP +98.2, 1m res 28201 / sup 28194
+     link: 4h trend + 1m pullback
+
+   2026-11-03 14:38:41 UTC SELL price 28197.3  race WON  banked +17.00  (second)
+     4h : trend DOWN (close 28117 vs EMA20 28572), slope -, last candle green, forming up from 28116, RSI 29, ATR 224
+          resistance 28777 (+579), support 28108 (+89), last swing high/low 28777 / 27987
+     day: yesterday O 28533 H 28777 L 27987 C 28111 (red); price vs y-close +86, to y-high +579, from y-low +210; today so far +120
+     1m : 15-min +16.8, 60-min -42.2, EMA9>EMA21, RSI 54, vs VWAP +98.2, 1m res 28201 / sup 28194
+     link: 4h trend + 1m pullback
+
+   2026-11-12 09:38:38 UTC SELL price 28243.8  race ?  banked +13.00  (main)
+     4h : trend UP (close 28173 vs EMA20 27978), slope +, last candle green, forming up from 28172, RSI 56, ATR 288
+          resistance 28402 (+158), support 28108 (+136), last swing high/low 28615 / 28069
+     day: yesterday O 27810 H 28615 L 27766 C 28364 (green); price vs y-close -120, to y-high +372, from y-low +478; today so far +85
+     1m : 15-min +64.5, 60-min +89.5, EMA9>EMA21, RSI 70, vs VWAP +76.7, 1m res nan / sup 28155
+     link: 4h trend + 1m with it
+
+   2026-11-12 09:44:57 UTC SELL price 28227.8  race ?  banked +6.00  (main)
+     4h : trend UP (close 28173 vs EMA20 27978), slope +, last candle green, forming up from 28172, RSI 56, ATR 288
+          resistance 28402 (+174), support 28108 (+120), last swing high/low 28615 / 28069
+     day: yesterday O 27810 H 28615 L 27766 C 28364 (green); price vs y-close -136, to y-high +388, from y-low +462; today so far +69
+     1m : 15-min +29.8, 60-min +69.2, EMA9>EMA21, RSI 58, vs VWAP +60.5, 1m res 28237 / sup 28215
+     link: 4h trend + 1m with it
+
+   2026-11-12 10:00:57 UTC SELL price 28231.3  race ?  banked +5.50  (main)
+     4h : trend UP (close 28173 vs EMA20 27978), slope +, last candle green, forming up from 28172, RSI 56, ATR 288
+          resistance 28402 (+171), support 28108 (+123), last swing high/low 28615 / 28069
+     day: yesterday O 27810 H 28615 L 27766 C 28364 (green); price vs y-close -132, to y-high +384, from y-low +465; today so far +72
+     1m : 15-min +6.2, 60-min +58.7, EMA9>EMA21, RSI 57, vs VWAP +63.4, 1m res 28232 / sup 28215
+     link: 4h trend + 1m with it

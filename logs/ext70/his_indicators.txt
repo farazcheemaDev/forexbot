@@ -1,0 +1,77 @@
+backtest/his_indicators.py - his clicks 70 (race won 90%), controls for his side 2477, skipped moments (both sides) 4916
+
+A  RANK of his click's value among the same sitting's moments, for his side (> 0.5 = more his way at his click); sorted by p
+  ema50_5m   rank 0.42 (n 70)  p 0.006  Holm 0.167   median his -0.13  others -0.13
+  rsi14_5m   rank 0.42 (n 70)  p 0.006  Holm 0.167   median his -0.62  others -0.55
+  bb_5m      rank 0.44 (n 70)  p 0.015  Holm 0.386   median his -0.03  others +0.05
+  cci_5m     rank 0.45 (n 70)  p 0.021  Holm 0.514   median his -7.71  others +11.26
+  rsi2_5m    rank 0.42 (n 70)  p 0.024  Holm 0.554   median his +4.94  others +6.66
+  stoch_15m  rank 0.44 (n 70)  p 0.027  Holm 0.593   median his -10.18  others -10.96
+  roc_5m     rank 0.43 (n 70)  p 0.031  Holm 0.648   median his +0.00  others +0.30
+  ema_1m     rank 0.45 (n 70)  p 0.038  Holm 0.759   median his +0.06  others +0.06
+  stoch_5m   rank 0.45 (n 70)  p 0.077  Holm 1.000   median his +6.31  others +4.32
+  macd_5m    rank 0.45 (n 70)  p 0.092  Holm 1.000   median his -0.01  others +0.00
+  ema50_1m   rank 0.46 (n 70)  p 0.149  Holm 1.000   median his +0.39  others +0.32
+  rsi2_1m    rank 0.55 (n 70)  p 0.160  Holm 1.000   median his +8.27  others +3.05
+
+B / C  RACE WIN in the TOP third (indicator most his way) and BOTTOM third (most against), thirds from all days (322962 moment-sides, base 50.0%)
+  indicator  third  his n   his skipped n  skipped  all 1st  all 2nd
+  rsi14_1m   top       24   96%      1523    52.1%    49.3%    49.3%
+  rsi14_1m   bottom    19   89%      1523    47.9%    50.7%    50.7%
+  rsi2_1m    top       22   95%      1458    49.8%    49.5%    49.3%
+  rsi2_1m    bottom    16   94%      1458    50.2%    50.5%    50.7%
+  macd_1m    top       25   92%      1699    54.0%    50.0%    49.9%
+  macd_1m    bottom    24   92%      1699    46.0%    50.0%    50.1%
+  stoch_1m   top       28   93%      1742    52.3%    49.6%    49.2%
+  stoch_1m   bottom    24   88%      1742    47.7%    50.4%    50.8%
+  bb_1m      top       23   91%      1473    53.4%    49.6%    49.1%
+  bb_1m      bottom    21   86%      1473    46.6%    50.4%    50.9%
+  ema_1m     top       19  100%      1545    50.8%    49.2%    49.5%
+  ema_1m     bottom    16   88%      1545    49.2%    50.8%    50.5%
+  ema50_1m   top       22   95%      1520    50.9%    49.3%    49.5%
+  ema50_1m   bottom    18   89%      1520    49.1%    50.7%    50.5%
+  cci_1m     top       27   89%      1745    53.3%    49.6%    49.0%
+  cci_1m     bottom    28   86%      1745    46.7%    50.4%    51.0%
+  roc_1m     top       23   91%      1463    53.7%    49.9%    49.2%
+  roc_1m     bottom    21   90%      1463    46.3%    50.1%    50.8%
+  rsi14_5m   top       20   90%      1621    48.7%    49.3%    49.0%
+  rsi14_5m   bottom    28   93%      1621    51.3%    50.7%    51.0%
+  rsi2_5m    top       16   94%      1513    51.3%    49.4%    49.1%
+  rsi2_5m    bottom    15   87%      1513    48.7%    50.6%    50.9%
+  macd_5m    top       26   92%      1852    49.4%    50.0%    49.4%
+  macd_5m    bottom    31   84%      1852    50.6%    50.0%    50.6%
+  stoch_5m   top       24   92%      1700    50.3%    49.7%    49.1%
+  stoch_5m   bottom    26   88%      1700    49.7%    50.3%    50.9%
+  bb_5m      top       22   95%      1584    49.8%    49.6%    49.1%
+  bb_5m      bottom    22   86%      1584    50.2%    50.4%    50.9%
+  ema_5m     top       17   94%      1499    46.2%    49.3%    49.1%
+  ema_5m     bottom    24   92%      1499    53.8%    50.7%    50.9%
+  ema50_5m   top       18   89%      1570    47.8%    49.6%    49.3%
+  ema50_5m   bottom    28   93%      1570    52.2%    50.4%    50.7%
+  cci_5m     top       22   95%      1555    48.9%    49.6%    49.2%
+  cci_5m     bottom    22   86%      1555    51.1%    50.4%    50.8%
+  roc_5m     top       26   92%      1795    48.8%    49.5%    49.4%
+  roc_5m     bottom    29   86%      1795    51.2%    50.5%    50.6%
+  rsi14_15m  top       19   95%      1602    46.3%    49.5%    49.8%
+  rsi14_15m  bottom    23   91%      1602    53.7%    50.5%    50.2%
+  rsi2_15m   top       23   96%      1529    47.4%    49.3%    49.3%
+  rsi2_15m   bottom    23   87%      1529    52.6%    50.7%    50.7%
+  macd_15m   top       25   88%      1771    46.8%    49.3%    49.1%
+  macd_15m   bottom    29   90%      1771    53.2%    50.7%    50.9%
+  stoch_15m  top       18   94%      1635    47.6%    49.4%    49.3%
+  stoch_15m  bottom    28   93%      1635    52.4%    50.6%    50.7%
+  bb_15m     top       19   95%      1557    47.5%    49.4%    49.3%
+  bb_15m     bottom    24   92%      1557    52.5%    50.6%    50.7%
+  ema_15m    top       23   87%      1571    48.0%    49.7%    50.1%
+  ema_15m    bottom    22   91%      1571    52.0%    50.3%    49.9%
+  ema50_15m  top       23   91%      1837    48.6%    49.8%    49.8%
+  ema50_15m  bottom    27   89%      1837    51.4%    50.2%    50.2%
+  cci_15m    top       20   95%      1589    47.0%    49.1%    49.3%
+  cci_15m    bottom    26   92%      1589    53.0%    50.9%    50.7%
+  roc_15m    top       20   85%      1644    48.5%    49.6%    49.4%
+  roc_15m    bottom    26   92%      1644    51.5%    50.4%    50.6%
+
+  PREDICTIONS
+   I1 no indicator at Holm < 0.05 -> RIGHT
+   I2 skipped thirds 45-55% -> RIGHT
+   I3 all-days thirds 47-53% both halves -> RIGHT

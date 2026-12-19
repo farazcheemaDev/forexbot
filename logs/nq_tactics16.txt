@@ -1,0 +1,22 @@
+backtest/nq_tactics16.py - 703245 decisions (train 364511, val 129923, test 208811), 18 calls x 2 x 304 filters x 6 exits; R26 = 13.62 points
+  rules evaluated: 247223 in 187 s
+
+TRAIN best five (net, '2026 points' a trade):
+  +2.47 pts x 3060 (day t +6.94)  M1 FLIPPED & d_lo60 q2-q5 & vs_vwap q2-q4 & mom240 q4-q4 & abs_m1 q4-q4 | E3 +10 / 5m
+  +2.91 pts x 2878 (day t +6.86)  M1 FLIPPED & d_hi60 q3-q5 & d_lo60 q4-q5 & rsi q2-q2 & pos15 q1-q1 | E3 +10 / 5m
+  +2.45 pts x 3058 (day t +6.86)  CANDLE FLIPPED & d_lo60 q2-q5 & vs_vwap q2-q4 & mom240 q4-q4 & abs_m1 q4-q4 | E3 +10 / 5m
+  +5.29 pts x 436 (day t +6.85)  FADE60LVL & d_lo60 q1-q1 & vs_vwap q5-q5 & mom15 q1-q1 & vol5 q3-q5 | E3 +10 / 5m
+  +5.29 pts x 436 (day t +6.85)  VWAP & d_lo60 q1-q1 & vs_vwap q5-q5 & mom15 q1-q1 & vol5 q3-q5 | E3 +10 / 5m
+
+THE PICK: M1 FLIPPED & d_lo60 q4-q5 & d_yh q2-q5 & ext_age q1-q4 & pos15 <= p10 | E3 +10 / 5m
+  train: +3.060 pts a trade on 2060 (day t +6.24)
+  val  : +2.342 pts a trade on 723 (day t +2.30)
+  test : +0.058 pts a trade on 992 (day t +0.07)  by year 2022 +3.03 2023 -0.73 2024 -0.20 2025 -0.99 2026 -1.18
+         with the REAL 0.5-point cost of each test day: -0.133 pts (day t -0.16)
+  -> no pass
+
+  top 200 passing TEST (>= 200 trades, net > 0, day t >= 2): 0 = 0.0%   |   random rules: 11 of 4595 with >= 200 trades = 0.2%
+
+NULL (outcomes moved ~37 sessions from their features), identical search:
+  null 1: best train day t +5.49 (real +6.94); its pick on test -0.035 pts x 560 (t -0.02); top 200 passing test 0
+  null 2: best train day t +5.92 (real +6.94); its pick on test +0.854 pts x 170 (t +0.63); top 200 passing test 0

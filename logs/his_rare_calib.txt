@@ -1,0 +1,35 @@
+backtest/his_rare_calib.py - 5848 Exness moments, 5929 NQ moments, 5848 matched on 8 days
+
+(1) RACE OUTCOME agreement (both resolved): 95.2% of 5595
+    C2 side agreement (either side non-zero): 98.7%; both zero or equal on all moments 99.3%
+
+(2) CONDITIONS, moment by moment (Exness truth vs NQ truth):
+    d_y_high   agree  91.0%   true on Exness 40.2%  on NQ 31.2%   both true 31.2%
+    V10        agree  84.7%   true on Exness 59.3%  on NQ 59.5%   both true 51.8%
+    BIG5       agree  99.0%   true on Exness 36.3%  on NQ 37.0%   both true 36.2%
+    pace       agree  81.8%   true on Exness 20.1%  on NQ 18.8%   both true 10.3%
+    raw V10       rank correlation Exness vs NQ: +0.85
+    raw pace      rank correlation Exness vs NQ: +0.60
+    raw d_y_high  rank correlation Exness vs NQ: +1.00
+    raw BIG5      rank correlation Exness vs NQ: +1.00
+
+(3) TRADES each pipeline takes on these days (at most 3 a day, 30+ min apart):
+    Exness pipeline: 10 trades, won 9
+    NQ pipeline:     6 trades, won 6
+    Exness trades with an NQ trade within 2 min, same side: 3 of 10
+      Exness 2026-09-30 t 24999 buy  won
+      Exness 2026-09-30 t 32140 buy  won
+      Exness 2026-10-01 t  4242 buy  won
+      Exness 2026-10-02 t  1837 buy  won
+      Exness 2026-10-02 t  7535 buy  lost
+      Exness 2026-10-02 t  9718 buy  won
+      Exness 2026-10-05 t  2725 buy  won
+      Exness 2026-10-05 t  4871 buy  won
+      Exness 2026-10-05 t  7054 buy  won
+      Exness 2026-10-08 t  4501 sell won
+      NQ     2026-09-30 t 25221 buy  won
+      NQ     2026-10-02 t  7572 buy  won
+      NQ     2026-10-02 t  9718 buy  won
+      NQ     2026-10-05 t  2910 buy  won
+      NQ     2026-10-05 t  4723 buy  won
+      NQ     2026-10-05 t  7054 buy  won

@@ -1,0 +1,45 @@
+backtest/his_pattern_clock.py - 225 days 2026-01-02 .. 2026-11-20 (learn 135 to 2026-07-10, check 90); 8 trades every 90 s; median spread 2.16 points
+
+  6,048 configs (7 patterns x 72 start times x 12 seconds-of-minute)
+
+  EVERY PATTERN, averaged over all clocks (points a trade; gross / after the spread)
+   BBSS  learn -0.01 / -2.26    check -0.01 / -1.56    configs net-positive: learn 0%, check 0%
+   SSBB  learn +0.01 / -2.23    check +0.01 / -1.55    configs net-positive: learn 0%, check 0%
+   BSBS  learn +0.00 / -2.25    check +0.02 / -1.54    configs net-positive: learn 0%, check 0%
+   SBSB  learn -0.00 / -2.25    check -0.02 / -1.57    configs net-positive: learn 0%, check 0%
+   BBBB  learn -0.06 / -2.31    check +0.00 / -1.55    configs net-positive: learn 0%, check 0%
+   SSSS  learn +0.06 / -2.18    check -0.00 / -1.56    configs net-positive: learn 0%, check 0%
+   HIS   learn +0.02 / -2.23    check +0.01 / -1.55    configs net-positive: learn 0%, check 0%
+
+  THE 'BEST CLOCK' (best learn net): SBSB starting 15:25:40 New York -> learn -1.46, CHECK -1.52 points a trade after the spread (gross +0.03)
+
+  TOP 20 learn configs:
+   SBSB  15:25:40   learn  -1.46   check  -1.52
+   SSBB  13:25:25   learn  -1.51   check  -1.84
+   BBSS  15:15:50   learn  -1.51   check  -1.41
+   BBSS  13:00:15   learn  -1.51   check  -2.32
+   BSBS  14:50:50   learn  -1.52   check  -1.66
+   SSSS  11:50:10   learn  -1.54   check  -1.49
+   SSSS  15:15:25   learn  -1.56   check  -1.75
+   BBSS  15:30:05   learn  -1.56   check  -1.82
+   SSBB  13:25:00   learn  -1.56   check  -1.63
+   SSBB  13:55:40   learn  -1.57   check  -1.89
+   SBSB  15:25:35   learn  -1.58   check  -1.68
+   SSSS  15:15:30   learn  -1.58   check  -1.88
+   SBSB  11:50:50   learn  -1.59   check  -1.10
+   BBSS  15:30:10   learn  -1.59   check  -1.78
+   SSSS  12:50:40   learn  -1.60   check  -1.69
+   BBSS  15:30:35   learn  -1.60   check  -1.45
+   SSBB  13:25:30   learn  -1.60   check  -1.79
+   BBSS  10:45:00   learn  -1.60   check  -1.96
+   SSSS  13:05:00   learn  -1.61   check  -1.40
+   SSSS  15:15:20   learn  -1.61   check  -1.99
+   positive on check: 0 of 20; their mean check -1.70
+
+  learn vs check rank correlation over all configs +0.014 (0 = the clock that worked before says nothing about later)
+  HIS own sequence, best learn clock 12:55:00: learn -1.66, check -1.32
+
+  PREDICTIONS
+   P1 learn-best nets <= 0 on check -> RIGHT (-1.52)
+   P2 every pattern within +-0.3 gross -> RIGHT (BBBB -0.03, BBSS -0.01, BSBS +0.01, HIS +0.01, SBSB -0.01, SSBB +0.01, SSSS +0.03)
+   P3 under 12 of the top 20 positive on check -> RIGHT (0)

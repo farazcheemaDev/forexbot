@@ -33,7 +33,11 @@ from backtest.his_level_memory import TICKS  # noqa: E402
 from backtest.his_wyckoff import cme_minutes  # noqa: E402
 
 OUT = ROOT / "logs" / "his_picture_book"
-BEFORE, AFTER, PER_PAGE = 90, 10, 4
+LABELLED = "--labelled" in sys.argv          # v2 (2026-12-06): entry / exit written on, window extended to the exit
+if LABELLED:
+    OUT = ROOT / "logs" / "his_picture_book_labelled"
+MAX_AFTER = 60
+BEFORE, AFTER0, PER_PAGE = 90, 10, 4
 
 
 def partial(ts, mid, a: float, b: float):
@@ -56,7 +60,8 @@ def main():
     from backtest.his_race_curve import race2
     cache = pickle.loads(TICKS.read_bytes())
     x = TP.entries()
-    rows = [r for r in x.itertuples() if r.d in cache and cache[r.d] is not None and 5 * 60 <= r.t <= 36_000 - AFTER * 60]
+    rows = [r for r in x.itertuples() if r.d in cache and cache[r.d] is not None and 5 * 60 <= r.t <= 36_000 - AFTER0 * 60]
+    global_after = AFTER = AFTER0
     days = sorted({r.d for r in rows})
     n_of = {d: len(ohlc(cache[d][0], cache[d][1])[1]) for d in days}
     cme = cme_minutes(days, n_of)
@@ -78,6 +83,7 @@ def main():
             exit_t = t + (pd.Timestamp(r.close_time) - pd.Timestamp(r.open_time)).total_seconds()
             pts = (float(r.close_price) - float(r.open_price)) * r.s
             race = race2(ts, mid, t, r.s, 600, 7, 7)
+            AFTER = global_after if not LABELLED else int(min(MAX_AFTER, max(global_after, (exit_t - t) / 60 + 4)))
             row, col = divmod(slot, 2)
             ax = fig.add_subplot(gs[row * 2, col])
             axv = fig.add_subplot(gs[row * 2 + 1, col], sharex=ax)
@@ -98,6 +104,24 @@ def main():
             xe = M + 1 + (exit_t - 60.0 * (M + 1)) / 60.0 - 0.5
             if xe <= M + 1 + AFTER + 0.5:
                 ax.scatter([xe], [float(r.close_price)], marker="x", s=120, color="black", zorder=6)
+            if LABELLED:
+                ep, xp = float(r.open_price), float(r.close_price)
+                ax.axhline(ep, color="#2166ac" if r.s > 0 else "#762a83", lw=0.8, ls="--", alpha=0.6, zorder=1)
+                ec = (pd.Timestamp("2000-01-01 09:30") + pd.Timedelta(seconds=t)).strftime("%H:%M:%S")
+                xc_ = (pd.Timestamp("2000-01-01 09:30") + pd.Timedelta(seconds=exit_t)).strftime("%H:%M:%S")
+                ax.annotate(f"{'BUY' if r.s > 0 else 'SELL'} {ep:.2f}" + chr(10) + ec, (xc, ep), xytext=(-70, 28 if r.s < 0 else -38),
+                            textcoords="offset points", fontsize=8.5, fontweight="bold", color="#2166ac" if r.s > 0 else "#762a83",
+                            arrowprops=dict(arrowstyle="-", color="#888888", lw=0.7), zorder=7,
+                            bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="#bbbbbb", alpha=0.9))
+                held = exit_t - t
+                hs = f"{int(held // 60)}m{int(held % 60):02d}s"
+                lab = f"EXIT {xp:.2f}  ({pts:+.2f} pts)" + chr(10) + f"{xc_}  held {hs}"
+                if xe <= M + 1 + AFTER + 0.5:
+                    ax.annotate(lab, (xe, xp), xytext=(12, -34 if r.s > 0 else 26), textcoords="offset points", fontsize=8.5,
+                                fontweight="bold", color="black", arrowprops=dict(arrowstyle="-", color="#888888", lw=0.7), zorder=7,
+                                bbox=dict(boxstyle="round,pad=0.2", fc="#fffbe6", ec="#bbbbbb", alpha=0.95))
+                else:
+                    ax.text(0.99, 0.02, lab + "  (beyond the chart)", transform=ax.transAxes, ha="right", va="bottom", fontsize=8, zorder=7)
             day_open = float(mid[0]) + basis
             seg_h, seg_l = np.nanmax(h[:M + 1]) + basis, np.nanmin(l[:M + 1]) + basis
             for yv, lab in ((day_open, "09:30 open"), (seg_h, "session high"), (seg_l, "session low")):
@@ -105,6 +129,8 @@ def main():
                 ax.text(lo_m - 0.5, yv, f" {lab}", fontsize=7, color="#636363", va="bottom", clip_on=True)
             vis = np.r_[l[lo_m:M + 1 + AFTER], h[lo_m:M + 1 + AFTER]] + basis
             vis = vis[np.isfinite(vis)]
+            if LABELLED:
+                vis = np.r_[vis, float(r.close_price), float(r.open_price)]
             pad = max(3.0, 0.08 * (vis.max() - vis.min()))
             ylo, yhi = vis.min() - pad, vis.max() + pad
             ax.set_ylim(ylo, yhi)

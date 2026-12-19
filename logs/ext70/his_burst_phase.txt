@@ -1,0 +1,36 @@
+D:\forexbot\backtest\his_burst_phase.py:81: RuntimeWarning: invalid value encountered in scalar divide
+  out = dict(V10=r10[t] / sd if np.isfinite(r10[t]) else np.nan)
+D:\forexbot\backtest\his_burst_phase.py:89: RuntimeWarning: invalid value encountered in scalar divide
+  out.update(AGE=t - u, b=b, RETRACE=(ext - g[t]) * b / size)
+D:\forexbot\backtest\his_burst_phase.py:81: RuntimeWarning: invalid value encountered in scalar divide
+  out = dict(V10=r10[t] / sd if np.isfinite(r10[t]) else np.nan)
+D:\forexbot\backtest\his_burst_phase.py:89: RuntimeWarning: invalid value encountered in scalar divide
+  out.update(AGE=t - u, b=b, RETRACE=(ext - g[t]) * b / size)
+backtest/his_burst_phase.py - 49 clicks with ticks (09:30-19:30 NY), 956 same-sitting, 8085 other-day controls
+
+WHEN (rank of his value among controls; 0.5 = ordinary)
+   feature                                      his median  sitting  rank      p other days  rank      p
+   seconds since the last burst                     400.00   428.00  0.50  0.949     407.00  0.51  0.814   Holm 1.00 / 1.00
+   bursts in the last 30 min                          3.00     3.00  0.50  0.945       3.00  0.53  0.483   Holm 1.00 / 1.00
+   share of the last burst given back                 0.77     0.67  0.52  0.672       0.63  0.53  0.540   Holm 1.00 / 1.00
+   seconds since the day's biggest 5-min move      7468.00  8628.50  0.49  0.798   10319.00  0.46  0.365   Holm 1.00 / 1.00
+   |last 10 s move| / sd                              0.38     0.34  0.55  0.206       0.31  0.58  0.067   Holm 1.00 / 0.67
+
+SIDE (his agreement; controls = the same side at same-sitting moments in the same subset)
+   reading                                                    his  controls      p  his race won
+   S1 follow the last burst                          24 of 49 =  49%       50%   0.89      45/48
+   S2 follow it, burst held (< 1/3 given back)        8 of 15 =  53%       55%   1.00      14/15
+   S2 follow it, burst half given back                3 of 8  =  38%       54%   0.48       8/8
+   S2 follow it, burst given back (> 2/3)            13 of 26 =  50%       46%   0.70      23/25
+   S3 follow it, burst < 2 min old                    8 of 15 =  53%       52%   1.00      14/14
+   S3 follow it, burst 2-10 min old                   6 of 14 =  43%       53%   0.59      13/14
+   S3 follow it, burst > 10 min old                  10 of 20 =  50%       47%   0.82      18/20
+   S4 follow the last 10 s                           25 of 48 =  52%       49%   0.77      44/47
+
+RULES, every 2 min on 227 tick days (his sittings out): +-7 race on the mid / after the half-spread
+   rule                                   calls  mid race  after spread     half1 / half2
+   S1 follow burst                        47769     49.8%         43.4%      50.0% / 49.5%
+   S2 follow held burst                   15143     49.2%         43.0%      49.1% / 49.4%
+   S2 fade given-back burst               22103     49.4%         43.1%      48.7% / 50.1%
+   S3 follow fresh burst (< 2 min)        10755     49.6%         43.4%      48.7% / 50.5%
+   S4 follow last 10 s                    50365     50.1%         43.7%      49.8% / 50.3%

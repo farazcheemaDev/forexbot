@@ -1,0 +1,30 @@
+backtest/his_live_events.py - 70 clicks; live events: ForexFactory Jan-Sep 333 USD speeches; TD Oct-Dec weeks 37 US speaker / TV events
+
+  WINDOW: a live event started in the 60 min before the click - 17 of 70 clicks (24%); expected at the same clock time on other days 7.4 (11%); ratio 2.28, z +3.76, p 0.000
+  clicks inside a live window:
+     2026-02-11 10:14 NY BUY   after: FOMC Member Schmid Speaks
+     2026-02-20 10:01 NY BUY   after: FOMC Member Bostic Speaks
+     2026-02-20 10:02 NY SELL  after: FOMC Member Bostic Speaks
+     2026-02-24 08:32 NY SELL  after: FOMC Member Goolsbee Speaks
+     2026-02-25 13:51 NY BUY   after: FOMC Member Musalem Speaks
+     2026-03-31 15:58 NY BUY   after: FOMC Member Barr Speaks
+     2026-04-02 11:10 NY BUY   after: FOMC Member Logan Speaks
+     2026-04-02 11:11 NY BUY   after: FOMC Member Logan Speaks
+     2026-12-14 08:44 NY SELL  after: Fed's Musalem Appears on CNBC
+     2026-12-14 08:48 NY BUY   after: Fed's Musalem Appears on CNBC
+     2026-12-14 08:48 NY BUY   after: Fed's Musalem Appears on CNBC
+     2026-12-14 08:51 NY SELL  after: Fed's Musalem Appears on CNBC
+     2026-12-14 08:52 NY SELL  after: Fed's Musalem Appears on CNBC
+     2026-12-14 08:53 NY BUY   after: Fed's Musalem Appears on CNBC
+     2026-12-14 08:56 NY BUY   after: Fed's Musalem Appears on CNBC
+     2026-12-14 08:57 NY SELL  after: Fed's Musalem Appears on CNBC
+     2026-12-14 08:58 NY SELL  after: Fed's Musalem Appears on CNBC
+
+  WINDOW: a live event started in the 90 min before the click - 21 of 70 clicks (30%); expected at the same clock time on other days 10.8 (15%); ratio 1.95, z +3.45, p 0.001
+
+  DECISION RULE: >= half of his clicks in a live window AND >= 2x the clock control
+   -> NOT MET (24% of clicks, 2.28x)
+
+  PREDICTIONS
+   L1 under a third in a live window -> RIGHT (24%)
+   L2 ratio under 2 -> WRONG (2.28)

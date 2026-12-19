@@ -1,0 +1,21 @@
+backtest/his_rare_search.py - moments 168475 -> 157454 after the 17:00-18:05 break mask and his corrected clicks
+  train: 93141 moments on 131 days
+  val: 32512 moments on 45 days
+  test: 31801 moments on 45 days
+  exhaustive 1-condition rules: 25024
+  rules evaluated: 198024
+
+TRAIN best five (at most 3 trades a day, 30+ min apart):
+  96/130 = 74%  B8 FLIPPED & d_y_high in q1-q1 & V10 in q4-q5 & RETRACE in q1-q3 & pace in q1-q4
+  85/113 = 75%  B8 FLIPPED & d_y_high in q1-q1 & 4h_atr in q1-q4 & V10 in q4-q5 & RETRACE in q1-q3
+  71/91 = 78%  B5 & 1m_mom15 in q5-q5 & V10 in q3-q5 & sec in q2-q2 & tod in q2-q3
+  89/120 = 74%  T300 FLIPPED & d_y_high in q1-q1 & vs_vwap in q4-q5 & V10 in q4-q5 & RETRACE <= p10
+  126/181 = 70%  C2 & d_y_high in q2-q3 & V10 in q1-q3 & BIG5 in q1-q2 & pace in q5-q5
+
+SELECTED on validation: C2 & d_y_high in q2-q3 & V10 in q1-q3 & BIG5 in q1-q2 & pace in q5-q5
+  train: 126/181 = 69.6%  (one-sided p 0.000)
+  val  : 33/54 = 61.1%  (one-sided p 0.067)
+  test : 25/34 = 73.5%  (one-sided p 0.005)
+  -> PASS
+
+the top 200 by train on TEST (199 with >= 10 test trades): median 55.6%, share >= 60%: 29%, best 79%

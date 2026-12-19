@@ -1,0 +1,17 @@
+train: 298263 samples, up 41.3%  down 41.4%  neither 17.3%
+val: 100036 samples, up 41.4%  down 41.5%  neither 17.1%
+test: 97404 samples, up 42.7%  down 41.9%  neither 15.4%
+epoch 1: train loss 0.7256  validation AUC 0.5107
+epoch 2: train loss 0.7071  validation AUC 0.5053
+epoch 3: train loss 0.7042  validation AUC 0.5063
+epoch 4: train loss 0.7022  validation AUC 0.5045
+epoch 5: train loss 0.7004  validation AUC 0.5048
+epoch 6: train loss 0.6988  validation AUC 0.5031
+
+TEST (97404 moments on the last 20% of days): AUC 0.5016
+  top 5% most confident calls: win 51.9% of 4844 resolved races
+  top 1% most confident calls: win 53.4% of 960 resolved races
+
+HIS CLICKS (47): the model's direction agrees with his side 26 of 47 = 55%  (binomial p 0.56)
+  confidence at his clicks vs same-sitting controls: rank 0.50 (0.5 = ordinary)
+  P(his side wins) per the model: his clicks mean 0.496

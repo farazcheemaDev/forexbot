@@ -1,0 +1,17 @@
+backtest/his_micro_shape.py, 2026-11-26 23:09 UTC; pages in logs/his_micro_shape/
+
+A. THE SHAPE at his 46 clicks vs 1680 same-sitting moments (random side): points his way
+   push T-15 -> T-3: his mean +1.01, median -0.10, share >= +0.5 41%, <= -0.5 41%  | control share >= +0.5 46%
+   pull T-3 -> T:    his mean -0.46, median -0.53, share <= -0.25 57%  | control 44%
+   push >= +0.5 AND pull <= -0.25 (the s113 shape): his 10 of 46 (22%), control 21%
+
+B. THE RULE (push of X points in T-15 -> T-3, pullback >= 0.25 in T-3 -> T, trade the push) at every minute close + 14 s, +-7 race 10 min
+   seen (181 days): X 0.5:  49.5% (n 25269)  X 1:  49.4% (n 22360)  X 2:  49.5% (n 17413)  X 3:  49.3% (n 13465)
+   fresh (44 days): X 0.5:  51.3% (n 6462)  X 1:  51.2% (n 5737)  X 2:  51.7% (n 4443)  X 3:  51.6% (n 3415)
+
+C. at his clicks the rule (X 0.5) fires 15 times and agrees with his side 10 (67%)
+
+PREDICTIONS
+  U1 push his way positive on average, share >= +0.5 under 60% -> RIGHT
+  U2 rule 46-55% at every threshold, both day sets -> RIGHT
+  U3 rule agrees with his side under 70% where it fires -> RIGHT

@@ -1,4 +1,4 @@
-backtest/his_winners_days.py, 2026-10-15 18:57 UTC
+backtest/his_winners_days.py, 2026-12-05 00:22 UTC
 
 TEST 1 - his 36 winning vs 5 losing +-7 races, at the second of entry (medians)
    hour        winners     11.50 | losers     11.00 (losers: 10.0, 15.0, 11.0, 11.0, 12.0) | p 0.808, Holm 1.00
@@ -18,13 +18,13 @@ TEST 1 - his 36 winning vs 5 losing +-7 races, at the second of entry (medians)
    since_prev  winners    275.50 | losers     40.00 (losers: 41.0, 39.0) | p 0.150, Holm 1.00
 
 TEST 2 - his 30 NASDAQ days vs 162 other weekdays, 2026-01..09 (cash session; % of price)
-   range       his days median 1.350 | other days 1.269 | p 0.443
-   absmove     his days median 0.712 | other days 0.528 | p 0.106
-   trend_eff   his days median 0.563 | other days 0.453 | p 0.059
-   gap         his days median 0.756 | other days 0.531 | p 0.125
-   first_hour  his days median 0.860 | other days 0.746 | p 0.101
-   prev_range  his days median 1.292 | other days 1.276 | p 0.882
+   range       his days median 1.350 | other days 1.286 | p 0.551
+   absmove     his days median 0.712 | other days 0.530 | p 0.136
+   trend_eff   his days median 0.563 | other days 0.451 | p 0.078
+   gap         his days median 0.756 | other days 0.504 | p 0.097
+   first_hour  his days median 0.860 | other days 0.755 | p 0.135
+   prev_range  his days median 1.292 | other days 1.301 | p 0.936
 
 REGISTERED PREDICTIONS
   1 no feature separates losers after Holm: min Holm 0.40 -> RIGHT
-  2 his days ordinary on every measure: min p 0.059 -> RIGHT
+  2 his days ordinary on every measure: min p 0.078 -> RIGHT

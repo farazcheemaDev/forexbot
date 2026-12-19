@@ -1,0 +1,25 @@
+  2026-01-02
+  2026-02-06
+  2026-03-13
+  2026-04-17
+  2026-05-22
+  2026-06-26
+  2026-07-31
+  2026-09-04
+  2026-10-09
+  2026-11-13
+backtest/his_three_leans.py - 70 of his clicks; 350,293 moments of 2026 (every 30 s, 04:00-16:00 New York)
+
+  rule                                    agrees with HIS side      race Jan-Jun      race Jul-Dec
+  L  NASDAQ ahead of the S&P (60 s)          60% of 70  (p 0.120)     49.8%             49.7%
+  P  fade the 5-minute stretch               57% of 70  (p 0.282)     50.4%             50.5%
+  L+P both agree                             66% of 38  (p 0.073)     50.1%             50.2%
+  L+P+C and a calm minute                    76% of 17  (p 0.049)     50.2%             50.3%
+  M  model learned from his 70 sides         41% (one sitting out)     50.2%             50.3%   (its surest 5%: 50.5%)
+     weights (+ = buy): lead +0.18, stretch -0.01, rsi5 -0.19, calm +0.30
+  his own race wins at these clicks: 86%
+
+  PREDICTIONS
+   T1 L 60-70%, P 55-65%, L+P 65-80% -> RIGHT (60%, 57%, 66%)
+   T2 every rule 47-53% both halves -> RIGHT (49.7% .. 50.5%)
+   T3 M <= 65% and 47-53% -> RIGHT (41%; 50.2% / 50.3%)

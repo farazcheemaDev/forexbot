@@ -1,0 +1,13 @@
+backtest/his_china.py - 70 of his NASDAQ clicks with USD/CNH ticks around them
+   last  10 s: yuan moved his way (stronger before his buys / weaker before his sells) at 56% of clicks; mean rank vs same-sitting moments 0.53  p 0.698
+   last  30 s: yuan moved his way (stronger before his buys / weaker before his sells) at 36% of clicks; mean rank vs same-sitting moments 0.43  p 0.096
+   last  60 s: yuan moved his way (stronger before his buys / weaker before his sells) at 41% of clicks; mean rank vs same-sitting moments 0.48  p 0.635
+   last 120 s: yuan moved his way (stronger before his buys / weaker before his sells) at 47% of clicks; mean rank vs same-sitting moments 0.47  p 0.362
+   last 300 s: yuan moved his way (stronger before his buys / weaker before his sells) at 59% of clicks; mean rank vs same-sitting moments 0.51  p 0.802
+   Holm-adjusted: 10s 1.00, 30s 0.48, 60s 1.00, 120s 1.00, 300s 1.00
+
+  AS A RULE (NASDAQ's side from the yuan's last 60 s, at 2,414 moments of his sittings): +-7 race won 49.6%
+
+  PREDICTIONS
+   C1 no window survives Holm -> RIGHT (smallest 0.48)
+   C2 rule 45-55% -> RIGHT (49.6%)

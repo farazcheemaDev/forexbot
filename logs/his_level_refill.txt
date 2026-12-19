@@ -1,0 +1,11 @@
+backtest/his_level_refill.py - CME NQ order adds / cancels at the exact level price, 31 windows; 24 of his clicks at a level (through 12, against 12); 2,073 at-the-level moments, broke 52.5%
+  read (30 s)  his break  his hold      p   textbook call at all moments
+   adds             52.5     139.0   0.80   50.9% of 2,067
+   cancels          48.0     142.0   0.75   48.9% of 2,067
+   net               0.5      -1.0   0.43   49.4% of 1,821
+   cxl_share         0.5       0.5   0.47   49.4% of 1,821
+  all four in a model, each window held out: 51.5% (always 'break' 52.5%)
+
+  PREDICTIONS
+   E2 model 45-55% -> RIGHT (51.5%)
+ (51.5%)

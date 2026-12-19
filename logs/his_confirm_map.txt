@@ -1,0 +1,128 @@
+backtest/his_confirm_map.py - 48 of his clicks (2 new), 41 confirmations, 1618 same-sitting controls
+
+PER CONFIRMATION (in sample): present at his clicks, and how often it gave HIS side
+  S2 re-join 30-59 s extreme                   present 10/48  his side  9 =   90%  (p 0.021)   present at controls  23%
+  S3 with a completed sweep                    present  7/48  his side  6 =   86%  (p 0.125)   present at controls  17%
+  S1 15-min move, away from y-low              present 22/48  his side 18 =   82%  (p 0.004)   present at controls  44%
+  S4 against 60 s, quiet 10 s                  present 24/48  his side 16 =   67%  (p 0.152)   present at controls  42%
+  C2 4h trend + 1m with it                     present 23/48  his side 15 =   65%  (p 0.210)   present at controls  54%
+  B1 1m 15-min momentum                        present 48/48  his side 30 =   62%  (p 0.111)   present at controls 100%
+  B4 1m RSI vs 50                              present 48/48  his side 30 =   62%  (p 0.111)   present at controls 100%
+  D1 vs yesterday's close                      present 48/48  his side 29 =   60%  (p 0.193)   present at controls 100%
+  C4 1m broke a 4h level -> follow             present 10/48  his side  6 =   60%  (p 0.754)   present at controls  20%
+  C5 forming 4h + 1m agree                     present 29/48  his side 17 =   59%  (p 0.458)   present at controls  65%
+  B2 1m 60-min momentum                        present 48/48  his side 28 =   58%  (p 0.312)   present at controls 100%
+  B3 1m EMA9 vs EMA21                          present 48/48  his side 28 =   58%  (p 0.312)   present at controls 100%
+  B8 1m structure break                        present 23/48  his side 13 =   57%  (p 0.678)   present at controls  39%
+  B6 1m vs VWAP                                present 48/48  his side 26 =   54%  (p 0.665)   present at controls 100%
+  D5 today so far                              present 48/48  his side 26 =   54%  (p 0.665)   present at controls 100%
+  D4 beyond yesterday's high/low               present 26/48  his side 14 =   54%  (p 0.845)   present at controls  52%
+  T10 last 10 s move                           present 47/48  his side 25 =   53%  (p 0.771)   present at controls  98%
+  T300 last 5 min move                         present 48/48  his side 25 =   52%  (p 0.885)   present at controls 100%
+  A1 4h trend (close vs EMA20)                 present 48/48  his side 25 =   52%  (p 0.885)   present at controls 100%
+  A7 4h structure break                        present 25/48  his side 13 =   52%  (p 1.000)   present at controls  51%
+  B5 1m RSI extreme (fade)                     present  4/48  his side  2 =   50%  (p 1.000)   present at controls  13%
+  A3 4h last candle colour                     present 48/48  his side 24 =   50%  (p 1.000)   present at controls 100%
+  A2 4h EMA20 slope                            present 48/48  his side 24 =   50%  (p 1.000)   present at controls 100%
+  F1 forming 1-min candle                      present 44/48  his side 22 =   50%  (p 1.000)   present at controls  96%
+  T60 last 60 s move                           present 47/48  his side 23 =   49%  (p 1.000)   present at controls  99%
+  BU burst side                                present 48/48  his side 23 =   48%  (p 0.885)   present at controls  94%
+  D2 yesterday's candle colour                 present 48/48  his side 23 =   48%  (p 0.885)   present at controls 100%
+  A4 4h forming candle so far                  present 48/48  his side 23 =   48%  (p 0.885)   present at controls 100%
+  A5 4h RSI vs 50                              present 48/48  his side 23 =   48%  (p 0.885)   present at controls 100%
+  T30 last 30 s move                           present 47/48  his side 22 =   47%  (p 0.771)   present at controls  99%
+  A6 4h nearest swing level (fade)             present 41/48  his side 19 =   46%  (p 0.755)   present at controls  84%
+  LV4h nearer 4h level (bounce)                present 41/48  his side 19 =   46%  (p 0.755)   present at controls  84%
+  FX fade 3-min extreme                        present 48/48  his side 22 =   46%  (p 0.665)   present at controls 100%
+  LVyd nearer yday level (bounce)              present 48/48  his side 21 =   44%  (p 0.471)   present at controls 100%
+  D3 yesterday's high/low (fade)               present 22/48  his side  9 =   41%  (p 0.523)   present at controls  48%
+  C1 4h trend + 1m pullback -> 4h way          present 25/48  his side 10 =   40%  (p 0.424)   present at controls  46%
+  B7 1m nearest swing level (fade)             present 40/48  his side 15 =   38%  (p 0.154)   present at controls  84%
+  LV1m nearer 1-min level (bounce)             present 40/48  his side 15 =   38%  (p 0.154)   present at controls  84%
+  C6 forming 4h vs 1m -> 4h way                present 19/48  his side  6 =   32%  (p 0.167)   present at controls  34%
+  SW sweep reclaim                             present  7/48  his side  1 =   14%  (p 0.125)   present at controls  17%
+  C3 at a 4h level, 1m into it -> fade         present  9/48  his side  1 =   11%  (p 0.039)   present at controls  27%
+  (with 41 looks, about 2.1 would show p < 0.05 by chance)
+
+PER CLICK: confirmations with him / against him
+  2026-01-16 t  4505 SELL  with 17  against 13  net  +4
+  2026-01-26 t  2994 BUY   with 25  against  6  net +19
+  2026-02-11 t  2654 BUY   with 11  against 19  net  -8
+  2026-02-17 t 16130 SELL  with 14  against 15  net  -1
+  2026-02-17 t 16151 SELL  with 13  against 15  net  -2
+  2026-02-20 t  1908 BUY   with 15  against 13  net  +2
+  2026-02-20 t  1935 SELL  with 12  against 20  net  -8
+  2026-02-25 t 15678 BUY   with 20  against 11  net  +9
+  2026-02-27 t 17109 BUY   with  7  against 22  net -15
+  2026-03-02 t 16360 BUY   with  9  against 19  net -10
+  2026-03-03 t 23530 SELL  with 15  against 18  net  -3
+  2026-03-16 t 12868 BUY   with 21  against 10  net +11
+  2026-03-31 t 23294 BUY   with 22  against  9  net +13
+  2026-04-02 t  6035 BUY   with 14  against 16  net  -2
+  2026-04-02 t  6076 BUY   with 18  against 12  net  +6
+  2026-04-06 t  7716 BUY   with 17  against 13  net  +4
+  2026-04-06 t  8079 SELL  with 12  against 18  net  -6
+  2026-04-28 t  9975 BUY   with 10  against 20  net -10
+  2026-05-05 t  5621 BUY   with 22  against  7  net +15
+  2026-05-07 t  5831 SELL  with 13  against 19  net  -6
+  2026-05-07 t  6186 SELL  with 10  against 20  net -10
+  2026-06-05 t  5536 BUY   with  8  against 23  net -15
+  2026-06-05 t  5640 BUY   with  8  against 22  net -14
+  2026-06-05 t  5679 SELL  with 23  against  8  net +15
+  2026-07-01 t  7773 SELL  with 14  against 15  net  -1
+  2026-07-01 t  7820 SELL  with 15  against 15  net  +0
+  2026-07-10 t 10109 BUY   with 25  against  7  net +18
+  2026-07-24 t 19622 SELL  with 20  against  8  net +12
+  2026-08-07 t 12599 BUY   with 17  against 14  net  +3
+  2026-08-07 t 12795 SELL  with 13  against 18  net  -5
+  2026-08-10 t 32421 SELL  with 18  against 11  net  +7
+  2026-09-14 t 17077 BUY   with 17  against 16  net  +1
+  2026-09-14 t 18013 BUY   with 15  against 14  net  +1
+  2026-09-14 t 18487 SELL  with 10  against 20  net -10
+  2026-09-14 t 18971 SELL  with 11  against 21  net -10
+  2026-09-14 t 19142 SELL  with 14  against 15  net  -1
+  2026-09-14 t 19816 SELL  with 15  against 13  net  +2
+  2026-09-14 t 19950 SELL  with 13  against 16  net  -3
+  2026-10-08 t 13092 BUY   with  6  against 23  net -17
+  2026-10-08 t 13248 SELL  with 25  against  6  net +19
+  2026-10-08 t 13675 BUY   with  6  against 25  net -19
+  2026-10-13 t  6870 SELL  with 20  against  8  net +12
+  2026-10-13 t  7026 SELL  with 25  against  8  net +17
+  2026-10-15 t 16304 BUY   with  8  against 21  net -13
+  2026-10-15 t 16361 SELL  with 22  against  8  net +14
+  2026-10-15 t 16446 SELL  with 21  against  9  net +12
+  2026-12-09 t 14402 BUY   with 19  against 13  net  +6
+  2026-12-09 t 14524 BUY   with 21  against 10  net +11
+  mean with 15.5, against 14.6; clicks where more confirmations were with him than against: 24 of 48 (ties 1)
+
+CONFLUENCE (how one-sided the confirmations are, any direction)
+  |net| at his clicks mean 8.8 vs controls 8.2; rank 0.54 (p 0.39)
+  the majority side of all confirmations = his side at 24 of 47 clicks (p 1.00)
+
+CORRELATIONS between confirmations (sides, over the control moments; |phi| >= 0.6 pairs)
+  +1.00  A6 4h nearest swing level (fade)  ~  LV4h nearer 4h level (bounce)
+  -1.00  SW sweep reclaim  ~  S3 with a completed sweep
+  +0.99  B7 1m nearest swing level (fade)  ~  LV1m nearer 1-min level (bounce)
+  +0.98  A1 4h trend (close vs EMA20)  ~  A5 4h RSI vs 50
+  +0.93  A7 4h structure break  ~  D4 beyond yesterday's high/low
+  +0.82  B1 1m 15-min momentum  ~  C5 forming 4h + 1m agree
+  +0.82  A4 4h forming candle so far  ~  C5 forming 4h + 1m agree
+  +0.80  B3 1m EMA9 vs EMA21  ~  B4 1m RSI vs 50
+  -0.79  D5 today so far  ~  LVyd nearer yday level (bounce)
+  +0.75  D1 vs yesterday's close  ~  D5 today so far
+  +0.74  A1 4h trend (close vs EMA20)  ~  C2 4h trend + 1m with it
+  -0.74  D4 beyond yesterday's high/low  ~  LVyd nearer yday level (bounce)
+  +0.73  B1 1m 15-min momentum  ~  C2 4h trend + 1m with it
+  +0.73  D4 beyond yesterday's high/low  ~  D5 today so far
+  +0.73  B1 1m 15-min momentum  ~  B4 1m RSI vs 50
+  +0.73  D1 vs yesterday's close  ~  D4 beyond yesterday's high/low
+  -0.72  A7 4h structure break  ~  LVyd nearer yday level (bounce)
+  +0.72  B4 1m RSI vs 50  ~  C5 forming 4h + 1m agree
+  +0.72  A7 4h structure break  ~  D1 vs yesterday's close
+  +0.72  A7 4h structure break  ~  D5 today so far
+  +0.72  B3 1m EMA9 vs EMA21  ~  C5 forming 4h + 1m agree
+  +0.71  A5 4h RSI vs 50  ~  C2 4h trend + 1m with it
+  -0.70  B6 1m vs VWAP  ~  LVyd nearer yday level (bounce)
+  +0.70  A1 4h trend (close vs EMA20)  ~  D4 beyond yesterday's high/low
+  +0.70  B1 1m 15-min momentum  ~  B3 1m EMA9 vs EMA21
+  41 confirmations behave like about 10 independent ones (participation ratio)

@@ -1,0 +1,55 @@
+backtest/his_goldmine.py - candidates 4332 in 58 sittings (picks: LEARN 34, CHECK 24); conditions 186; rules 1,072,631; base pick share 1.34%; all-days moment-sides 130,396
+
+TOP 20 RULES (picked on LEARN); CHECK = his later sittings
+  rule                                                                           LEARN picks/fired CHECK picks/fired
+  body high & cci_1m low & sh-900 mid                                                 6/41       15%      1/21        5%
+  rsi2_5m mid & sh-3600 mid & inside_1m yes                                           5/36       14%      0/26        0%
+  rsi2_5m mid & sh-3600 mid & f_up_15m yes                                            6/47       13%      1/40        2%
+  bb_1m high & rsi2_5m mid & stoch_15m mid                                            5/38       13%      0/47        0%
+  ema_15m mid & sh-10 high & inside_1m yes                                            5/38       13%      0/12        0%
+  rsi2_5m mid & sh-3 high & f_up_15m yes                                              5/39       13%      1/17        6%
+  rsi2_5m mid & sh-3600 low & inside_5m yes                                           5/39       13%      2/38        5%
+  m60 mid & rsi2_5m mid & f_up_15m yes                                                5/40       12%      0/38        0%
+  sec mid & cci_1m high & rsi2_5m mid                                                 6/52       12%      0/17        0%
+  rsi2_5m mid & stoch_15m mid & f_up_15m yes                                          5/41       12%      1/48        2%
+  m15 high & tod mid & rsi2_5m mid                                                    7/65       11%      1/34        3%
+  trend4h low & rsi2_5m mid & sh-3 high                                               8/78       10%      1/74        1%
+  tod mid & rsi2_5m mid & sh-3600 mid                                                 9/92       10%      0/74        0%
+  m60 mid & sh-30 high & f_up_5m yes                                                  5/42       12%      0/25        0%
+  sh-3600 mid & sh-900 mid & inside_1m yes                                            5/42       12%      0/24        0%
+  ema_15m mid & sh-3 high & inside_1m yes                                             5/43       12%      0/9         0%
+  tod high & roc_1m low & sh-900 mid                                                  5/43       12%      0/47        0%
+  tod mid & rsi2_5m mid & f_up_15m yes                                                5/43       12%      1/38        3%
+  ema_15m mid & sh-30 high & inside_1m yes                                            5/43       12%      0/10        0%
+  sec mid & bb_1m high & rsi2_5m mid                                                  6/57       11%      0/19        0%
+  top-20 pooled CHECK pick share 1.4%  (base 1.41%)
+
+NULL (100 searches with a random 'pick' per sitting): top-20 CHECK pick share median 1.3%, 95th pct 2.6%; real 1.4% -> p 0.47
+
+GOLD CHECK - the top 20 as market rules on the Exness tick days (his sittings out): +-7 race of their firings
+  body high & cci_1m low & sh-900 mid                                            n    958 /   1087    48.6% /  50.7%
+  rsi2_5m mid & sh-3600 mid & inside_1m yes                                      n   1354 /   1586    50.0% /  50.0%
+  rsi2_5m mid & sh-3600 mid & f_up_15m yes                                       n   1739 /   1797    47.2% /  50.0%
+  bb_1m high & rsi2_5m mid & stoch_15m mid                                       n   2393 /   2771    48.5% /  50.1%
+  ema_15m mid & sh-10 high & inside_1m yes                                       n   1171 /   1188    50.8% /  49.1%
+  rsi2_5m mid & sh-3 high & f_up_15m yes                                         n   1271 /   1295    51.2% /  50.3%
+  rsi2_5m mid & sh-3600 low & inside_5m yes                                      n   1639 /   1658    48.6% /  50.8%
+  m60 mid & rsi2_5m mid & f_up_15m yes                                           n   1968 /   1944    48.1% /  51.1%
+  sec mid & cci_1m high & rsi2_5m mid                                            n   1930 /   2029    49.8% /  48.6%
+  rsi2_5m mid & stoch_15m mid & f_up_15m yes                                     n   1807 /   1941    49.1% /  49.1%
+  m15 high & tod mid & rsi2_5m mid                                               n   1997 /   2169    48.7% /  51.8%
+  trend4h low & rsi2_5m mid & sh-3 high                                          n   2835 /   3047    50.3% /  49.6%
+  tod mid & rsi2_5m mid & sh-3600 mid                                            n   3272 /   2900    50.0% /  50.0%
+  m60 mid & sh-30 high & f_up_5m yes                                             n   1056 /   1062    50.8% /  49.7%
+  sh-3600 mid & sh-900 mid & inside_1m yes                                       n   1128 /   1222    50.0% /  50.0%
+  ema_15m mid & sh-3 high & inside_1m yes                                        n   1127 /   1213    51.1% /  48.5%
+  tod high & roc_1m low & sh-900 mid                                             n   3306 /   3099    49.7% /  51.1%
+  tod mid & rsi2_5m mid & f_up_15m yes                                           n   1529 /   1442    49.6% /  51.4%
+  ema_15m mid & sh-30 high & inside_1m yes                                       n   1126 /   1163    49.9% /  49.5%
+  sec mid & bb_1m high & rsi2_5m mid                                             n   2077 /   2184    49.4% /  49.3%
+
+  (146 s)
+  PREDICTIONS
+   G1 best CHECK inside the null's 95% range -> RIGHT
+   G2 none of the top 20 wins >= 55% on both halves -> RIGHT
+   G3 no gold mine -> RIGHT

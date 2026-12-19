@@ -1,0 +1,33 @@
+backtest/his_hour_oracle.py, 2026-12-04 23:29 UTC; +-7 race on the Exness mid, 10 min; moments = every 1-min close + 14 s, 10:00-15:00 New York
+
+seen: 179 days, 53199 moments, E|move over the next 60 min| = 62.8 points
+       p  race won  +60 drift       n   with his pullback (last 3 s >= 0.25 against): race / n
+    0.50     50.1%       -0.4   52955     49.8% / 23827
+    0.60     50.7%       12.7   52955     50.9% / 23751
+    0.70     51.5%       24.7   52955     51.8% / 23738
+    0.75     52.4%       31.1   52955     52.1% / 23795
+    0.80     52.9%       37.8   52955     52.7% / 23898
+    0.90     53.3%       50.5   52955     53.4% / 23871
+    1.00     54.4%       63.0   52955     54.2% / 23794
+
+fresh: 43 days, 12887 moments, E|move over the next 60 min| = 67.0 points
+       p  race won  +60 drift       n   with his pullback (last 3 s >= 0.25 against): race / n
+    0.50     49.7%       -1.1   12855     50.2% / 6001
+    0.60     51.5%       14.6   12855     50.7% / 6075
+    0.70     51.0%       26.7   12855     52.5% / 5966
+    0.75     52.3%       34.3   12855     52.8% / 6044
+    0.80     52.2%       40.7   12855     52.7% / 5915
+    0.90     53.1%       54.1   12855     53.7% / 6006
+    1.00     53.7%       67.1   12855     54.1% / 5993
+
+HIS CLICKS on seen tick days: 41 clicks, race won 88%, +60 drift mean 33.0 (first click of each sitting: 26, mean 37.2, his way 77%)
+   implied hour accuracy p_hat = 0.5 + drift / (2 x 62.8): all clicks 0.76, first clicks 0.80
+   (se of p_hat about 0.11; range at +-2 se 0.53 .. 0.99)
+   an oracle at p_hat 0.76 wins 52.0% of races (51.9% with the pullback); a perfect one 54.4%; he wins 88%
+   share of his excess over 50% that an hour view at p_hat explains: 5%
+
+PREDICTIONS
+  O1 perfect oracle 70-85% (54.4%) -> WRONG
+  O2 p_hat 0.65-0.85 (0.76) -> RIGHT
+  O3 oracle at p_hat 58-70% (52.0%) -> WRONG
+  O4 pullback adds under 3 points at every p (max +1.7) -> RIGHT

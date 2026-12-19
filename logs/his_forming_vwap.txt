@@ -1,0 +1,29 @@
+backtest/his_forming_vwap.py, 2026-11-22 21:04 UTC (s109); his clicks with Exness ticks 46 (statement 42, October 4), with CME VWAP 46; same-second controls per click 30-40
+
+1. HIS CLICK AMONG THE SAME SECOND OF THE OTHER MINUTES OF HIS SITTING (rank 0.5 = ordinary; Holm over the 11 features)
+  feature       n  his median  mean rank  Wilcoxon p   Holm p   his way (> 0)  binom p
+  FC_move      46       0.000      0.478       0.596    1.000  22 of 43 (51%)    1.000
+  FC_range     46       0.519      0.504       0.834    1.000                         
+  FC_loc       46       0.451      0.470       0.523    1.000  20 of 44 (45%)    0.652
+  TR_ratio     46       0.000      0.436       0.133    1.000                         
+  TR_level     46       1.048      0.492       0.891    1.000                         
+  V10          46       0.028      0.475       0.672    1.000  24 of 46 (52%)    0.883
+  V30          46      -0.017      0.481       0.666    1.000  20 of 46 (43%)    0.461
+  DECEL        46       0.558      0.516       0.684    1.000                         
+  VWAP_d       46      -0.407      0.437       0.084    0.925  23 of 46 (50%)    1.000
+  VWAP_slope   46      -0.037      0.490       0.554    1.000  22 of 46 (48%)    0.883
+  VWAP_x5      46       0.000      0.506       0.790    1.000                         
+
+2. RULES AT SECOND 14 OF EVERY MINUTE 10:00-15:59 NEW YORK (225 tick days, 73,920 moments; tune = days before 2026-07-13); +-7 race at the Exness quote, 50% = break-even
+  R1 fade a decelerating forming candle    tune 35.5% of   172   holdout 50.0% of    64
+  R2 follow it                             tune 33.3% of   171   holdout 32.8% of    64
+  R3 toward VWAP (|d| >= 1.5 ATR)          tune 35.5% of 34726   holdout 39.2% of 19764
+  R4 away from VWAP                        tune 34.4% of 34744   holdout 37.3% of 19767
+  his 46 clicks: R1's condition met at 1 (fade side = his side at 0); R3's at 42 (toward-VWAP side = his side at 22)
+
+PREDICTIONS
+  F1 no feature survives Holm (min adjusted p 0.925) and mean ranks in 0.38-0.62 (0.436-0.516) -> RIGHT
+  F2 his side with the forming candle 40-60% (51%) -> RIGHT
+  F3 buying above / selling below VWAP 40-60% (50%) -> RIGHT
+  F4 tick pace ranks 0.40-0.60 (TR_ratio 0.436, TR_level 0.492) -> RIGHT
+  F5 no rule >= 55% on both halves -> RIGHT

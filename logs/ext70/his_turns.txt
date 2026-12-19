@@ -1,0 +1,28 @@
+backtest/his_turns.py - his clicks with a reading: 69; of them TURNS for his side: 7 (10%)
+  skipped turns in the same sittings: 595
+
+OUTCOMES (move with the turn, points; +-7 race)
+  his clicks, all              n   69  +10 s +2.24  +90 s +8.04  race  89.7% of 68
+  his clicks that are turns    n    7  +10 s +1.14  +90 s +9.97  race 100.0% of 7
+  turns he skipped             n  595  +10 s +0.16  +90 s -1.35  race  50.4% of 593
+
+TAKEN TURNS vs SKIPPED TURNS - what was different BEFORE (mid-rank of taken among skipped; > 0.5 = larger at his)
+  dip3      rank 0.35  p 0.185  Holm 1.000   median taken -2.13  skipped +0.32
+  turn40    rank 0.64  p 0.219  Holm 1.000   median taken +9.74  skipped +5.50
+  sec       rank 0.62  p 0.260  Holm 1.000   median taken +36.00  skipped +28.00
+  hour      rank 0.40  p 0.378  Holm 1.000   median taken +938.00  skipped +931.00
+  depth     rank 0.58  p 0.462  Holm 1.000   median taken +58.72  skipped +44.76
+  turn5     rank 0.57  p 0.509  Holm 1.000   median taken +18.63  skipped +14.85
+  pace      rank 0.56  p 0.586  Holm 1.000   median taken +0.00  skipped +0.00
+  mom60     rank 0.47  p 0.818  Holm 1.000   median taken -45.00  skipped -33.00
+  room60    rank 0.48  p 0.831  Holm 1.000   median taken +74.95  skipped +75.10
+  range60   rank 0.49  p 0.898  Holm 1.000   median taken +115.50  skipped +115.50
+  place60   rank 0.51  p 0.956  Holm 1.000   median taken -0.25  skipped -0.15
+  mom15     rank 0.50  p 0.981  Holm 1.000   median taken +0.13  skipped +3.50
+
+ALL DAYS (Exness, every 37-s moment, his sittings +-20 min out): 40534 turns; race win 49.6% of 39246; +90 s with the turn -0.07 points
+
+  PREDICTIONS
+   T1 skipped turns win 45-55% and move < 2 at +90 s -> RIGHT
+   T2 no feature at Holm < 0.05 -> RIGHT
+   T3 turns on all days win 47-53% -> RIGHT

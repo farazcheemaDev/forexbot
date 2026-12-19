@@ -1,0 +1,25 @@
+backtest/his_tactics_him.py - his clicks 46 (30 early choose / 16 later read), controls 1618
+  early clicks to 2026-08-07, later clicks from 2026-08-10
+
+PART A - the 200 money combinations of s158 at his clicks
+  fire at his clicks: median 0.0% vs controls 0.0%; combinations that fire at >= 3 of his clicks: 0 of 200
+  side agreement, all clicks, pooled over the 200: 0/5 = 0.0%
+  on LATER clicks: combinations agreeing above chance at Holm p < 0.05: 0 of 200
+   D4 & 1m_rsi in q5-q5 & 1m_mom15 >= p90 & RETRACE in q3-q4 & tod <= p10 | exit 3: all clicks 0/0, fires 0% vs 0%; later 0/0
+   D4 & 1m_mom15 >= p90 & AGE in q1-q3 & RETRACE in q3-q3 & tod <= p10 | exit 3: all clicks 0/0, fires 0% vs 0%; later 0/0
+   A3 FLIPPED & d_4h_sup in q5-q5 & d_1m_res in q5-q5 & vs_vwap in q1-q1 | exit 3: all clicks 0/0, fires 0% vs 0%; later 0/0
+   A3 FLIPPED & d_4h_sup in q5-q5 & vs_vwap in q1-q1 & vs_vwap in q1-q2 & RETRACE in q3-q5 | exit 3: all clicks 0/0, fires 0% vs 0%; later 0/0
+   A3 FLIPPED & d_4h_sup in q5-q5 & vs_vwap in q1-q1 & RETRACE in q3-q5 | exit 3: all clicks 0/0, fires 0% vs 0%; later 0/0
+
+PART B - imitation search on the early clicks, read on the later clicks
+  rules with >= 6 fires on early clicks: 14726
+   score 4.66 B8 FLIPPED & d_4h_sup in q2-q2: early 4/6, fires 20% vs 5% | later 0/1, fires 6% vs 5%
+   score 4.49 T60 FLIPPED & V10 <= p10: early 6/7, fires 23% vs 9% | later 2/4, fires 25% vs 14%
+   score 4.49 T300 FLIPPED & V10 <= p10: early 6/7, fires 23% vs 9% | later 2/4, fires 25% vs 14%
+   score 4.47 T60 FLIPPED & V10 in q1-q2: early 14/18, fires 60% vs 41% | later 2/6, fires 38% vs 43%
+   score 4.34 C5 & 1m_mom15 in q4-q4: early 7/7, fires 23% vs 13% | later 0/1, fires 6% vs 10%
+   score 4.31 C6 FLIPPED & AGE in q5-q5: early 5/6, fires 20% vs 7% | later 1/2, fires 12% vs 9%
+   score 4.27 A6 & AGE in q5-q5: early 9/12, fires 40% vs 21% | later 1/2, fires 12% vs 13%
+   score 4.23 T60 FLIPPED & V10 in q1-q1: early 9/11, fires 37% vs 21% | later 2/4, fires 25% vs 25%
+  best 20 on LATER clicks, pooled: 33/79 = 41.8% agree (binomial p 0.943; correlated rules)
+  best early score 4.66 vs shuffled-sides null: median 5.25, 95th 5.88, p = 0.955

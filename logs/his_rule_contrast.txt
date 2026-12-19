@@ -1,0 +1,90 @@
+backtest/his_rule_contrast.py - his 46 clicks + same-sitting controls; market = Exness 221 days + NQ 2025 H2 (unseen)
+
+PART A - LEVEL CONFIRMATIONS (agreement at his 46 clicks | market race win, points after cost)
+  S1 + BOUNCE 1m        his  2/ 3 | Exness  51.3% of  16765 (t +2.23), pts -2.00 (t -26.72)  NQ25  51.6% of   8037 (t +1.47), pts -0.31 (t -2.34)
+  S1 + ROOM 1m          his  5/ 5 | Exness  49.9% of  31259 (t -0.15), pts -2.17 (t -41.47)  NQ25  51.0% of   8750 (t +1.29), pts -0.36 (t -3.29)
+  S1 + BOUNCE&ROOM 1m   his  2/ 2 | Exness  51.1% of   5731 (t +1.31), pts -2.01 (t -17.44)  NQ25  52.4% of   1837 (t +1.33), pts -0.14 (t -0.55)
+  S1 + BOUNCE 4h        his  4/ 5 | Exness  49.2% of  15847 (t -1.47), pts -2.27 (t -29.89)  NQ25  49.8% of   8085 (t -0.17), pts -0.53 (t -3.09)
+  S1 + ROOM 4h          his  6/ 7 | Exness  49.3% of  30527 (t -1.39), pts -2.26 (t -33.54)  NQ25  49.9% of   8350 (t -0.10), pts -0.52 (t -3.30)
+  S1 + BOUNCE&ROOM 4h   his  0/ 0 | Exness  50.2% of   6324 (t +0.16), pts -2.14 (t -16.06)  NQ25  49.9% of   2023 (t -0.06), pts -0.50 (t -1.67)
+  S1 + BOUNCE yday      his  3/ 3 | Exness  50.4% of  17210 (t +0.61), pts -2.12 (t -23.99)  NQ25  48.2% of   6750 (t -1.23), pts -0.75 (t -3.78)
+  S1 + ROOM yday        his  5/ 5 | Exness  49.6% of  34677 (t -0.86), pts -2.22 (t -37.65)  NQ25  49.6% of   8353 (t -0.31), pts -0.55 (t -3.24)
+  S1 + BOUNCE&ROOM yday his  3/ 3 | Exness  50.4% of  16182 (t +0.62), pts -2.11 (t -23.16)  NQ25  48.2% of   4315 (t -1.05), pts -0.76 (t -3.18)
+  S2 + BOUNCE 1m        his  1/ 1 | Exness  51.0% of   6550 (t +1.57), pts -2.01 (t -23.19)  NQ25  51.0% of   4345 (t +1.18), pts -0.37 (t -3.75)
+  S2 + ROOM 1m          his  3/ 3 | Exness  50.8% of  12828 (t +1.74), pts -2.05 (t -32.89)  NQ25  50.8% of   5094 (t +1.10), pts -0.39 (t -3.95)
+  S2 + BOUNCE&ROOM 1m   his  1/ 1 | Exness  50.8% of   2357 (t +0.80), pts -2.03 (t -14.30)  NQ25  52.9% of   1066 (t +1.68), pts -0.12 (t -0.52)
+  S2 + BOUNCE 4h        his  1/ 1 | Exness  49.2% of   6317 (t -1.19), pts -2.25 (t -25.30)  NQ25  50.1% of   4775 (t +0.13), pts -0.48 (t -4.07)
+  S2 + ROOM 4h          his  4/ 5 | Exness  49.4% of  12541 (t -1.35), pts -2.24 (t -35.35)  NQ25  49.8% of   4354 (t -0.21), pts -0.54 (t -4.17)
+  S2 + BOUNCE&ROOM 4h   his  0/ 0 | Exness  49.5% of   2424 (t -0.44), pts -2.21 (t -15.45)  NQ25  49.1% of   1112 (t -0.45), pts -0.62 (t -2.29)
+  S2 + BOUNCE yday      his  2/ 2 | Exness  50.2% of   6977 (t +0.24), pts -2.15 (t -24.94)  NQ25  49.5% of   2645 (t -0.40), pts -0.57 (t -3.64)
+  S2 + ROOM yday        his  2/ 2 | Exness  50.5% of  13945 (t +1.06), pts -2.09 (t -32.13)  NQ25  50.0% of   3779 (t +0.04), pts -0.50 (t -3.66)
+  S2 + BOUNCE&ROOM yday his  2/ 2 | Exness  50.2% of   6766 (t +0.30), pts -2.14 (t -24.61)  NQ25  49.4% of   1888 (t -0.50), pts -0.59 (t -3.41)
+  S3 + BOUNCE 1m        his  1/ 1 | Exness  49.8% of   4769 (t -0.28), pts -2.19 (t -20.03)  NQ25  51.5% of   3088 (t +1.49), pts -0.31 (t -2.35)
+  S3 + ROOM 1m          his  2/ 2 | Exness  50.1% of   8633 (t +0.14), pts -2.15 (t -24.96)  NQ25  49.6% of   3343 (t -0.44), pts -0.56 (t -4.47)
+  S3 + BOUNCE&ROOM 1m   his  1/ 1 | Exness  51.2% of   1734 (t +1.01), pts -1.99 (t -11.93)  NQ25  48.3% of    770 (t -0.96), pts -0.72 (t -3.00)
+  S3 + BOUNCE 4h        his  1/ 1 | Exness  48.7% of   4525 (t -1.62), pts -2.34 (t -21.04)  NQ25  51.0% of   3438 (t +1.00), pts -0.38 (t -2.72)
+  S3 + ROOM 4h          his  3/ 4 | Exness  49.5% of   8886 (t -0.86), pts -2.23 (t -26.04)  NQ25  50.1% of   3004 (t +0.09), pts -0.51 (t -3.56)
+  S3 + BOUNCE&ROOM 4h   his  0/ 0 | Exness  50.0% of   1776 (t +0.00), pts -2.16 (t -12.15)  NQ25  50.8% of    778 (t +0.39), pts -0.43 (t -1.62)
+  S3 + BOUNCE yday      his  1/ 1 | Exness  50.1% of   4919 (t +0.18), pts -2.14 (t -21.21)  NQ25  48.4% of   1943 (t -1.42), pts -0.73 (t -4.74)
+  S3 + ROOM yday        his  1/ 1 | Exness  50.1% of   9838 (t +0.11), pts -2.15 (t -26.93)  NQ25  49.4% of   2674 (t -0.49), pts -0.58 (t -3.68)
+  S3 + BOUNCE&ROOM yday his  1/ 1 | Exness  50.0% of   4744 (t +0.00), pts -2.16 (t -20.97)  NQ25  48.9% of   1370 (t -0.76), pts -0.65 (t -3.35)
+  S4 + BOUNCE 1m        his  1/ 1 | Exness  50.3% of  11099 (t +0.61), pts -2.10 (t -29.92)  NQ25  51.1% of   7246 (t +1.63), pts -0.31 (t -3.70)
+  S4 + ROOM 1m          his  7/11 | Exness  50.5% of  23662 (t +1.46), pts -2.09 (t -44.32)  NQ25  50.9% of   9218 (t +1.57), pts -0.37 (t -4.63)
+  S4 + BOUNCE&ROOM 1m   his  1/ 1 | Exness  50.9% of   3389 (t +0.98), pts -2.02 (t -15.44)  NQ25  50.1% of   1471 (t +0.07), pts -0.48 (t -2.54)
+  S4 + BOUNCE 4h        his  3/ 3 | Exness  49.8% of  11137 (t -0.43), pts -2.19 (t -31.50)  NQ25  50.0% of   7981 (t +0.05), pts -0.49 (t -5.27)
+  S4 + ROOM 4h          his  2/ 6 | Exness  49.8% of  22246 (t -0.58), pts -2.19 (t -40.40)  NQ25  50.6% of   7101 (t +0.86), pts -0.41 (t -4.59)
+  S4 + BOUNCE&ROOM 4h   his  0/ 0 | Exness  50.0% of   4153 (t +0.01), pts -2.15 (t -18.08)  NQ25  49.1% of   1741 (t -0.72), pts -0.61 (t -3.67)
+  S4 + BOUNCE yday      his  4/ 6 | Exness  50.3% of  12338 (t +0.51), pts -2.12 (t -28.90)  NQ25  50.2% of   4596 (t +0.19), pts -0.47 (t -4.34)
+  S4 + ROOM yday        his  5/ 8 | Exness  49.9% of  24636 (t -0.36), pts -2.18 (t -41.63)  NQ25  50.4% of   6453 (t +0.66), pts -0.43 (t -5.49)
+  S4 + BOUNCE&ROOM yday his  4/ 6 | Exness  50.4% of  11981 (t +0.67), pts -2.11 (t -28.39)  NQ25  50.3% of   3299 (t +0.31), pts -0.45 (t -3.97)
+  S5 + BOUNCE 1m        his  5/ 7 | Exness  50.6% of  29479 (t +1.37), pts -2.09 (t -33.85)  NQ25  51.3% of  18984 (t +1.92), pts -0.36 (t -4.53)
+  S5 + ROOM 1m          his 11/17 | Exness  49.6% of  55208 (t -1.26), pts -2.21 (t -56.75)  NQ25  50.2% of  21284 (t +0.42), pts -0.48 (t -7.18)
+  S5 + BOUNCE&ROOM 1m   his  3/ 4 | Exness  50.9% of   9909 (t +1.27), pts -2.03 (t -21.22)  NQ25  49.8% of   4415 (t -0.16), pts -0.51 (t -3.54)
+  S5 + BOUNCE 4h        his  6/ 9 | Exness  49.3% of  28181 (t -1.45), pts -2.25 (t -36.10)  NQ25  49.5% of  20941 (t -0.66), pts -0.59 (t -5.69)
+  S5 + ROOM 4h          his 11/17 | Exness  49.2% of  54593 (t -2.13), pts -2.28 (t -45.13)  NQ25  50.1% of  18648 (t +0.13), pts -0.50 (t -4.78)
+  S5 + BOUNCE&ROOM 4h   his  1/ 2 | Exness  49.9% of  11326 (t -0.07), pts -2.17 (t -19.79)  NQ25  49.1% of   4922 (t -0.69), pts -0.64 (t -3.63)
+  S5 + BOUNCE yday      his  5/ 8 | Exness  50.1% of  30666 (t +0.13), pts -2.16 (t -32.21)  NQ25  49.9% of  12464 (t -0.13), pts -0.53 (t -3.68)
+  S5 + ROOM yday        his  8/10 | Exness  49.5% of  61422 (t -1.49), pts -2.24 (t -49.21)  NQ25  49.7% of  17603 (t -0.34), pts -0.53 (t -5.05)
+  S5 + BOUNCE&ROOM yday his  5/ 7 | Exness  50.2% of  29886 (t +0.37), pts -2.14 (t -31.02)  NQ25  49.4% of   9104 (t -0.53), pts -0.59 (t -3.81)
+  cells winning > 52% on both sets: 0 of 45;  passing: 0
+
+PART B - HIS-AGREE clicks vs the same sittings' moments where the rule fired (NEAR)
+  features compared: 92 (rule x aligned feature); smallest Holm 1.000
+   S2 abs_m60      his-agree  8 vs near  372: rank 0.30  p 0.0502  Holm 1.000
+   S4 room_4h      his-agree 15 vs near  625: rank 0.36  p 0.0699  Holm 1.000
+   S2 al_vs_vwap   his-agree  8 vs near  372: rank 0.31  p 0.0728  Holm 1.000
+   S5 al_1m_mom15  his-agree 28 vs near 1616: rank 0.42  p 0.1247  Holm 1.000
+   S4 ext_age      his-agree 16 vs near  673: rank 0.39  p 0.1329  Holm 1.000
+   S2 4h_atr       his-agree  8 vs near  372: rank 0.35  p 0.1353  Holm 1.000
+   S4 al_rsi4h     his-agree 16 vs near  673: rank 0.58  p 0.2633  Holm 1.000
+   S5 al_1m_mom60  his-agree 28 vs near 1616: rank 0.44  p 0.2667  Holm 1.000
+   S4 AGE          his-agree 16 vs near  632: rank 0.42  p 0.2710  Holm 1.000
+   S5 al_rsi1m     his-agree 28 vs near 1616: rank 0.44  p 0.3062  Holm 1.000
+
+  TOP 20 differences (his clicks only, no market outcome used), read ONCE on the market:
+   z +4.95  S5 & AGE q5-q5 & 4h_atr q4-q5  (his-agree 7) | Exness  49.0% of  11110 (t -1.40), pts -2.29 (t -23.14)  NQ25  50.1% of    972 (t +0.05), pts -0.47 (t -1.75)
+   z +4.92  S1 & N30 q2-q2 & al_vs_vwap q2-q5  (his-agree 6) | Exness  49.5% of  13826 (t -0.76), pts -2.24 (t -23.09)  NQ25  49.2% of   5663 (t -0.90), pts -0.61 (t -5.44)
+   z +4.55  S1 & N30 q2-q2 & BIG5 q1-q3  (his-agree 6) | Exness  49.5% of  12028 (t -0.71), pts -2.22 (t -24.90)  NQ25  48.6% of   4494 (t -1.28), pts -0.69 (t -4.72)
+   z +4.49  S5 & AGE q5-q5 & abs_m60 q3-q3  (his-agree 6) | Exness  49.5% of   5736 (t -0.70), pts -2.24 (t -21.76)  NQ25  49.1% of   3003 (t -0.78), pts -0.61 (t -4.00)
+   z +4.38  S1 & N30 q2-q2 & abs_m60 q2-q5  (his-agree 6) | Exness  49.4% of  14193 (t -1.03), pts -2.25 (t -26.76)  NQ25  48.5% of   4440 (t -1.71), pts -0.70 (t -5.89)
+   z +4.12  S1 & N30 q2-q2 & tod q1-q3  (his-agree 6) | Exness  49.5% of  11926 (t -0.69), pts -2.22 (t -23.96)  NQ25  48.7% of   4519 (t -1.21), pts -0.69 (t -4.57)
+   z +4.07  S1 & al_1m_mom15 q3-q3 & behind_yday q3-q4  (his-agree 6) | Exness  49.1% of   6664 (t -1.08), pts -2.29 (t -19.44)  NQ25  48.6% of   3124 (t -0.88), pts -0.69 (t -3.26)
+   z +4.03  S1 & N30 q2-q3 & al_rsi4h q1-q2  (his-agree 6) | Exness  49.1% of  14319 (t -1.41), pts -2.30 (t -24.82)  NQ25  47.8% of   4602 (t -1.51), pts -0.82 (t -4.09)
+   z +3.98  S1 & al_rsi1m q1-q1 & pace q3-q4  (his-agree 6) | Exness  50.2% of   6923 (t +0.27), pts -2.14 (t -20.41)  NQ25  51.4% of   1330 (t +1.03), pts -0.29 (t -1.59)
+   z +3.89  S1 & N30 q2-q2 & al_1m_mom15 q1-q4  (his-agree 6) | Exness  49.8% of  13459 (t -0.28), pts -2.20 (t -22.07)  NQ25  48.7% of   5355 (t -1.43), pts -0.68 (t -5.67)
+   z +3.80  S1 & N30 q2-q2 & tod q1-q4  (his-agree 6) | Exness  49.7% of  14968 (t -0.52), pts -2.20 (t -26.01)  NQ25  48.3% of   5475 (t -1.75), pts -0.74 (t -5.60)
+   z +3.80  S1 & AGE q5-q5 & 4h_atr q4-q5  (his-agree 6) | Exness  48.9% of   6304 (t -1.14), pts -2.30 (t -17.66)  NQ25  52.6% of    460 (t +0.85), pts -0.13 (t -0.31)
+   z +3.73  S1 & AGE q5-q5 & pace q3-q5  (his-agree 8) | Exness  49.9% of   9581 (t -0.14), pts -2.19 (t -23.68)  NQ25  50.5% of   2770 (t +0.35), pts -0.45 (t -2.56)
+   z +3.68  S1 & AGE q5-q5 & al_vs_vwap q2-q4  (his-agree 6) | Exness  50.6% of   9037 (t +0.66), pts -2.10 (t -16.66)  NQ25  50.6% of   4917 (t +0.43), pts -0.43 (t -2.38)
+   z +3.68  S5 & al_1m_mom15 q2-q3 & abs_m60 q5-q5  (his-agree 6) | Exness  50.2% of   8817 (t +0.46), pts -2.13 (t -29.91)  NQ25  49.7% of   2904 (t -0.33), pts -0.54 (t -4.12)
+   z +3.68  S5 & al_rsi1m q1-q1 & BIG5 q2-q3  (his-agree 6) | Exness  49.8% of  12232 (t -0.37), pts -2.19 (t -28.16)  NQ25  51.3% of   6682 (t +1.36), pts -0.32 (t -2.51)
+   z +3.67  S1 & N30 q2-q3 & BIG5 q2-q3  (his-agree 7) | Exness  48.8% of  16074 (t -2.38), pts -2.33 (t -32.07)  NQ25  48.7% of   6259 (t -1.32), pts -0.68 (t -5.13)
+   z +3.64  S1 & N30 q2-q2  (his-agree 6) | Exness  49.4% of  17342 (t -0.94), pts -2.25 (t -26.34)  NQ25  48.6% of   6040 (t -1.57), pts -0.69 (t -6.11)
+   z +3.58  S4 & al_1m_mom60 q3-q4 & behind_4h q1-q3  (his-agree 6) | Exness  49.4% of  13334 (t -1.47), pts -2.24 (t -39.83)  NQ25  49.5% of  10789 (t -0.77), pts -0.55 (t -7.24)
+   z +3.52  S5 & room_1m q1-q2 & ext_age q5-q5  (his-agree 6) | Exness  49.1% of  10515 (t -1.42), pts -2.31 (t -26.92)  NQ25  49.3% of   7073 (t -0.90), pts -0.65 (t -6.83)
+  passing (both sets, Holm over the 20 on the weaker set's points t): 0
+
+  PREDICTIONS
+   C1 no feature separates at Holm < 0.05 -> RIGHT
+   C2 no level confirmation > 52% on both sets -> RIGHT
+   C3 no contrast combination passes -> RIGHT

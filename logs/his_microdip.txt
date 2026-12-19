@@ -1,0 +1,24 @@
+backtest/his_microdip.py, 2026-12-06 14:52 UTC; Exness USTECm ticks; TUNE 109 days, HOLDOUT 73 (from 2026-06-04), FRESH 49; +-7 race, net of the spread at entry
+
+   cell              TUNE n    win    BE    net     t HOLDOUT n    win    BE    net     t   FRESH n    win    BE    net     t
+   S(0.5,0.4)         89672  49.9%   66%  -2.21 -80.4     63183  50.2%   66%  -2.18 -18.7     38627  49.9%   58%  -1.13 -34.4
+   S(1,0.75)          74258  49.5%   66%  -2.26 -80.5     54604  50.1%   66%  -2.23 -18.6     33687  50.1%   58%  -1.11 -28.8
+   S(2,1.5)           44441  49.8%   66%  -2.23 -55.1     36004  49.9%   67%  -2.39 -19.1     21950  50.1%   58%  -1.11 -18.4
+   R(1)               99747  50.6%   66%  -2.11 -73.4     68610  50.3%   66%  -2.17 -17.2     41546  50.4%   58%  -1.07 -30.1
+   R(2)               85010  50.3%   66%  -2.15 -73.6     60119  50.5%   66%  -2.19 -17.2     36479  50.0%   58%  -1.12 -27.2
+   R(4)               54027  50.7%   66%  -2.11 -57.9     41507  50.9%   67%  -2.25 -16.2     24805  49.6%   58%  -1.18 -26.9
+
+   AT HIS CLICKS (statement clicks on the Exness days): fires with his side / against him / clicks, vs the share of all seconds it fires
+   S(0.5,0.4)     with him   7, against   3, of  42 clicks (16.7% with him) | fires at 23.4% of seconds -> enrichment with his side x1.42
+   S(1,0.75)      with him   5, against   1, of  42 clicks (11.9% with him) | fires at 14.1% of seconds -> enrichment with his side x1.69
+   S(2,1.5)       with him   1, against   0, of  42 clicks ( 2.4% with him) | fires at  5.7% of seconds -> enrichment with his side x0.84
+   R(1)           with him  14, against  12, of  42 clicks (33.3% with him) | fires at 53.0% of seconds -> enrichment with his side x1.26
+   R(2)           with him  10, against  11, of  42 clicks (23.8% with him) | fires at 32.2% of seconds -> enrichment with his side x1.48
+   R(4)           with him   6, against   8, of  42 clicks (14.3% with him) | fires at 13.5% of seconds -> enrichment with his side x2.11
+
+PREDICTIONS
+  D1 S(0.5,0.4) with his side enriched >= 1.5x (x1.42) -> WRONG
+  D2 no cell >= 56% on TUNE and HOLDOUT, every net < 0 -> RIGHT
+  D3 R cells win 47-53% everywhere -> RIGHT
+
+VERDICT: NO EDGE - the micro-dip is not a rule

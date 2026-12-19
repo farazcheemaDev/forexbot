@@ -1,0 +1,4 @@
+backtest/nq_tick_read.py - 176,284 decisions of 2026 (every 60 s, 04:00-16:00 New York), up first 49.8%; 69 of his clicks
+  learn Jan-Jun -> test Jul-Dec: all 49.7%  surest 1% 51.0%  surest 0.1% 53.5%  (always 'up' 49.5%; val loss 0.6931)  | agrees with his side 50% of 38
+  learn Jul-Dec -> test Jan-Jun: all 50.0%  surest 1% 47.1%  surest 0.1% 44.0%  (always 'up' 50.1%; val loss 0.6932)  | agrees with his side 48% of 31
+  his clicks, both halves: the tick-reading network agrees with his side 34 of 69 = 49%  (p 1.00)

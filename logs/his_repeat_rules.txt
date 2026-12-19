@@ -1,0 +1,7 @@
+backtest/his_repeat_rules.py - 225 tick days, every 5 s 10:00-19:00 NY, his sittings out
+
+   rule        trades  mid race  after spread  pts/trade     mid half1 / half2
+   R-REPEAT     20894     49.6%         43.5%      -1.90          49.8% / 49.5%
+   R-FLIP       24817     49.9%         43.5%      -1.91          49.7% / 50.1%
+
+[exited with code 0]

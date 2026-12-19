@@ -1,0 +1,11 @@
+backtest/his_quiet_extreme.py, 2026-11-26 23:17 UTC; +-7 race, 10 min, Exness mid
+
+   seen  QUIET FADE      n   191  won  48.7%  day-mean  47.4% (se  6.7)  days 28
+   seen  ACTIVE FOLLOW   n  2735  won  48.3%  day-mean  44.1% (se  1.8)  days 120
+   fresh QUIET FADE      n    66  won  60.6%  day-mean  66.7% (se 16.9)  days 6
+   fresh ACTIVE FOLLOW   n   900  won  48.2%  day-mean  49.9% (se  3.9)  days 27
+
+PREDICTIONS
+  Q1 quiet fade 46-55% on both day sets -> WRONG
+  Q2 active follow 46-55% on both day sets -> RIGHT
+  LEAD (58%+ on both sets, n >= 100): none

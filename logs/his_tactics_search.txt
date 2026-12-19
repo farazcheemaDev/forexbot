@@ -1,0 +1,19 @@
+backtest/his_tactics_search.py - 34 entry tactics x flip x 368 filters x 6 exits
+  exhaustive 0-1 filter rules: 150552
+  combinations evaluated: 319468
+
+TRAIN best five (points a trade after the 2.16 spread):
+  +7.84 pts x 40 (day t +13240582904469252.0)  D4 & 1m_rsi in q5-q5 & 1m_mom15 >= p90 & RETRACE in q3-q4 & tod <= p10  | exit E4 +10 / 300 s
+  +7.84 pts x 31 (day t +46708386105011928.0)  D4 & 1m_mom15 >= p90 & AGE in q1-q3 & RETRACE in q3-q3 & tod <= p10  | exit E4 +10 / 300 s
+  +7.84 pts x 31 (day t +15913200193031944.0)  A3 FLIPPED & d_4h_sup in q5-q5 & d_1m_res in q5-q5 & vs_vwap in q1-q1  | exit E4 +10 / 300 s
+  +7.84 pts x 31 (day t +15913200193031944.0)  A3 FLIPPED & d_4h_sup in q5-q5 & vs_vwap in q1-q1 & vs_vwap in q1-q2 & RETRACE in q3-q5  | exit E4 +10 / 300 s
+  +7.84 pts x 31 (day t +15913200193031944.0)  A3 FLIPPED & d_4h_sup in q5-q5 & vs_vwap in q1-q1 & RETRACE in q3-q5  | exit E4 +10 / 300 s
+
+THE PICK (best of the top 200 on validation): A1 & d_y_low in q5-q5 & 4h_atr >= p90 & V10 in q2-q5 & pace in q1-q4  | exit E4 +10 / 300 s
+  train: +7.54 points a trade after costs on 28 trades (day t +27.44)
+  val  : +7.84 points a trade after costs on 12 trades (day t +nan)
+  test : +1.56 points a trade after costs on 18 trades (day t +0.50)
+  nq   : -11.33 points a trade after costs on 30 trades (day t -1.32)
+  -> no pass
+
+of the top 200 by train, 33 have >= 20 trades on both; 0 pass both

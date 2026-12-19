@@ -1,0 +1,21 @@
+backtest/his_level_behaviour.py - 44 of his 2026 clicks were AT a level (outer quarter of the last 60-min range); he went through it (BREAK) 20 times, against it (HOLD) 24; his race wins 91%
+  5,530 at-the-level moments of his sittings: the level broke (7 through first) 52.4%
+
+  (1) behaviour before his BREAK vs his HOLD trades (median)        | (2) at all moments: the textbook call wins (break vs hold)
+   touches    break    1.00  hold    0.50  p 0.31           | 53.6% of 2,325
+   near_s     break   41.50  hold    6.00  p 0.14           | 54.0% of 2,557
+   dist       break    0.34  hold   14.44  p 0.18           | 52.2% of 5,530
+   poke       break    1.00  hold    0.00  p 0.05           | 51.2% of 1,528
+   failed     break    0.00  hold    0.00  p nan           | 44.6% of 233
+   push30     break    2.33  hold   -1.45  p 0.04           | 50.3% of 5,482
+   lows_rise  break    1.97  hold    1.31  p 0.91           | 47.6% of 5,524
+   pace       break    0.99  hold    1.12  p 0.22           | 51.8% of 5,530
+   Holm (1): touches 0.92, near_s 0.86, dist 0.88, poke 0.32, failed 1.00, push30 0.30, lows_rise 1.00, pace 0.90
+
+  model on all 8 behaviours, fitted on half the days, read on the other half (20 splits): 50.0% (always guessing the commoner outcome 52.4%)
+  (3) that model's hold / break call at his clicks agrees with his choice 52% (23 of 44)
+
+  PREDICTIONS
+   B1 nothing separates his BREAK / HOLD after Holm -> RIGHT (smallest 0.30)
+   B2 nothing calls hold / break above 55% held out -> RIGHT (model 50.0%)
+   B3 model agrees with him 40-60% -> RIGHT (52%)

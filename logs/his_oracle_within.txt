@@ -1,0 +1,12 @@
+clicks 70
+match m60 +-2 pts within sitting, race +-5: his  73.1%  same-endpoint same-sitting  68.3%  n 67  z +0.98
+match m60 +-2 pts within sitting, race +-7: his  86.4%  same-endpoint same-sitting  70.9%  n 66  z +3.39
+match m60 +-2 pts within sitting, race +-10: his  84.8%  same-endpoint same-sitting  72.5%  n 66  z +2.79
+match m90 +-2 pts within sitting, race +-5: his  73.0%  same-endpoint same-sitting  65.6%  n 63  z +1.37
+match m90 +-2 pts within sitting, race +-7: his  87.1%  same-endpoint same-sitting  69.5%  n 62  z +3.50
+match m90 +-2 pts within sitting, race +-10: his  83.9%  same-endpoint same-sitting  71.6%  n 62  z +2.65
+match m120 +-2 pts within sitting, race +-5: his  72.6%  same-endpoint same-sitting  64.0%  n 62  z +1.54
+match m120 +-2 pts within sitting, race +-7: his  88.5%  same-endpoint same-sitting  65.8%  n 61  z +4.27
+match m120 +-2 pts within sitting, race +-10: his  83.6%  same-endpoint same-sitting  68.6%  n 61  z +3.03
+m90 / r7 day-clustered: mean diff +16.1 pts, t +3.49, days 32, days positive 78%
+ended >= +7 at 90 s: his -7-first 3.6% (1 of 28), same-sitting same-endpoint 12.9%  P(<= his) 0.125

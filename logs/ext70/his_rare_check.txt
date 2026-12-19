@@ -1,0 +1,44 @@
+backtest/his_rare_check.py - rule: C2 & d_y_high in q2-q3 & V10 in q1-q3 & BIG5 in q1-q2 & pace in q5-q5
+
+train: 126/181 = 69.6% on 76 days; best 3 days hold 9 wins; without them 117/172 = 68%
+   by side: sell 68% of 31, buy 70% of 150
+   points the rule's way: +90 s +2.22 (right 60%), +300 s +2.05; after the 2.16 spread at +90 s +0.06
+   mirror (flipped): 55/181 = 30.4%
+   by month: 2026-01 69% of 29, 2026-02 74% of 19, 2026-03 72% of 32, 2026-04 62% of 39, 2026-05 85% of 33, 2026-06 60% of 25, 2026-07 50% of 4
+
+val: 33/54 = 61.1% on 22 days; best 3 days hold 8 wins; without them 25/45 = 56%
+   by side: sell 75% of 12, buy 57% of 42
+   points the rule's way: +90 s +3.19 (right 59%), +300 s +6.15; after the 2.16 spread at +90 s +1.03
+   mirror (flipped): 21/54 = 38.9%
+   by month: 2026-07 71% of 14, 2026-08 62% of 29, 2026-09 45% of 11
+
+test: 25/34 = 73.5% on 16 days; best 3 days hold 8 wins; without them 17/26 = 65%
+   by side: sell 62% of 8, buy 77% of 26
+   points the rule's way: +90 s +4.44 (right 71%), +300 s +0.32; after the 2.16 spread at +90 s +2.28
+   mirror (flipped): 9/34 = 26.5%
+   by month: 2026-09 64% of 11, 2026-10 83% of 18, 2026-11 60% of 5
+
+fresh: 5/7 = 71.4% on 4 days; best 3 days hold 4 wins; without them 1/1 = 100%
+   by side: sell 100% of 1, buy 67% of 6
+D:\forexbot\backtest\his_rare_check.py:100: RuntimeWarning: Mean of empty slice
+  pr(f"   points the rule's way: +90 s {p90.mean():+.2f} (right {np.mean(p90 > 0) * 100:.0f}%), +300 s {p300.mean():+.2f};"
+C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\_core\_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\_core\fromnumeric.py:3862: RuntimeWarning: Mean of empty slice
+  return _methods._mean(a, axis=axis, dtype=dtype,
+D:\forexbot\backtest\his_rare_check.py:101: RuntimeWarning: Mean of empty slice
+  f" after the 2.16 spread at +90 s {p90.mean() - 2.16:+.2f}")
+   points the rule's way: +90 s +nan (right nan%), +300 s +nan; after the 2.16 spread at +90 s +nan
+   mirror (flipped): 2/7 = 28.6%
+   by month: 2026-11 75% of 4, 2026-12 67% of 3
+
+ROBUSTNESS on test (train / val / test win, trades):
+   without d_y_high in q2-q3      60% of 373 | 56% of 127 | 51% of 125
+   without V10 in q1-q3           57% of 194 | 52% of 56 | 61% of 36
+   without BIG5 in q1-q2          65% of 240 | 54% of 80 | 70% of 63
+   without pace in q5-q5          54% of 207 | 66% of 64 | 47% of 38
+
+THE TEST PERIOD: is it easy for this family?
+   C2 alone         train 53% of 393 | val 40% of 135 | test 48% of 133
+   C2 & pace q5     train 55% of 393 | val 48% of 135 | test 48% of 132
+   300 random 3-condition rules on test (255 with >= 10 trades): median 49.5%, share >= 60% 9%

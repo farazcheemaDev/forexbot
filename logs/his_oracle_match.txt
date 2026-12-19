@@ -1,0 +1,108 @@
+his clicks with 30 min of ticks after: 70 on 37 days; moments 10500
+
+HIS FINGERPRINT (Exness mid, points his way / race win rate), se by day bootstrap
+       m5     m10     m15     m30     m60     m90    m120    m180    m240    m300    m600      r2      r3      r5      r7     r10     r12     r15
+    +1.59   +2.21   +2.69   +5.12   +7.03   +8.16   +6.80   +6.06   +5.09   +5.42   +6.03     60%     71%     74%     87%     86%     85%     81%
+     0.63    0.47    0.51    0.81    1.20    0.99    1.79    2.01    2.26    1.98    3.48    4.6     5.4     4.8     3.7     3.4     4.1     4.8 
+
+PERFECT oracles (always right), same columns
+   P5      +2.35   +2.38   +2.38   +2.40   +2.28   +2.10   +2.04   +2.20   +2.19   +2.32   +2.49     77%     76%     70%     66%     61%     60%     58%
+   P10     +1.73   +3.36   +3.36   +3.39   +3.13   +3.00   +3.02   +3.20   +3.22   +3.38   +3.42     75%     78%     75%     70%     65%     64%     61%
+   P15     +1.42   +2.77   +4.14   +4.19   +4.09   +3.95   +3.87   +4.21   +4.19   +4.16   +4.29     72%     77%     77%     74%     69%     67%     64%
+   P30     +1.07   +2.03   +3.04   +5.83   +5.65   +5.73   +5.58   +5.71   +5.49   +5.44   +5.79     66%     73%     78%     78%     74%     72%     69%
+   P45     +0.85   +1.61   +2.44   +4.72   +6.87   +7.12   +7.03   +7.09   +6.90   +7.00   +7.11     63%     69%     77%     79%     76%     75%     72%
+   P60     +0.71   +1.37   +2.12   +4.10   +8.06   +8.17   +8.17   +8.16   +8.08   +8.11   +8.01     61%     66%     74%     77%     77%     76%     74%
+   P90     +0.60   +1.14   +1.73   +3.43   +6.67  +10.05  +10.10   +9.98  +10.04  +10.07  +10.12     60%     63%     71%     75%     78%     78%     77%
+   P120    +0.46   +0.96   +1.49   +2.92   +5.84   +8.77  +11.67  +11.73  +11.73  +11.86  +11.50     58%     61%     67%     72%     77%     79%     79%
+   P180    +0.46   +0.93   +1.35   +2.50   +4.83   +7.17   +9.64  +14.37  +14.37  +14.74  +14.78     57%     60%     66%     70%     77%     79%     81%
+   P300    +0.30   +0.66   +0.96   +1.81   +3.65   +5.51   +7.38  +11.34  +14.82  +18.49  +18.53     56%     58%     62%     67%     73%     76%     81%
+   P600    +0.25   +0.50   +0.73   +1.42   +2.76   +3.92   +5.17   +7.89  +10.68  +13.30  +25.05     54%     56%     58%     62%     67%     71%     75%
+   P900    +0.24   +0.45   +0.66   +1.15   +2.01   +3.05   +3.87   +5.85   +7.73  +10.03  +19.79     53%     55%     57%     61%     65%     67%     69%
+   P1800   +0.19   +0.39   +0.60   +1.07   +2.12   +3.17   +4.05   +6.12   +7.99   +9.64  +16.49     53%     54%     56%     59%     62%     64%     67%
+   C1      +0.01   +0.10   +0.25   +1.19   +4.18   +7.17   +7.99   +7.90   +7.95   +7.98   +7.89     52%     54%     59%     63%     67%     68%     68%
+   C1now   +1.15   +2.03   +2.80   +4.27   +5.22   +5.36   +5.31   +5.50   +5.37   +5.52   +5.83     68%     73%     76%     77%     73%     71%     68%
+   C5now   +0.57   +1.10   +1.67   +2.87   +5.00   +6.85   +8.29  +10.49  +11.97  +12.96  +13.49     60%     63%     68%     71%     75%     77%     79%
+   F60     +0.67   +1.21   +1.88   +3.65   +7.40   +7.55   +7.44   +7.61   +7.63   +7.74   +7.90     61%     65%     73%     76%     75%     74%     72%
+   X30     +1.50   +2.73   +3.70   +5.24   +5.13   +5.06   +4.88   +5.17   +5.09   +5.13   +5.50     74%     81%     83%     79%     74%     72%     68%
+   X60     +1.14   +2.14   +3.09   +5.16   +7.17   +7.24   +7.10   +7.16   +7.09   +7.21   +7.19     68%     75%     83%     84%     80%     78%     74%
+   X120    +0.81   +1.55   +2.30   +4.17   +7.14   +9.35  +10.50  +10.37  +10.31  +10.24  +10.35     63%     68%     77%     82%     83%     82%     81%
+   X300    +0.51   +1.04   +1.55   +2.89   +5.39   +7.78   +9.91  +13.22  +15.40  +16.71  +17.00     59%     62%     68%     74%     81%     85%     87%
+   S3      +1.77   +2.41   +2.74   +3.16   +3.11   +2.95   +2.82   +2.96   +3.17   +3.46   +3.64     85%    100%     81%     73%     67%     65%     62%
+   S5      +1.63   +2.54   +3.15   +4.12   +4.67   +4.73   +4.65   +4.79   +4.81   +4.96   +5.37     72%     81%    100%     87%     77%     74%     69%
+   S10     +1.11   +1.99   +2.73   +4.29   +5.86   +6.90   +7.36   +8.31   +8.84   +9.39  +10.68     61%     67%     76%     86%    100%     93%     85%
+   S12     +0.97   +1.79   +2.51   +4.07   +5.91   +7.19   +7.96   +9.35  +10.15  +10.89  +12.33     60%     64%     73%     80%     92%    100%     91%
+   S15     +0.77   +1.47   +2.13   +3.66   +5.69   +7.40   +8.55  +10.30  +11.48  +12.39  +14.19     58%     61%     67%     74%     83%     89%    100%
+   S20     +0.60   +1.12   +1.64   +3.05   +5.18   +6.94   +8.42  +10.70  +12.07  +13.46  +16.12     56%     59%     62%     67%     73%     78%     86%
+
+ORACLES: perfect-knowledge +-7 race win, the accuracy q a noisy copy needs to match his 87%, and how well the REST of
+its curve then matches his (chi-square over 17 points, lower = better; ~17 = a fit within his noise)
+   oracle    perfect r7   q needed   chi2    predicted fingerprint at that q
+   P5          65.6%     cannot reach his rate even when always right
+   P10         70.3%     cannot reach his rate even when always right
+   P15         73.5%     cannot reach his rate even when always right
+   P30         77.7%     cannot reach his rate even when always right
+   P45         78.6%     cannot reach his rate even when always right
+   P60         77.5%     cannot reach his rate even when always right
+   P90         75.3%     cannot reach his rate even when always right
+   P120        72.4%     cannot reach his rate even when always right
+   P180        70.4%     cannot reach his rate even when always right
+   P300        66.7%     cannot reach his rate even when always right
+   P600        61.8%     cannot reach his rate even when always right
+   P900        60.6%     cannot reach his rate even when always right
+   P1800       59.2%     cannot reach his rate even when always right
+   C1          63.2%     cannot reach his rate even when always right
+   C1now       76.6%     cannot reach his rate even when always right
+   C5now       71.5%     cannot reach his rate even when always right
+   F60         75.5%     cannot reach his rate even when always right
+   X30         79.5%     cannot reach his rate even when always right
+   X60         84.2%     cannot reach his rate even when always right
+   X120        82.3%     cannot reach his rate even when always right
+   X300        74.1%     cannot reach his rate even when always right
+   S3          73.1%     cannot reach his rate even when always right
+   S5          86.9%     cannot reach his rate even when always right
+   S10         86.0%     cannot reach his rate even when always right
+   S12         80.3%     cannot reach his rate even when always right
+   S15         73.6%     cannot reach his rate even when always right
+   S20         66.7%     cannot reach his rate even when always right
+
+ENDPOINT-MATCHED controls: all moments both sides, reweighted to HIS distribution of the move at H (2-point bins)
+   match on       r2      r3      r5      r7     r10     r12     r15   (his: 60% 71% 74% 87% 86% 85% 81%)
+   m30           60%     63%     67%     69%     68%     67%     66%   (his clicks with no matching moment: 0)
+   m60           59%     63%     68%     71%     72%     72%     71%   (his clicks with no matching moment: 0)
+   m90           57%     59%     64%     68%     70%     71%     71%   (his clicks with no matching moment: 0)
+   m120          54%     56%     61%     64%     67%     68%     68%   (his clicks with no matching moment: 0)
+   m180          53%     55%     58%     61%     64%     65%     66%   (his clicks with no matching moment: 0)
+   ended >= +7 at 60 s: market loses the +-7 race first 12.5% of 4222; his 6.1% of 33
+   ended >= +7 at 90 s: market loses the +-7 race first 17.5% of 5209; his 2.9% of 34
+   ended >= +7 at 120 s: market loses the +-7 race first 21.0% of 5776; his 3.0% of 33
+
+ENDPOINT + PRE-CLICK matched (move at H in 2-pt bins x move over the last b s in 1-pt bins), race win rates
+   m60 x pre3      63%     66%     69%     72%     74%     74%     71%   (unmatched clicks 2)
+   m60 x pre5      61%     66%     72%     76%     76%     75%     73%   (unmatched clicks 2)
+   m60 x pre10     60%     64%     69%     70%     73%     72%     71%   (unmatched clicks 1)
+   m60 x pre30     55%     59%     65%     70%     70%     72%     72%   (unmatched clicks 1)
+   m90 x pre3      56%     60%     66%     70%     73%     72%     72%   (unmatched clicks 0)
+   m90 x pre5      58%     60%     66%     69%     71%     72%     72%   (unmatched clicks 2)
+   m90 x pre10     57%     61%     66%     69%     73%     74%     70%   (unmatched clicks 1)
+   m90 x pre30     57%     59%     64%     68%     72%     72%     73%   (unmatched clicks 0)
+   his pre-click moves his way (mean): pre3 -0.20  pre5 +0.69  pre10 +1.42  pre30 +0.83   | all moments both sides: 0 by symmetry
+   ended >= +7 at 90 s, by the move over the last 5 s before (market -7-first rate):
+      pre in ( -99, -2]: market  21.7% of  1306   his 8 trades, 0 lost
+      pre in (  -2,-0.5]: market  14.3% of   970   his 5 trades, 0 lost
+      pre in (-0.5,0.5]: market  11.5% of   803   his 9 trades, 0 lost
+      pre in ( 0.5,  2]: market  13.3% of   896   his 5 trades, 0 lost
+      pre in (   2, 99]: market  22.7% of  1234   his 7 trades, 1 lost
+   ended >= +7 at 90 s, by the move over the last 10 s before (market -7-first rate):
+      pre in ( -99, -2]: market  19.8% of  1664   his 6 trades, 0 lost
+      pre in (  -2,-0.5]: market  14.7% of   782   his 5 trades, 0 lost
+      pre in (-0.5,0.5]: market  13.7% of   563   his 7 trades, 0 lost
+      pre in ( 0.5,  2]: market  12.1% of   647   his 6 trades, 0 lost
+      pre in (   2, 99]: market  20.2% of  1553   his 10 trades, 1 lost
+
+WIGGLE (total variation on a 1-s grid, points), his clicks vs moments with the SAME move at 90 s (2-pt bins)
+   vpost90: his median 77.0; his rank among same-endpoint moments mean 0.749 (0.5 = ordinary, low = calmer), below median 3% of 70, p 7.1e-13
+   vpre60: his median 52.2; his rank among same-endpoint moments mean 0.752 (0.5 = ordinary, low = calmer), below median 3% of 70, p 5.2e-13
+   race win rates, matched on move at 90 s x pre-click wiggle (vpre60, terciles of all moments):
+         57%     59%     64%     68%     71%     71%     71%   his pre-click wiggle terciles: 0 22 48
+
+NOTE (2026-12-19): the WIGGLE ranks above pool all days; within each click's own sitting the pre-click wiggle ranks 0.52 (ordinary). The 0.75 is a day-mixing artifact. The within-sitting endpoint match is logs/his_oracle_within.txt.

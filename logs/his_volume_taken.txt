@@ -1,0 +1,44 @@
+backtest/his_volume_taken.py - his clicks with CME volume 54 (to 2026-10-29; race won 92%), controls for his side 1961, skipped moments (both sides) 3922
+
+A  RANK of his click among the same sitting's moments (> 0.5 = higher at his click; svol lined up to his side); sorted by p
+  fvol_15m   rank 0.61 (n 49)  p 0.015  Holm 0.163   median his +0.54  others +0.34
+  vtrend_1m  rank 0.60 (n 54)  p 0.030  Holm 0.300   median his +0.01  others -0.12
+  fvol_5m    rank 0.60 (n 46)  p 0.030  Holm 0.300   median his +0.04  others -0.15
+  rvol_5m    rank 0.43 (n 54)  p 0.047  Holm 0.375   median his -0.28  others -0.14
+  svol_5m    rank 0.43 (n 54)  p 0.068  Holm 0.475   median his -0.17  others +0.18
+  rvol_15m   rank 0.46 (n 54)  p 0.289  Holm 1.000   median his +0.31  others +0.31
+  svol_1m    rank 0.54 (n 54)  p 0.314  Holm 1.000   median his +0.17  others +0.07
+  vtrend_15m rank 0.48 (n 54)  p 0.442  Holm 1.000   median his +0.42  others +0.39
+  rvol_1m    rank 0.52 (n 54)  p 0.616  Holm 1.000   median his -0.11  others -0.16
+  vtrend_5m  rank 0.48 (n 54)  p 0.620  Holm 1.000   median his -0.23  others -0.09
+  svol_15m   rank 0.51 (n 54)  p 0.927  Holm 1.000   median his -0.14  others +0.06
+
+B / C  RACE WIN by third (thirds from all days, 293018 moment-sides on 208 days). rvol / vtrend / fvol: side = the last 1-min candle's direction (a push on high / low volume); svol: side = the side volume favours
+  feature    third  his n   his skipped n  skipped  all 1st  all 2nd
+  rvol_1m    top       13   92%       624    46.6%    49.5%    50.0%
+  rvol_1m    bottom     8  100%       547    53.0%    50.0%    49.4%
+  vtrend_1m  top       14  100%       590    47.5%    49.6%    50.1%
+  vtrend_1m  bottom     7   86%       562    47.7%    49.8%    49.4%
+  svol_1m    top       20   95%      1274    48.6%    49.5%    49.6%
+  svol_1m    bottom    15   93%      1274    51.4%    50.5%    50.4%
+  rvol_5m    top        8   88%       894    51.2%    49.7%    49.1%
+  rvol_5m    bottom     8   88%       390    48.2%    49.9%    50.1%
+  vtrend_5m  top        8   88%       900    50.4%    49.7%    49.1%
+  vtrend_5m  bottom     6  100%       359    45.7%    49.7%    50.1%
+  svol_5m    top       14  100%      1400    47.9%    49.0%    49.7%
+  svol_5m    bottom    24   88%      1400    52.1%    51.0%    50.3%
+  fvol_5m    top       14   93%       656    50.2%    48.8%    49.5%
+  fvol_5m    bottom     3  100%       323    48.0%    49.8%    49.7%
+  rvol_15m   top       14   86%      1030    50.3%    49.8%    49.1%
+  rvol_15m   bottom     6  100%       371    50.7%    50.0%    49.9%
+  vtrend_15m top       16   88%      1063    49.7%    49.8%    49.1%
+  vtrend_15m bottom     8  100%       490    48.4%    49.9%    50.1%
+  svol_15m   top       17   88%      1361    44.5%    49.5%    49.0%
+  svol_15m   bottom    18   94%      1361    55.5%    50.5%    51.0%
+  fvol_15m   top       19   89%       983    49.1%    49.9%    49.1%
+  fvol_15m   bottom     1  100%       362    50.3%    49.8%    49.9%
+
+  PREDICTIONS
+   V1 no volume feature at Holm < 0.05 -> RIGHT
+   V2 skipped thirds 45-55% -> WRONG
+   V3 all-days thirds 47-53% both halves -> RIGHT

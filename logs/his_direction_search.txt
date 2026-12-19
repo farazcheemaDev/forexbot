@@ -1,0 +1,27 @@
+backtest/his_direction_search.py - 168475 market moments, median spread 2.16 points (round-trip cost)
+
+HIS CLICKS, direction only (Exness mid):
+  + 30 s: right 71% of 52, mean +5.7 points his way
+  + 90 s: right 77% of 52, mean +8.0 points his way
+  +300 s: right 63% of 52, mean +3.9 points his way
+
+=== DIRECTION AT +30 s (66797 rules) ===
+  train: right  52.8% of  15964  mean +0.16 pts (day t +2.35) on 131 days  -> after the 2.2-point spread -2.00
+  val  : right  53.2% of   5924  mean +0.21 pts (day t +2.28) on 45 days  -> after the 2.2-point spread -1.95
+  test : right  51.4% of   5233  mean -0.14 pts (day t +0.01) on 45 days  -> after the 2.2-point spread -2.30
+  rule: F1 FLIPPED & 1m_mom60 in q1-q4 & pace in q5-q5
+  top 100 by train, on TEST: median right 50.9%, best 51.4%
+
+=== DIRECTION AT +90 s (66695 rules) ===
+  train: right  51.4% of  54562  mean +0.23 pts (day t +1.87) on 118 days  -> after the 2.2-point spread -1.93
+  val  : right  51.7% of  15576  mean +0.31 pts (day t +0.98) on 33 days  -> after the 2.2-point spread -1.85
+  test : right  50.0% of  14620  mean -0.03 pts (day t +0.82) on 30 days  -> after the 2.2-point spread -2.19
+  rule: T60 FLIPPED & vs_vwap in q2-q5 & 4h_rsi in q2-q5 & 1m_mom60 in q1-q4
+  top 100 by train, on TEST: median right 49.9%, best 51.8%
+
+=== DIRECTION AT +300 s (76500 rules) ===
+  train: right  55.4% of  11098  mean +1.68 pts (day t +2.66) on 125 days  -> after the 2.2-point spread -0.48
+  val  : right  52.0% of   3540  mean +0.46 pts (day t -1.08) on 43 days  -> after the 2.2-point spread -1.70
+  test : right  51.2% of   3511  mean -0.57 pts (day t -0.53) on 38 days  -> after the 2.2-point spread -2.73
+  rule: D2 & vs_open in q2-q5 & BIG5 in q2-q5 & AGE in q5-q5
+  top 100 by train, on TEST: median right 54.2%, best 66.7%

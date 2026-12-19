@@ -1,0 +1,15 @@
+backtest/his_side_engine.py - 46 clicks (30 choose / 16 read), 34 calls x 2 x 368 filters
+  real search in 8 s: best early t +3.74
+   B1 & d_y_low in q3-q5 & 1m_mom15 in q1-q4: early 14/14 agree | later 1/4
+   B1 & d_y_low in q3-q5 & d_1m_res in q1-q4: early 13/13 agree | later 1/4
+   B1 & d_y_low in q3-q5: early 15/16 agree | later 1/4
+   B1 & d_y_high in q1-q4 & d_y_low in q3-q5: early 15/16 agree | later 1/4
+   B1 & d_y_low in q3-q5 & BIG5 in q1-q4 & tod in q1-q4: early 15/16 agree | later 1/4
+   B1 & d_y_low in q3-q5 & BIG5 in q1-q4: early 15/16 agree | later 1/4
+   B1 & d_y_low in q3-q5 & 4h_rsi in q2-q5: early 15/16 agree | later 1/4
+   B1 & d_y_low in q3-q5 & tod in q1-q4: early 15/16 agree | later 1/4
+  top 20 on his LATER clicks, pooled: 19/80 = 23.8% agree
+
+  NULL (200 searches, early sides shuffled; the same search effort):
+    best early t: median +3.64, 95th +4.12; real +3.74 -> p = 0.480
+    later agreement of the top 20: median 49.7%, 5th-95th 32.7-69.4%; real 23.8% -> p = 0.990

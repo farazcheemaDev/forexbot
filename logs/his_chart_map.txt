@@ -1,0 +1,57 @@
+backtest/his_chart_map.py - his clicks placed in a box: 59 (won 91%); all-days moments: 161481 on 221 days (buy race base 49.7%)
+
+THE 48 BOXES  (4h trend | 4h place | day | 1m momentum | last 1m candle)
+  box                          his buys his sells  his won  market n buy wins 1st    2nd  note
+  up | sup | up | up | push           0         0     nan%       231        59.7%  63.0%  
+  up | sup | up | up | pull           0         0     nan%       107        54.8%  72.4%  
+  up | sup | up | dn | push           0         0     nan%       229        47.9%  56.4%  
+  up | sup | up | dn | pull           0         0     nan%       109        59.6%  59.6%  
+  up | sup | dn | up | push           0         1     100%      2769        49.6%  48.3%  
+  up | sup | dn | up | pull           0         0     nan%      1310        50.6%  52.7%  
+  up | sup | dn | dn | push           0         1     100%      3584        51.6%  55.0%  
+  up | sup | dn | dn | pull           0         1     100%      1494        49.6%  52.7%  
+  up | mid | up | up | push           2         2     100%      5654        48.9%  49.6%   market for his side 50%
+  up | mid | up | up | pull           0         0     nan%      2549        49.1%  47.6%  
+  up | mid | up | dn | push           1         1      50%      5425        51.9%  49.8%  
+  up | mid | up | dn | pull           1         2     100%      2537        51.5%  51.4%   market for his side 50%
+  up | mid | dn | up | push           1         0     100%      3627        48.7%  49.1%  
+  up | mid | dn | up | pull           0         0     nan%      1824        49.5%  52.1%  
+  up | mid | dn | dn | push           0         1     100%      4241        48.9%  51.7%  
+  up | mid | dn | dn | pull           0         1     100%      1863        47.9%  47.8%  
+  up | res | up | up | push           2         0     100%     17828        49.4%  49.0%  
+  up | res | up | up | pull           3         0     100%      7844        49.5%  50.2%   market for his side 50%
+  up | res | up | dn | push           1         2     100%     15175        50.9%  50.2%   market for his side 50%
+  up | res | up | dn | pull           0         0     nan%      7347        51.0%  49.8%  
+  up | res | dn | up | push           0         0     nan%       989        52.8%  48.1%  
+  up | res | dn | up | pull           0         0     nan%       482        53.1%  50.5%  
+  up | res | dn | dn | push           0         0     nan%      1271        51.5%  51.7%  
+  up | res | dn | dn | pull           0         0     nan%       509        45.3%  53.8%  
+  dn | sup | up | up | push           0         0     nan%       608        48.5%  42.3%  
+  dn | sup | up | up | pull           0         0     nan%       276        42.7%  40.6%  
+  dn | sup | up | dn | push           0         0     nan%       521        49.0%  45.9%  
+  dn | sup | up | dn | pull           0         0     nan%       260        44.8%  45.7%  
+  dn | sup | dn | up | push           0         1     100%      9577        50.6%  48.7%  
+  dn | sup | dn | up | pull           2         1      67%      4247        51.3%  48.9%   market for his side 50%
+  dn | sup | dn | dn | push           4         2     100%     11274        49.4%  49.2%   market for his side 50%
+  dn | sup | dn | dn | pull           2         1      67%      4846        49.2%  48.7%   market for his side 50%
+  dn | mid | up | up | push           1         0     100%      3887        46.2%  48.6%  
+  dn | mid | up | up | pull           0         1     100%      1673        43.3%  47.3%  
+  dn | mid | up | dn | push           1         1      50%      3608        49.1%  50.4%  
+  dn | mid | up | dn | pull           0         0     nan%      1716        49.6%  49.4%  
+  dn | mid | dn | up | push           1         0     100%      7301        50.4%  50.2%  
+  dn | mid | dn | up | pull           1         0     100%      3320        51.1%  50.8%  
+  dn | mid | dn | dn | push           1         3     100%      7454        50.5%  48.2%   market for his side 50%
+  dn | mid | dn | dn | pull           0         0     nan%      3285        49.4%  48.7%  
+  dn | res | up | up | push           1         2     100%      2926        49.4%  47.2%   market for his side 51%
+  dn | res | up | up | pull           0         1     100%      1263        46.0%  47.7%  
+  dn | res | up | dn | push           1         2     100%      2196        47.5%  47.7%   market for his side 51%
+  dn | res | up | dn | pull           2         3     100%      1032        48.4%  47.5%   market for his side 50%
+  dn | res | dn | up | push           1         0       0%       407        56.6%  43.6%  
+  dn | res | dn | up | pull           0         0     nan%       207        48.5%  46.8%  
+  dn | res | dn | dn | push           0         0     nan%       418        43.6%  56.5%  
+  dn | res | dn | dn | pull           0         0     nan%       181        62.2%  58.8%  
+
+  PREDICTIONS
+   C1 no box lights up -> RIGHT
+   C2 his clicks spread over >= 15 boxes -> RIGHT (27 boxes)
+   C3 boxes with >= 3 clicks: he >= 80%, market for his side 45-55% -> WRONG

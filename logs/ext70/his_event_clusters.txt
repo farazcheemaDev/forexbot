@@ -1,0 +1,22 @@
+backtest/his_event_clusters.py - 49 clicks with ticks, 980 same-sitting controls
+
+#4 EVENT TIME: fade the last 3-min extreme, by its age
+    age of extreme             his  controls      p
+             0-9 s     8 of 16 =  50%       48%   1.00
+           10-29 s     5 of 7  =  71%       48%   0.27
+           30-59 s     1 of 10 =  10%       45%   0.03
+          60-180 s     8 of 16 =  50%       41%   0.46
+   his median age of the last extreme 30 s, controls 32 s (Mann-Whitney p 0.69)
+
+#3 SETUPS: 49 pre-click shapes; he FOLLOWED the 60-s move in 47%
+   k=2: in-sample cluster purity 54%, 52% (sizes [28, 21]); LEAVE-ONE-OUT right 31% (binomial p 0.01)
+   k=3: in-sample cluster purity 56%, 56%, 54% (sizes [16, 9, 24]); LEAVE-ONE-OUT right 47% (binomial p 0.78)
+   k=4: in-sample cluster purity 52%, 56%, 58%, 60% (sizes [23, 9, 12, 5]); LEAVE-ONE-OUT right 31% (binomial p 0.01)
+   k=5: in-sample cluster purity 50%, 50%, 52%, 62%, 67% (sizes [4, 6, 23, 13, 3]); LEAVE-ONE-OUT right 39% (binomial p 0.15)
+
+RULES every 30 s on all tick days (his sittings out): +-7 race on the mid
+   fade the extreme, age 0-9 s: 50.6% of 51893
+   fade the extreme, age 10-29 s: 50.3% of 47976
+   fade the extreme, age 30-59 s: 50.3% of 46243
+   fade the extreme, age 60-180 s: 49.4% of 61887
+   his setups (k=3, nearest-shape rule): 50.3% of 204404

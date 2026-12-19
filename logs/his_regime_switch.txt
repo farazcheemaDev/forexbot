@@ -1,0 +1,22 @@
+backtest/his_regime_switch.py - market = Exness moments (+-7 race resolved, B1 non-zero); his = 46 corrected clicks
+
+1-2  MONTH BY MONTH: the market's 'with the 15-min move' race win vs how often HE went with it
+  2026-01: market with-15m wins  50.3% of 11839 races | he went with it   100% of  2
+  2026-02: market with-15m wins  49.4% of 14454 races | he went with it    29% of  7
+  2026-03: market with-15m wins  48.9% of 16570 races | he went with it    75% of  4
+  2026-04: market with-15m wins  49.0% of 15315 races | he went with it    60% of  5
+  2026-05: market with-15m wins  50.3% of 15314 races | he went with it   100% of  3
+  2026-06: market with-15m wins  49.2% of 16612 races | he went with it    33% of  3
+  2026-07: market with-15m wins  48.2% of 17028 races | he went with it    75% of  4
+  2026-08: market with-15m wins  50.4% of 15371 races | he went with it   100% of  3
+  2026-09: market with-15m wins  49.6% of 14033 races | he went with it    43% of  7
+  2026-10: market with-15m wins  51.1% of 16309 races | he went with it    62% of  8
+  2026-11: market with-15m wins  49.5% of  8459 races | he went with it       -     
+  market before 2026-08-10 49.3% (110896), from 08-10 50.4% (50408)
+  he went with it: before 63% (30), after 56% (16)
+  months with >= 2 of his clicks: rank correlation market vs him +0.32 (p 0.37, 10 months)
+
+3  THE LIVE SWITCH (follow the 15-min move if it won > 50% over the previous N trading days, else fade)
+  N  5: next-day races 50.3% of 157739 (day t +1.90) | his side: switch 23/46 (p 0.56), B1 alone 28/46, its flip 18/46
+  N 10: next-day races 50.1% of 153902 (day t +1.05) | his side: switch 20/45 (p 0.81), B1 alone 27/45, its flip 18/45
+  N 20: next-day races 50.1% of 147059 (day t +0.43) | his side: switch 18/44 (p 0.91), B1 alone 26/44, its flip 18/44

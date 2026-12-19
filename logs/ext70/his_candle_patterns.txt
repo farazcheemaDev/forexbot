@@ -1,0 +1,66 @@
+backtest/his_candle_patterns.py - his clicks with candles 69 (race won 90%); controls for his side 2439; skipped moments (both sides) 4840
+
+A  ENRICHMENT - share of his clicks with the pattern for HIS side vs the same sittings' moments (his side); sorted by p
+  pattern          his  his %  others %  ratio       p   Holm
+  three_1m      14/69    20.3      11.1   1.83   0.021  0.721
+  maru_1m        1/69     1.4       8.3   0.17   0.029    nan
+  f_up_5m       23/69    33.3      23.2   1.43   0.062  1.000
+  star_ag_15m    3/69     4.3      10.7   0.40   0.116  1.000
+  inside_5m     12/69    17.4      11.2   1.55   0.123  1.000
+  outside_15m    1/69     1.4       6.3   0.23   0.131    nan
+  three_5m       6/69     8.7      16.0   0.54   0.137  1.000
+  f_up_15m      22/69    31.9      24.2   1.32   0.159  1.000
+  outside_1m     1/69     1.4       5.4   0.27   0.186    nan
+  mstar_5m       3/69     4.3       2.2   2.00   0.190  1.000
+  outside_5m     5/69     7.2       4.1   1.75   0.211  1.000
+  doji_15m       6/69     8.7      13.4   0.65   0.293  1.000
+  inside_15m    10/69    14.5      10.9   1.32   0.334  1.000
+  brk_1m        15/69    21.7      27.2   0.80   0.346  1.000
+  maru_5m        3/69     4.3       8.0   0.55   0.373  1.000
+
+B / C  RACE WIN when the pattern fires (side = the pattern's side). All days: 303606 moment-sides, base 50.0%
+  pattern      his n  his win skipped n  skipped all days n 1st half 2nd half
+  up_1m           35      94%      2390    48.6%     150946    49.7%    49.6%
+  engulf_1m        7      86%       628    48.2%      37339    49.9%    49.7%
+  hammer_1m        9     100%       473    51.6%      28155    50.7%    50.3%
+  star_ag_1m       5     100%       473    48.4%      28155    49.3%    49.7%
+  inside_1m       10      90%       556    50.0%      42516    50.0%    50.0%
+  outside_1m       1     100%       257    46.3%      16526    49.3%    49.4%
+  doji_1m          6     100%       380    50.0%      27452    50.0%    50.0%
+  three_1m        14      93%       530    50.8%      36626    48.9%    49.1%
+  brk_1m          15      87%      1265    49.3%      79734    49.5%    49.7%
+  mstar_1m         0     nan%        93    41.9%       6006    49.8%    47.3%
+  maru_1m          1     100%       402    52.0%      28580    49.6%    50.4%
+  f_ag_1m         28      93%      2334    53.4%     147289    50.4%    50.4%
+  f_up_1m         18      89%      1131    47.5%      73910    49.5%    49.4%
+  up_5m           33      94%      2409    52.4%     150298    49.7%    48.8%
+  engulf_5m        7     100%       503    52.9%      37396    49.8%    48.2%
+  hammer_5m        7      86%       402    50.2%      25656    48.7%    49.8%
+  star_ag_5m       7      86%       402    49.8%      25656    51.3%    50.2%
+  inside_5m       12      83%       536    50.0%      40968    50.0%    50.0%
+  outside_5m       5      80%       186    52.2%      15443    49.4%    47.5%
+  doji_5m          7      71%       472    50.0%      28444    50.0%    50.0%
+  three_5m         5      80%       697    51.4%      35597    48.6%    49.0%
+  brk_5m          17      88%      1279    51.3%      76232    49.4%    48.6%
+  mstar_5m         3      67%        78    46.2%       5479    50.6%    49.2%
+  maru_5m          3      67%       339    51.6%      21960    48.7%    49.9%
+  f_ag_5m         29      86%      2389    51.9%     149380    50.1%    50.5%
+  f_up_5m         23      91%      1089    48.5%      70739    49.9%    50.2%
+  up_15m          33      88%      2409    47.4%     147808    49.6%    49.6%
+  engulf_15m      10      90%       614    53.3%      34846    49.8%    50.6%
+  hammer_15m       6      83%       539    50.5%      25319    50.8%    50.0%
+  star_ag_15m      3     100%       539    49.5%      25319    49.2%    50.0%
+  inside_15m      10      90%       528    50.0%      41116    50.0%    50.0%
+  outside_15m      0     nan%       206    50.0%      16688    51.3%    48.4%
+  doji_15m         6      83%       652    50.0%      29040    50.0%    50.0%
+  three_15m        5     100%       517    45.8%      34128    48.6%    48.8%
+  brk_15m         20      90%      1214    46.7%      73426    49.8%    49.3%
+  mstar_15m        0     nan%        35    45.7%       5156    51.6%    51.2%
+  maru_15m         7      86%       436    46.8%      18864    49.3%    49.2%
+  f_ag_15m        32      88%      2396    48.6%     147428    50.3%    50.6%
+  f_up_15m        22      91%      1100    54.0%      65931    49.3%    49.7%
+
+  PREDICTIONS
+   P1 no pattern enriched at Holm < 0.05 -> RIGHT
+   P2 skipped pattern moments win 45-55% (n >= 30) -> WRONG
+   P3 every pattern as a rule 47-53% on both halves -> RIGHT

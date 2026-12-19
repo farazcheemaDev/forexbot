@@ -1,0 +1,52 @@
+backtest/nasdaq_aggressive.py, 2026-12-05 00:45 UTC; CME NQ sessions 2010-06..2026-10 (4016); $300 start; holdout from 2020-04
+   books at 1x: NOISE +2.27 bp/day, NOISE gated +2.15, FED +0.61 bp/day (131 statements), DIP +3.07 bp/day (21% of days in a trade)
+
+2010-2026
+   book                                    typical     bad   worst    CAGR   fall worst moworst day  mo up Sharpe ruin days
+   x3 NOISE                          $   342 $   300 $   206  +15.1%    47%   -16.3%    -9.3%    57%   0.73      0.0%
+   x3 NOISE gated                    $   333 $   311 $   251  +14.9%    28%   -10.7%    -9.3%    44%   0.81      0.0%
+   x3 NOISE gated + FED              $   346 $   312 $   246  +19.8%    28%   -12.3%    -9.3%    57%   0.97      0.0%
+   x3 gated + FED + DIP x1.5         $   386 $   344 $   245  +32.2%    33%   -13.5%   -15.3%    68%   1.16      0.0%
+
+   x5 NOISE                          $   365 $   291 $   157  +22.9%    65%   -25.9%   -15.5%    57%   0.73      0.0%
+   x5 NOISE gated                    $   353 $   313 $   220  +23.5%    44%   -17.3%   -15.5%    43%   0.81      0.0%
+   x5 NOISE gated + FED              $   377 $   317 $   213  +32.0%    44%   -19.9%   -15.5%    56%   0.97      0.0%
+   x5 gated + FED + DIP x1.5         $   422 $   350 $   215  +45.6%    48%   -19.0%   -16.2%    66%   1.15      0.0%
+
+   x8 NOISE                          $   390 $   269 $   100  +30.0%    82%   -38.5%   -24.9%    56%   0.73      0.0%
+   x8 NOISE gated                    $   378 $   312 $   177  +33.6%    63%   -28.8%   -24.9%    43%   0.81      0.0%
+   x8 NOISE gated + FED              $   418 $   318 $   169  +47.6%    64%   -30.3%   -24.9%    55%   0.97      0.0%
+   x8 gated + FED + DIP x1.5         $   463 $   349 $   171  +62.7%    66%   -27.4%   -24.9%    63%   1.11      0.0%
+
+   x10 NOISE                         $   397 $   247 $    72  +31.3%    90%   -45.9%   -31.1%    55%   0.73      0.1%
+   x10 NOISE gated                   $   388 $   307 $   152  +38.1%    73%   -37.7%   -31.1%    43%   0.81      0.0%
+   x10 NOISE gated + FED             $   438 $   317 $   143  +55.6%    74%   -36.6%   -31.1%    55%   0.97      0.0%
+   x10 gated + FED + DIP x1.5        $   485 $   347 $   145  +71.3%    76%   -33.6%   -31.1%    62%   1.09      0.0%
+
+holdout (2020-04 on)
+   book                                    typical     bad   worst    CAGR   fall worst moworst day  mo up Sharpe ruin days
+   x3 NOISE                          $   385 $   343 $   252  +29.9%    28%   -13.2%    -7.3%    65%   1.15      0.0%
+   x3 NOISE gated                    $   348 $   323 $   274  +19.6%    15%   -10.2%    -7.3%    40%   0.93      0.0%
+   x3 NOISE gated + FED              $   367 $   327 $   266  +30.0%    16%   -10.2%    -7.3%    63%   1.23      0.0%
+   x3 gated + FED + DIP x1.5         $   450 $   365 $   298  +50.0%    19%   -13.1%    -8.6%    73%   1.47      0.0%
+
+   x5 NOISE                          $   443 $   367 $   220  +49.3%    43%   -21.1%   -12.2%    65%   1.15      0.0%
+   x5 NOISE gated                    $   376 $   337 $   256  +31.4%    24%   -16.6%   -12.2%    40%   0.93      0.0%
+   x5 NOISE gated + FED              $   411 $   339 $   244  +50.4%    26%   -16.6%   -12.2%    62%   1.23      0.0%
+   x5 gated + FED + DIP x1.5         $   505 $   374 $   272  +73.2%    29%   -16.9%   -11.9%    72%   1.43      0.0%
+
+   x8 NOISE                          $   524 $   388 $   175  +75.2%    61%   -31.7%   -19.4%    64%   1.15      0.0%
+   x8 NOISE gated                    $   409 $   349 $   230  +46.1%    36%   -25.5%   -19.4%    40%   0.93      0.0%
+   x8 NOISE gated + FED              $   471 $   349 $   210  +79.5%    40%   -25.5%   -19.4%    60%   1.23      0.0%
+   x8 gated + FED + DIP x1.5         $   584 $   381 $   235 +106.1%    41%   -25.5%   -18.5%    68%   1.38      0.0%
+
+   x10 NOISE                         $   574 $   390 $   147  +88.8%    70%   -38.1%   -24.3%    64%   1.15      0.0%
+   x10 NOISE gated                   $   418 $   351 $   213  +53.3%    43%   -31.0%   -24.3%    40%   0.93      0.0%
+   x10 NOISE gated + FED             $   504 $   351 $   189  +96.7%    48%   -31.0%   -24.3%    60%   1.23      0.0%
+   x10 gated + FED + DIP x1.5        $   624 $   388 $   211 +125.5%    49%   -31.0%   -23.4%    67%   1.36      0.0%
+
+PREDICTIONS
+  A1 x5 combined CAGR 25-45%, fall 40-60% (+45.6%, 48%) -> WRONG
+  A2 x10 combined fall > 80% (76%) -> WRONG
+  A3 FED + DIP raise the typical year at every leverage on both spans -> RIGHT
+  A4 best leverage with fall < 60% is x5 or below (x5) -> RIGHT

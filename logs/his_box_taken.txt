@@ -1,0 +1,37 @@
+backtest/his_box_taken.py - his clicks with a box 59 (won 91%); same-box sitting moments 552; same-box moments on other days 122505
+
+RACE for his side: his clicks 91% | same box, same sitting 50.0% of 544 | same box, other days 49.9% of 296493
+
+SAME BOX, SAME SITTING - rank of his click among its box-mates (> 0.5 = larger at his click, his way)
+  last3    rank 0.43 (n 50)  p 0.131  Holm 1.000
+  last40   rank 0.43 (n 50)  p 0.134  Holm 1.000
+  tod      rank 0.47 (n 50)  p 0.221  Holm 1.000
+  place    rank 0.46 (n 50)  p 0.257  Holm 1.000
+  day      rank 0.46 (n 50)  p 0.257  Holm 1.000
+  room     rank 0.54 (n 50)  p 0.299  Holm 1.000
+  body     rank 0.46 (n 50)  p 0.409  Holm 1.000
+  m60      rank 0.47 (n 50)  p 0.423  Holm 1.000
+  mom3     rank 0.52 (n 50)  p 0.498  Holm 1.000
+  trend4h  rank 0.50 (n 50)  p 0.655  Holm 1.000
+  rng1     rank 0.51 (n 50)  p 0.889  Holm 1.000
+  m15      rank 0.50 (n 50)  p 0.978  Holm 1.000
+  sec      rank 0.50 (n 50)  p nan  Holm 1.000
+
+SAME BOX, OTHER DAYS - rank of his click among its box-mates (> 0.5 = larger at his click, his way)
+  tod      rank 0.32 (n 59)  p 0.000  Holm 0.000
+  sec      rank 0.44 (n 59)  p 0.116  Holm 1.000
+  day      rank 0.55 (n 59)  p 0.175  Holm 1.000
+  last3    rank 0.45 (n 59)  p 0.235  Holm 1.000
+  rng1     rank 0.54 (n 59)  p 0.274  Holm 1.000
+  last40   rank 0.47 (n 59)  p 0.432  Holm 1.000
+  body     rank 0.53 (n 59)  p 0.485  Holm 1.000
+  mom3     rank 0.52 (n 59)  p 0.579  Holm 1.000
+  m15      rank 0.52 (n 59)  p 0.634  Holm 1.000
+  room     rank 0.49 (n 59)  p 0.695  Holm 1.000
+  place    rank 0.50 (n 59)  p 0.821  Holm 1.000
+  trend4h  rank 0.50 (n 59)  p 0.886  Holm 1.000
+  m60      rank 0.50 (n 59)  p 0.958  Holm 1.000
+
+  PREDICTIONS
+   W1 no finer feature at Holm < 0.05 -> WRONG
+   W2 box-mates win 45-55% for his side (both sets) -> RIGHT

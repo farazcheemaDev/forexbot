@@ -1,0 +1,10 @@
+backtest/his_side_shortlist.py  registry 5ff5e564de3e
+FORWARD - NASDAQ clicks from 2026-11-17 00:00 UTC
+clicks scored: 2
+  S1 with 15-min move, away from y-low    fires   2  agrees   2 =  100%  p 0.250  Holm 1.000  recording
+  S2 re-join 30-59 s old extreme          fires   1  agrees   1 =  100%  p 0.500  Holm 1.000  recording
+  S3 with a completed sweep               fires   1  agrees   1 =  100%  p 0.500  Holm 1.000  recording
+  S4 against last 60 s, quiet 10 s        fires   0  agrees   0 =    0%  p 1.000  Holm 1.000  recording
+  S5 with the 15-min move                 fires   2  agrees   2 =  100%  p 0.250  Holm 1.000  recording
+  not scorable: 0
+  stop when S5 has 40 new clicks or 2027-12-31: S5 has 2

@@ -1,0 +1,55 @@
+backtest/his_goldmine_vn.py - to 2026-09-30: 3224 candidates, 43 sittings (picks LEARN 25, CHECK 18); 235 conditions (volume + news added), combinations up to 5; rules with >= 5 LEARN picks scored: 389,854; market moment-sides 110,772
+
+TOP 20 (picked on LEARN)
+  rsi2_5m mid & sh-900 low & fvol_5m high & n_since high & f_up_5m yes                                             LEARN  5/15    33%  CHECK  0/5      0%
+  sh-900 mid & vtrend_5m mid & svol_5m low & up_1m yes & brk_1m yes                                                LEARN  5/16    31%  CHECK  0/16     0%
+  body high & roc_1m low & roc_15m mid & n_to low & up_1m yes                                                      LEARN  5/16    31%  CHECK  0/23     0%
+  m15 high & rsi2_5m mid & sh-900 low & fvol_5m high & n_since high                                                LEARN  5/16    31%  CHECK  0/4      0%
+  rsi2_5m mid & sh-900 low & fvol_5m high & n_since high & no release day                                          LEARN  5/16    31%  CHECK  0/6      0%
+  body high & roc_1m low & roc_15m mid & n_to low                                                                  LEARN  5/16    31%  CHECK  0/23     0%
+  body high & sh-900 mid & vtrend_5m mid & svol_5m low & brk_1m yes                                                LEARN  5/16    31%  CHECK  0/15     0%
+  body high & stoch_1m low & cci_1m low & roc_1m low & sh-900 mid                                                  LEARN  5/16    31%  CHECK  1/10    10%
+  rsi2_5m mid & sh-900 low & fvol_5m high & n_since high                                                           LEARN  5/16    31%  CHECK  0/6      0%
+  sh-900 mid & vtrend_5m mid & svol_5m low & brk_1m yes                                                            LEARN  5/16    31%  CHECK  0/16     0%
+  rsi2_5m mid & sh-900 low & fvol_5m high & f_up_5m yes & no release day                                           LEARN  5/17    29%  CHECK  0/5      0%
+  m15 high & rsi2_5m mid & sh-900 low & fvol_5m high & no release day                                              LEARN  5/17    29%  CHECK  0/4      0%
+  body high & rsi2_1m mid & roc_1m low & rvol_1m high & svol_5m low                                                LEARN  5/17    29%  CHECK  0/11     0%
+  m15 high & rsi2_5m mid & fvol_5m high & f_up_5m yes & no release day                                             LEARN  5/18    28%  CHECK  0/4      0%
+  body high & cci_1m low & roc_1m low & sh-900 mid & up_1m yes                                                     LEARN  5/18    28%  CHECK  1/10    10%
+  body high & cci_1m low & roc_1m low & sh-900 mid                                                                 LEARN  5/18    28%  CHECK  1/10    10%
+  m15 high & rsi2_1m high & rsi2_5m mid & sh-60 low & vtrend_15m high                                              LEARN  5/18    28%  CHECK  0/5      0%
+  m15 high & rsi2_5m mid & fvol_5m high & n_since high & f_up_5m yes                                               LEARN  5/18    28%  CHECK  0/4      0%
+  m15 high & cci_1m high & rsi2_5m mid & sh-900 low & no release day                                               LEARN  5/19    26%  CHECK  0/13     0%
+  m15 high & rsi14_1m high & cci_1m high & rsi2_5m mid & no release day                                            LEARN  5/19    26%  CHECK  0/15     0%
+  top-20 pooled CHECK pick share 1.5% (base 1.40%)
+  rules in the top 20 that use a volume or news condition: 17
+
+NULL (100 shuffled-pick searches): top-20 CHECK share median 0.8%, 95th pct 6.4%; real 1.5% -> p 0.37
+
+GOLD CHECK - the top 20 as market rules (Exness days to 2026-09-30, his sittings out): first / second half
+  rsi2_5m mid & sh-900 low & fvol_5m high & n_since high & f_up_5m yes                                             n   199/355    42.2% /  54.4%
+  sh-900 mid & vtrend_5m mid & svol_5m low & up_1m yes & brk_1m yes                                                n   468/499    46.2% /  50.1%
+  body high & roc_1m low & roc_15m mid & n_to low & up_1m yes                                                      n   758/452    49.9% /  54.4%
+  m15 high & rsi2_5m mid & sh-900 low & fvol_5m high & n_since high                                                n   208/394    45.7% /  51.0%
+  rsi2_5m mid & sh-900 low & fvol_5m high & n_since high & no release day                                          n   282/488    46.5% /  52.3%
+  body high & roc_1m low & roc_15m mid & n_to low                                                                  n   759/453    49.9% /  54.3%
+  body high & sh-900 mid & vtrend_5m mid & svol_5m low & brk_1m yes                                                n   404/430    46.5% /  51.2%
+  body high & stoch_1m low & cci_1m low & roc_1m low & sh-900 mid                                                  n   468/508    46.4% /  50.4%
+  rsi2_5m mid & sh-900 low & fvol_5m high & n_since high                                                           n   282/488    46.5% /  52.3%
+  sh-900 mid & vtrend_5m mid & svol_5m low & brk_1m yes                                                            n   468/499    46.2% /  50.1%
+  rsi2_5m mid & sh-900 low & fvol_5m high & f_up_5m yes & no release day                                           n   203/369    42.4% /  53.7%
+  m15 high & rsi2_5m mid & sh-900 low & fvol_5m high & no release day                                              n   213/404    45.5% /  50.2%
+  body high & rsi2_1m mid & roc_1m low & rvol_1m high & svol_5m low                                                n   565/517    49.7% /  54.4%
+  m15 high & rsi2_5m mid & fvol_5m high & f_up_5m yes & no release day                                             n   165/333    43.6% /  51.4%
+  body high & cci_1m low & roc_1m low & sh-900 mid & up_1m yes                                                     n   520/542    46.7% /  50.0%
+  body high & cci_1m low & roc_1m low & sh-900 mid                                                                 n   522/546    46.6% /  50.2%
+  m15 high & rsi2_1m high & rsi2_5m mid & sh-60 low & vtrend_15m high                                              n   165/175    45.5% /  38.3%
+  m15 high & rsi2_5m mid & fvol_5m high & n_since high & f_up_5m yes                                               n   161/325    43.5% /  52.0%
+  m15 high & cci_1m high & rsi2_5m mid & sh-900 low & no release day                                               n   928/1541   47.6% /  48.7%
+  m15 high & rsi14_1m high & cci_1m high & rsi2_5m mid & no release day                                            n   812/1448   46.7% /  48.5%
+
+  (125 s)
+  PREDICTIONS
+   V1 CHECK inside the null's 95% range -> RIGHT
+   V2 none of the top 20 >= 55% on both halves -> RIGHT
+   V3 no gold mine -> RIGHT

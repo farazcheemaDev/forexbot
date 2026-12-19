@@ -1,0 +1,75 @@
+his NASDAQ trades with ticks: 70 of 70 (46 statement, 24 new); 2100 same-sitting control moments, same side
+his banked points: mean +8.46, median +6.88, won 96% of trades; median hold 63 s; spread at entry median 1.92
+
+A. DIRECTION - the market (Exness mid) his way after the click, vs the same side at other moments of his sitting
+   horizon   his mean   his-way share   control mean  control share   difference (t, day-clustered)
+       5 s     +1.59       61%          -0.02         48%        +1.61  (t +2.6)
+      15 s     +2.69       71%          +0.01         49%        +2.68  (t +5.5)
+      30 s     +5.12       71%          -0.13         49%        +5.25  (t +5.4)
+      60 s     +7.03       83%          +0.39         52%        +6.65  (t +5.4)
+     120 s     +6.80       76%          +0.76         54%        +6.03  (t +3.9)
+     300 s     +5.42       67%          +2.31         55%        +3.10  (t +2.4)
+     600 s     +6.03       67%          +2.79         53%        +3.24  (t +1.2)
+    1800 s    +12.33       66%          +7.18         59%        +5.15  (t +1.3)
+   race (+K before -K within 10 min):
+     +-3   his  71.4% of 70   control  51.8%   p 0.0011
+     +-5   his  74.3% of 70   control  53.3%   p 0.00044
+     +-7   his  87.0% of 69   control  53.9%   p 7.3e-09
+     +-10  his  85.5% of 69   control  55.5%   p 1.5e-07
+     +-15  his  81.2% of 64   control  54.7%   p 1.3e-05
+     +-20  his  77.0% of 61   control  55.9%   p 0.00072
+
+B. EXITS - his banked vs simple exits from the SAME entries (points on the Exness mid; his banked is on his broker)
+   his actual exit            mean  +8.46   median  +6.88   won   96%   worst  -31.75
+   market over HIS hold       mean +11.24   median  +9.56   won   97%   worst  -10.00
+   hold 30 s, then out        mean  +5.12   median  +4.01   won   71%   worst  -15.50
+   hold 60 s, then out        mean  +7.03   median  +6.62   won   83%   worst  -52.79
+   hold 120 s, then out       mean  +6.80   median  +6.38   won   76%   worst -113.86
+   hold 300 s, then out       mean  +5.42   median  +6.81   won   67%   worst -160.10
+   hold 600 s, then out       mean  +6.03   median  +8.75   won   67%   worst -117.75
+   +-7 bracket                mean  +5.20   median  +7.00   won   87%   worst   -7.00
+   +-10 bracket               mean  +7.14   median +10.00   won   86%   worst  -10.00
+   +-15 bracket               mean  +9.00   median +15.00   won   80%   worst  -15.00
+   +7 / stop -15              mean  +6.06   median  +7.00   won   96%   worst  -15.00
+   +7, no stop (30 min cap)   mean  +6.82   median  +7.00   won   99%   worst   -5.44
+   the same mechanical exits from the CONTROL moments (no timing skill):
+   b7                         mean  +0.55   won   54%   worst   -7.00
+   b10                        mean  +1.13   won   56%   worst  -10.00
+   t7ns                       mean  +2.76   won   92%   worst -207.20
+   capture: banked / best point during his hold - median 0.57; he exits within 1 point of the hold's best 34% of the time
+   left on the table: best point in the 10 min after entry minus banked - median +18.37
+
+C. LOSS CONTROL
+   worst point against him during his hold (MAE): median 2.32, 75th pct 5.56, max 25.50; under water by 7+ in 8 of 70 trades
+   same in the 10 min after entry (if he had held): median 7.38, 7+ against in 37 of 70
+   winners 67: median hold 64 s, median banked +7.00 | losers 3: median hold 10 s, median banked -7.50, sum -41.25
+     7+ against: 2026-02-20 15:01:48 BUY  MAE   9.1 held    18 s banked  +1.25
+     7+ against: 2026-03-31 19:58:14 BUY  MAE   9.8 held    58 s banked  +9.00
+     7+ against: 2026-04-02 15:11:16 BUY  MAE  11.7 held    77 s banked  +6.25
+     7+ against: 2026-06-05 15:04:39 SELL MAE   9.0 held    48 s banked +14.50
+     7+ against: 2026-08-07 16:59:59 BUY  MAE  12.6 held   149 s banked  +8.75
+     7+ against: 2026-09-14 18:14:37 BUY  MAE  25.5 held  2875 s banked -31.75
+     7+ against: 2026-10-08 17:08:12 BUY  MAE  10.0 held    83 s banked  +2.75
+     7+ against: 2026-12-14 13:44:42 SELL MAE   9.5 held   144 s banked  +3.00
+
+D. SIZING (trades with known lots)
+   relative lots vs r7      rank corr +0.18 (p 0.20, n 52)
+   relative lots vs banked  rank corr -0.02 (p 0.90, n 52)
+   relative lots vs m120    rank corr -0.07 (p 0.64, n 52)
+   relative size after a winning trade 1.07 (n 48), after a losing one 0.55 (n 4)
+   his bigger-than-usual trades (n 22): race +-7 95%, banked mean +7.07; usual or smaller: 76%, +10.04
+
+E. PATTERNS IN HIS RECORD (race +-7 won; each split vs the rest, Fisher exact; Holm over the whole section)
+   BUY                                                    78% of 32  vs    95% of 37   banked  +7.28 vs  +9.52   p 0.07  Holm 0.78
+   first trade of a sitting                               81% of 37  vs    94% of 32   banked  +8.58 vs  +8.33   p 0.16  Holm 1.00
+   within 5 min of his previous trade                     91% of 23  vs    85% of 46   banked  +9.25 vs  +8.08   p 0.71  Holm 1.00
+   opposite side to his previous trade (same sitting)     92% of 13  vs    86% of 56   banked  +8.96 vs  +8.35   p 1.00  Holm 1.00
+   after a lost race                                     100% of  9  vs    85% of 60   banked +13.25 vs  +7.76   p 0.59  Holm 1.00
+   before 10:00 NY (incl. pre-market)                     86% of 21  vs    88% of 48   banked +10.31 vs  +7.67   p 1.00  Holm 1.00
+   10:00-12:00 NY                                         85% of 20  vs    88% of 49   banked  +9.65 vs  +7.99   p 0.71  Holm 1.00
+   after 12:00 NY                                         89% of 28  vs    85% of 41   banked  +6.31 vs  +9.99   p 0.73  Holm 1.00
+   Monday/Tuesday                                         91% of 35  vs    82% of 34   banked  +8.37 vs  +8.56   p 0.31  Holm 1.00
+   second account                                         67% of  6  vs    89% of 63   banked  +5.83 vs  +8.71   p 0.17  Holm 1.00
+   since 2026-07                                          90% of 39  vs    83% of 30   banked  +6.72 vs +10.66   p 0.49  Holm 1.00
+
+wrote D:\forexbot\logs\his_decompose.txt

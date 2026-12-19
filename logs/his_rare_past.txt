@@ -1,0 +1,16 @@
+backtest/his_rare_past.py - the rare-setup lead on the past (minute proxy) and the newest days (exact)
+
+(A) EXACT RULE, NEWEST DAYS
+  EXACT rule on 2026-12-07..12-10 (4 days): 2 of 3 won (mid race)
+
+(B) MINUTE PROXY
+  Exness 2026    RULE (proxy)    trades   342  race win  38.8% of 338 resolved  mean -0.62 bp  after 0.9 bp -1.52  after 0.3 bp -0.92
+     by year: 2026 39%/342 (-0.6bp)
+     years above 50%: 0 of 1
+  Exness 2026    rule mirrored   trades   342  race win  42.9% of 338 resolved  mean -0.39 bp  after 0.9 bp -1.29  after 0.3 bp -0.69
+  Exness 2026    C2 alone        trades   802  race win  39.6% of 796 resolved  mean -0.58 bp  after 0.9 bp -1.48  after 0.3 bp -0.88
+  NQ 2010-2025   RULE (proxy)    trades  4812  race win  46.8% of 4627 resolved  mean -0.18 bp  after 0.9 bp -1.08  after 0.3 bp -0.48
+     by year: 2010 52%/147 (+0.1bp), 2011 46%/290 (-0.2bp), 2012 51%/286 (+0.0bp), 2013 52%/283 (+0.1bp), 2014 54%/294 (+0.2bp), 2015 46%/290 (-0.2bp), 2016 49%/306 (-0.0bp), 2017 50%/317 (+0.0bp), 2018 39%/315 (-0.6bp), 2019 48%/295 (-0.2bp), 2020 43%/307 (-0.4bp), 2021 53%/317 (+0.1bp), 2022 35%/357 (-0.8bp), 2023 48%/332 (-0.1bp), 2024 43%/331 (-0.4bp), 2025 46%/345 (-0.2bp)
+     years above 50%: 6 of 16
+  NQ 2010-2025   rule mirrored   trades  4812  race win  42.9% of 4627 resolved  mean -0.38 bp  after 0.9 bp -1.28  after 0.3 bp -0.68
+  NQ 2010-2025   C2 alone        trades 12879  race win  41.5% of 12596 resolved  mean -0.47 bp  after 0.9 bp -1.37  after 0.3 bp -0.77

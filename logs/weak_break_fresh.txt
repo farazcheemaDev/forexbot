@@ -1,4 +1,4 @@
-backtest/weak_break.py --fresh, 2026-11-22 10:12 UTC; RULE sha256 86fd452f827be93ef74ae444b5bbae6a13fad9e4909c4dce7cb6046e3729abad = frozen at 2026-11-22 10:06:44 UTC
+backtest/weak_break.py --fresh, 2026-12-05 00:31 UTC; RULE sha256 86fd452f827be93ef74ae444b5bbae6a13fad9e4909c4dce7cb6046e3729abad = frozen at 2026-11-22 10:06:44 UTC
   SOURCE CHECK on 31 seen days from 2026-08-03: the S-sign from Exness US500m = HistData's on 98.0% of 3,887 matched moments (scored moments 3,887 / 3,887)
 
   FRESH DAYS (no test has seen them): 31 tick days 2026-09-17 .. 2026-10-29 (31 with CME volume); scored state-A moments 3,663

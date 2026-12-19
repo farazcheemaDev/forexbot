@@ -1,0 +1,20 @@
+backtest/crowd_leverage.py - crowd book, 242 Monday + 243 Thursday weeks (2022-01-24 .. 2026-09-10); hourly path vs the backtest's weekly result: median gap 0.11 points (funding and the daily-vs-hourly close; the weekly results used are the backtest's)
+
+   lev    $300 ->     CAGR  typical yr   bad yr  worst yr  biggest fall  worst week  weeks up  liquidated?
+    1x      1,587     +43%         398      339       254           32%        -10%       57%  no
+    2x      5,532     +87%         502      363       198           56%        -20%       57%  no
+    3x     13,372    +126%         600      345       142           73%        -29%       56%  no
+    5x      1,423     +52%         658      174        53          101%        -48%       56%  YES, 2025-10-10
+   10x        118     -95%         nan      nan       nan          101%        -54%       50%  YES, 2022-05-11
+
+  BY PERIOD (first 60% of weeks to 2024-11-04 / the rest): CAGR
+    1x       +23%        +80%
+    2x       +44%       +177%
+    3x       +62%       +274%
+    5x       +78%         -4%
+   10x       -95%       +nan%
+
+  PREDICTIONS
+   L1 1x CAGR +30..+60%, fall 20-45% -> RIGHT (+43%, 32%)
+   L2 wiped out at 5x or below -> RIGHT (wiped: [5, 10])
+   L3 best CAGR at 3x or less -> RIGHT (best 3x)

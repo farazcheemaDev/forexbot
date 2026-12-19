@@ -1,0 +1,55 @@
+gold_tactics_check.py - SWING pick 'rsi56 mid & atrp high & comp low'; cut points rsi56 -3.1/+3.1, ATR% >= 0.00278, comp <= 4.59
+  fires on TEST: long 1862, short 1862, both at once 1862
+
+1  BY SIDE and the PAIR (net R per trade at 3bp; baseline = every decision, same side, same period)
+  TRAIN     long +0.035 (baseline -0.083)  short -0.006 (baseline -0.030)  pair per moment +0.029R
+  VALIDATE  long -0.086 (baseline +0.005)  short +0.165 (baseline -0.140)  pair per moment +0.079R
+  TEST      long -0.051 (baseline +0.022)  short +0.121 (baseline -0.112)  pair per moment +0.070R
+
+2  BY YEAR (net R per trade, long and short rows of the rule pooled)
+  2010: rule +0.110R (n 1014)   every decision -0.072R
+  2011: rule -0.006R (n 1296)   every decision -0.034R
+  2012: rule -0.023R (n  564)   every decision -0.057R
+  2013: rule -0.006R (n  826)   every decision -0.020R
+  2014: rule -0.065R (n  396)   every decision -0.047R
+  2015: rule -0.012R (n  530)   every decision -0.060R
+  2016: rule +0.079R (n  668)   every decision -0.073R
+  2017: rule -0.254R (n   90)   every decision -0.068R
+  2018: rule -0.103R (n   62)   every decision -0.079R
+  2019: rule -0.018R (n  130)   every decision -0.098R
+  2020: rule +0.041R (n 1232)   every decision -0.030R
+  2021: rule +0.052R (n  520)   every decision -0.073R
+  2022: rule +0.050R (n  666)   every decision -0.056R
+  2023: rule -0.041R (n  136)   every decision -0.087R
+  2024: rule -0.001R (n  438)   every decision -0.053R
+  2025: rule +0.030R (n 1080)   every decision -0.035R
+  2026: rule +0.051R (n 1404)   every decision +0.017R
+
+3  COST (TEST net R per trade of the rule; cost in R = cost / stop %)
+   3bp: +0.035R
+   6bp: -0.005R
+  10bp: -0.058R
+  15bp: -0.125R
+  (median stop on the rule's TEST trades 0.73% of price)
+
+4  WHEN (TEST, rule trades pooled): by New York 4-hour bucket and weekday
+  hb 00-04: +0.026R (n 534)
+  hb 04-08: +0.014R (n 348)
+  hb 08-12: -0.005R (n 562)
+  hb 12-16: +0.017R (n 882)
+  hb 16-20: +0.070R (n 598)
+  hb 20-24: +0.073R (n 800)
+  wday Mon: +0.071R (n 598)
+  wday Tue: +0.027R (n 576)
+  wday Wed: -0.024R (n 752)
+  wday Thu: +0.066R (n 870)
+  wday Fri: +0.030R (n 642)
+  wday Sun: +0.049R (n 286)
+
+5  EXNESS XAUUSDm 2026 (MT5 1-min mid bars with the real spread at entry)
+  2026-01-01 .. 2026-12-03: rule +0.080R a trade (n 1614), every decision +0.031R; median real spread at the rule's entries 0.6bp vs all 0.6bp
+
+  PREDICTIONS
+   A1 long and short each positive on TEST -> WRONG (long -0.051, short +0.121)
+   A2 TEST net negative at 10bp -> RIGHT (-0.058R)
+   A3 Exness 2026 real-spread net <= 0 -> WRONG

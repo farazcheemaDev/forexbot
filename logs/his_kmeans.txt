@@ -1,0 +1,42 @@
+backtest/his_kmeans.py, 2026-12-18 23:26 UTC; 69 clicks on the 1-s grids, his +-7 race 85%
+
+k=2: silhouette 0.187 (0 = no real clusters, > 0.25 = some structure), sizes [34, 35]
+k=3: silhouette 0.177 (0 = no real clusters, > 0.25 = some structure), sizes [35, 31, 3]
+k=4: silhouette 0.147 (0 = no real clusters, > 0.25 = some structure), sizes [30, 3, 22, 14]
+k=5: silhouette 0.149 (0 = no real clusters, > 0.25 = some structure), sizes [13, 13, 29, 1, 13]
+
+=== k = 2
+  cluster 0: 34 clicks, sells  56%, his race  85% | as a rule:  50.2% (233,452) /  50.5% (253,337)
+      centre (side-aligned): mv10 -0.15 mv60 -1.01 mv300 -1.36 mv1800 -0.77 pos300 -0.23 eff60 -0.14 pace60 +0.99 rng300 +4.65 tod +7.30
+  cluster 1: 35 clicks, sells  49%, his race  86% | as a rule:  49.9% (248,515) /  49.5% (269,465)
+      centre (side-aligned): mv10 +0.32 mv60 +1.21 mv300 +2.22 mv1800 +0.53 pos300 +0.28 eff60 +0.16 pace60 +1.11 rng300 +4.61 tod +7.47
+
+=== k = 3
+  cluster 0: 35 clicks, sells  49%, his race  83% | as a rule:  49.9% (243,094) /  49.6% (264,167)
+      centre (side-aligned): mv10 +0.19 mv60 +0.82 mv300 +1.69 mv1800 +0.49 pos300 +0.25 eff60 +0.12 pace60 +1.06 rng300 +4.21 tod +7.38
+  cluster 1: 31 clicks, sells  55%, his race  87% | as a rule:  50.2% (217,928) /  50.5% (236,569)
+      centre (side-aligned): mv10 -0.16 mv60 -1.03 mv300 -1.69 mv1800 -1.36 pos300 -0.26 eff60 -0.15 pace60 +0.99 rng300 +4.66 tod +7.27
+  cluster 2:  3 clicks, sells  67%, his race 100% | as a rule:  48.5% (1,170) /  48.9% (1,201)
+      centre (side-aligned): mv10 +1.57 mv60 +3.86 mv300 +8.23 mv1800 +5.89 pos300 +0.47 eff60 +0.29 pace60 +1.43 rng300 +9.15 tod +8.71
+
+=== k = 4
+  cluster 0: 30 clicks, sells  47%, his race  87% | as a rule:  49.7% (206,156) /  49.6% (224,255)
+      centre (side-aligned): mv10 +0.26 mv60 +1.03 mv300 +1.53 mv1800 +0.02 pos300 +0.26 eff60 +0.15 pace60 +1.00 rng300 +4.05 tod +7.29
+  cluster 1:  3 clicks, sells  67%, his race 100% | as a rule:  48.5% (1,170) /  48.9% (1,201)
+      centre (side-aligned): mv10 +1.57 mv60 +3.86 mv300 +8.23 mv1800 +5.89 pos300 +0.47 eff60 +0.29 pace60 +1.43 rng300 +9.15 tod +8.71
+  cluster 2: 22 clicks, sells  50%, his race  76% | as a rule:  50.7% (63,604) /  49.7% (69,768)
+      centre (side-aligned): mv10 -0.37 mv60 -0.77 mv300 +0.70 mv1800 +3.17 pos300 -0.08 eff60 -0.11 pace60 +1.04 rng300 +4.27 tod +8.27
+  cluster 3: 14 clicks, sells  64%, his race  93% | as a rule:  50.2% (125,241) /  50.9% (136,551)
+      centre (side-aligned): mv10 +0.13 mv60 -1.24 mv300 -3.90 mv1800 -6.81 pos300 -0.39 eff60 -0.17 pace60 +1.08 rng300 +5.46 tod +5.92
+
+=== k = 5
+  cluster 0: 13 clicks, sells  54%, his race  92% | as a rule:  49.6% (168,344) /  50.1% (184,228)
+      centre (side-aligned): mv10 +0.29 mv60 +1.23 mv300 -0.16 mv1800 -4.58 pos300 +0.14 eff60 +0.17 pace60 +1.13 rng300 +3.71 tod +7.84
+  cluster 1: 13 clicks, sells  69%, his race  92% | as a rule:  50.2% (111,193) /  51.0% (121,413)
+      centre (side-aligned): mv10 +0.17 mv60 -1.35 mv300 -3.94 mv1800 -7.02 pos300 -0.39 eff60 -0.19 pace60 +1.10 rng300 +5.50 tod +5.84
+  cluster 2: 29 clicks, sells  52%, his race  79% | as a rule:  50.5% (114,981) /  49.9% (125,838)
+      centre (side-aligned): mv10 -0.27 mv60 -0.57 mv300 +0.78 mv1800 +2.15 pos300 -0.03 eff60 -0.08 pace60 +1.00 rng300 +4.13 tod +7.96
+  cluster 3:  1 clicks, sells   0%, his race 100% | as a rule:   nan% (0) /   nan% (0)
+      centre (side-aligned): mv10 +2.22 mv60 +7.61 mv300 +9.84 mv1800 +15.95 pos300 +0.47 eff60 +0.41 pace60 +1.32 rng300 +11.04 tod +6.03
+  cluster 4: 13 clicks, sells  38%, his race  85% | as a rule:  49.5% (27,450) /  48.7% (30,245)
+      centre (side-aligned): mv10 +0.45 mv60 +1.43 mv300 +4.02 mv1800 +5.00 pos300 +0.43 eff60 +0.20 pace60 +1.00 rng300 +5.29 tod +7.33
